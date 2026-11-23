@@ -5,6 +5,8 @@
 	xmlns:xai="uri:ea.com:eala:asset:instance">
 	<Tags/>
 	<Includes>
+    <!-- Reborn: apply the four Gibraltar AI personalities and their EP1 unit caps in this map stream. -->
+    <Include type="all" source="AIP_A04_JapanMechaWarfare.xml" />
     <!-- Reborn: restore original RA3 building armor for this mission. -->
     <Include type="all" source="DATA:Includes/CampaignOverrides/RA3BuildingArmorOverrides.xml" />
     <Include type="all" source="DATA:Includes/CampaignOverrides/PlayerTechs_CAMP.xml" />
@@ -70,6 +72,8 @@
     <Include type="instance" source="DATA:GlobalData\LogicCommandSet.xml" />
     <Include type="instance" source="DATA:Neutral\Structures\OreNode.xml"/>
 		<Include type="instance" source="DATA:PathMusic/StandardPathMusicGameDynamicState.xml" />
+		<!-- Reborn: load the base hotel for the map-local geometry override. -->
+		<Include type="instance" source="DATA:Civilian/Gibraltar_GI/Buildings/GI_Hotel_02.xml" />
 	</Includes>
 
   <ObjectCreationList
@@ -1609,4 +1613,12 @@
     <TextureDimensions x="128" y="128" />
   </PackedTextureImage>
 	
+  <!-- Reborn: widen the hotel collision box so garrison evacuation clears the building model. -->
+  <GameObject id="GI_Hotel_02" inheritFrom="GI_Hotel_02">
+    <Geometry xai:joinAction="Replace" IsSmall="false">
+      <Shape Type="BOX" MajorRadius="181.709" MinorRadius="50" Height="108.013" ContactPointGeneration="STRUCTURE">
+        <Offset x="-0.644409" y="0.0818367" z="0.0" />
+      </Shape>
+    </Geometry>
+  </GameObject>
 </AssetDeclaration>

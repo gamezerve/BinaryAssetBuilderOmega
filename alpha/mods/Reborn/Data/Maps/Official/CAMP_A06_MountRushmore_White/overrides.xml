@@ -125,6 +125,13 @@
             <ImagePosition x="0" y="0"/>
             <TextureSize x="512" y="512"/>
       </RadarTerrainImage>
+
+  <!-- Reborn: replace the stock tactical Warren portrait only in the Mt. Rushmore map stream. -->
+  <PackedTextureImage id="Hill" Texture="RebornCoopWarrenAtlas" Rotated="false">
+    <Dimensions x="106" y="106" />
+    <Coords x="0" y="0" />
+    <TextureDimensions x="128" y="128" />
+  </PackedTextureImage>
       
 
 

@@ -45789,6 +45789,13 @@
 								Object="AlliedWarFactory"/>
 						</ParameterList>
 					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedCommandCenter"/>
+						</ParameterList>
+					</Action>
 				</Script>
 				<Script
 					id="P1 - Allied Unit Restrictions">
@@ -45944,6 +45951,48 @@
 						<ParameterList>
 							<ObjectType
 								Object="AlliedSupportAircraft"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedGunshipAircraft"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedArtilleryVehicle"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedLegionnaireInfantry"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedFutureTank"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedUnassumingSovietTank"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedSalvageShipReborn"/>
 						</ParameterList>
 					</Action>
 				</Script>

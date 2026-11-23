@@ -51,29 +51,54 @@
 				<ModelConditionState
 					ParseCondStateType="PARSE_DEFAULT">
 					<Model
-						Name="JURadarShip_SKN" />
+						Name="JURADARSHIP_RBRN" />
           <ParticleSysBone
 						BoneName="NONE"
 						FXParticleSystemTemplate="JapanRadarDome"
 						FollowBone="true" />
 				</ModelConditionState>
+				
+				<ModelConditionState
+					ParseCondStateType="PARSE_NORMAL"
+					ConditionsYes="REALLYDAMAGED USER_2">
+					<Model
+						Name="JURADARSHIP_RBRN" />
+					<Texture
+						Original="JURadarShip" 
+						New="JURadarShip02_D" />
+				</ModelConditionState>
+        <!-- UPGRADED MODEL -->
+				<ModelConditionState
+					ParseCondStateType="PARSE_NORMAL"
+					RetainSubObjects="true"
+					ConditionsYes="USER_2">
+					<Model
+						Name="JURADARSHIP_RBRN" />
+					<Texture
+						Original="JURadarShip" 
+						New="JURadarShip02" />
+				</ModelConditionState>
+				
 				<ModelConditionState
 					ParseCondStateType="PARSE_NORMAL"
 					ConditionsYes="REALLYDAMAGED">
 					<Model
-						Name="JURadarShip_SKN" />
+						Name="JURADARSHIP_RBRN" />
+				<Texture
+					Original="JURadarShip"
+					New="JURadarShip_D" />
 				</ModelConditionState>
 				<ModelConditionState
 					ParseCondStateType="PARSE_NORMAL"
 					ConditionsYes="DYING">
 					<Model
-						Name="JURadarShip_SKN" />
+						Name="JURADARSHIP_RBRN" />
 				</ModelConditionState>
 				<ModelConditionState
 					ParseCondStateType="PARSE_NORMAL"
 					ConditionsYes="FORMATION_PREVIEW">
 					<Model
-						Name="JURadarShip_SKN" />
+						Name="JURADARSHIP_RBRN" />
 				</ModelConditionState>
 
 			</ScriptedModelDraw>
@@ -101,6 +126,29 @@
 					Index="onDeath"
 					FX="FX_AlliedChieftanDie" />
 			</FXListBehavior>
+
+			<SubObjectsUpgrade
+				id="ModuleTag_JapanNavalPower_subobject">
+				<TriggeredBy>Upgrade_JapanNavalPower</TriggeredBy>
+				<Nugget
+					ShowSubObjects="Upgrade_01"
+					Upgrade="Upgrade_JapanNavalPower">
+				</Nugget>
+				<CustomAnimAndDuration	AnimState="USER_2"/>	
+			</SubObjectsUpgrade>
+
+			<AttributeModifierUpgrade
+				id="ModuleTag_JapanNavalPower"
+				AttributeModifier="AttributeModifer_JapanNavalPower_JapanRadarShipReborn">
+				<TriggeredBy>Upgrade_JapanNavalPower</TriggeredBy>
+			</AttributeModifierUpgrade>
+
+			<!-- Enhanced Kamikaze Player Power -->
+			<xi:include
+				href="DATA:Includes/JapanEnhancedKamikazeUpgradeStatus.xml" />
+			<xi:include
+				href="DATA:Includes/JapanEnhancedKamikazeUpgradeDeathWeapon.xml" />
+			<!-- -->
 		</Behaviors>
 		<AI>
 			<AIUpdate

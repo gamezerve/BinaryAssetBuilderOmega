@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUShiftBlue_Vol.xml"
 			type="instance"/>
 		<Include
@@ -349,7 +352,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -2533,7 +2535,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="FI_Structure_08"
-			id="FI_STRUCTURE_08">
+			id="FI_Structure_08">
 			<Position
 				x="5054.95386"
 				y="4503.333669"
@@ -2546,7 +2548,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="FI_Structure_07"
-			id="FI_STRUCTURE_07">
+			id="FI_Structure_07">
 			<Position
 				x="5471.271242"
 				y="3794.504845"
@@ -2559,7 +2561,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="FI_Structure_05"
-			id="FI_STRUCTURE_05">
+			id="FI_Structure_05">
 			<Position
 				x="3177.495682"
 				y="3259.49824"
@@ -28946,6 +28948,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -37578,6 +37581,13 @@
 								Object="AlliedTechStructure"/>
 						</ParameterList>
 					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedCommandCenter"/>
+						</ParameterList>
+					</Action>
 				</Script>
 				<Script
 					id="Allied Unit Restrictions">
@@ -37635,6 +37645,41 @@
 						<ParameterList>
 							<ObjectType
 								Object="AlliedBomberAircraft"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedLegionnaireInfantry"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedUnassumingSovietTank"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedArtilleryVehicle"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedFutureTank"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="AlliedGunshipAircraft"/>
 						</ParameterList>
 					</Action>
 				</Script>

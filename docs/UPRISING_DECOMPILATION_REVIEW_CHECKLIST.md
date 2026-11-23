@@ -6,7 +6,30 @@ This file is a review queue, not an authorization to change compiler layouts. Ea
 
 ## Open
 
-No unresolved entries in this review queue.
+- [ ] **Legacy EP1 layout index — verify formation wait fields.**
+  - Reborn: The legacy reconstruction index reports AIData.WaitForOthers at +0xc5 and LocomotorTemplate.WaitForFormation at +0x17d. The deployed x86 compiler measures +0xd1 and +0x181, matching the reads in retail 00840740. Isolated authored WaitForOthers false/true changes only +0xd1. Omission matches false.
+  - Reborn: Check that the next reconstruction index refresh uses the measured offsets for both records. The deployed writer already agrees with the verified WaitForOthers byte. See Reconstruction/TeamPathWaitForOthers in RA3 Uprising Reborn.
+
+- [ ] **SpecialPower ChangeWeather omission**
+  - Reborn: Retail special-power completion reads the ChangeWeather word at module-data +0x3c. It bypasses the weather setter only for 7 at 007ebf81. The named WeatherType values run from NORMAL=0 through INVALID=6.
+  - Reborn: The Mod Builder scalar contract encodes omitted ChangeWeather as zero because the official attribute has no schema default. If that word reaches this retail branch, zero requests NORMAL.
+  - Reborn: Compare native stock modules with omitted ChangeWeather and verify the activation branch before deciding whether an EP1-specific omission default is required. See Reconstruction/WeatherSelection in RA3 Uprising Reborn.
+
+- [ ] **EP1 Weather Cloud vector validation**
+  - Reborn: The official EP1 XSD makes CloudTextureSize and CloudOffsetPerSecond independently optional. Mod Builder allocates an authored Cloud record, leaves omitted vector pointers zero and accepts those zeroes in the optional-record contract.
+  - Reborn: Retail initializer 00506b70 checks the outer Weather +0x0c pointer, then unconditionally reads both inner vectors at 00506bed and 00506bfe. The stock Weather asset supplies both vectors.
+  - Reborn: Confirm the official compiler's behavior for omitted vectors before choosing verified defaults or an EP1 authoring diagnostic. See Reconstruction/WeatherRuntime in RA3 Uprising Reborn.
+
+- [ ] **WeaponCategory RADIATION — qualify the retail EP1 enum value.**
+  - Reborn: Retail 006fb490 reads WeaponCategory at GameObject module-data +0x168. Combat-chain comparator 00826940 has a distinct case for numeric value 5, which ranks UnitCategory 1 before 2. The deployed Mod Builder x86 enum declares RADIATION=5.
+  - Reborn: EA RA3 SDK 1.0.3344.32798 accepted a six-object test authored with the Uprising schema. The serialized row 27d46083/27d46083 emits 1 for explicit RADIATION, the same word as BLAST in that compiler run. The other five tested weapon values agree with the Mod Builder enum.
+  - Reborn: Establish the original EP1 source-to-native mapping for RADIATION using a stock record tied to a named source before changing the enum or writer. See the RA3 Uprising Reborn TargetingCategoryRanking report and fixture.
+
+- [ ] **OnDemandTexture — qualify non-default TextureType values in the precompiled DDS writer.**
+  - Reborn: Retail Uprising asset type `9312b9ac` allocates 8 bytes at `004c405d`. Reader `0041fa90` initializes `+0x04` to zero and writes the authored Type dword at `0041fada` when field `84511a40` and wire type `4af085da` match. The official schema exposes StandardTexture, VolumeTexture, and CubeTexture.
+  - `source/BinaryAssetBuilder.ManifestInspector/OnDemandTextureCompiler.cs` emits eight zero bytes and does not read Type in the precompiled DDS path reached from `ConscriptMultiAssetBuild.cs`. The default agrees with the retail decoder. Explicit non-default values cannot reach the emitted instance word through this writer.
+  - Compile compatible default, volume, and cube DDS fixtures through the named SDK path. Compare the instance word at `+0x04`, metadata, and CDATA with the EA compiler or a stock witness. Confirm whether the supported route should serialize non-default values or reject them explicitly. See the RA3 Uprising Reborn `Reconstruction/OnDemandImageAsset` report.
+  - Reborn: The retail CDATA loader passes the DDS pointer and length to `004f1b80`. That path selects 2D, volume, or cube creation from DDS image info. A successful texture creation therefore does not establish that the authored Type metadata was serialized. See the RA3 Uprising Reborn `Reconstruction/OnDemandCData` report.
 
 ## Resolved
 
@@ -276,7 +299,7 @@ The resolved entries record both verified compiler support and unavailable autho
   - Reborn: The official RA3 and Uprising GameObject choices expose no direct XML element for this concrete type. The schema-valid inherited xsi:type now fails at the authored attribute with an explicit concrete-writer diagnostic. The former path could admit the declaration and write its base class. The 653-stream retail sweep found no aligned occurrence of the concrete class. Coverage is classified as unavailable for Uprising XML authoring. Reopen if an independently serialized concrete record and a usable XML binding are identified.
   - Reborn: The official schema sources match. The original EA compiler refused the named base AIUpdate xsi:type route before it could emit the populated Dozer tail. No EP1 source/native comparison was possible for that route.
   - Reborn: The full retail BIG sweep produced no aligned 8D093323 word in a linked BIN. An independently authored native witness remains necessary.
-  - Retail constructor `007fb5d0` delegates to the AI constructor `007ec990`; serializer `007d2ec0` delegates to `007c1ab0`. These confirm runtime inheritance. Verify the derived asset's inherited fields, the three native tail offsets, and metadata against an original compiled record before changing the model or marshaler.
+  - Retail constructor `007fb5d0` delegates to the AI constructor `007ec990`; serializer `007d2ec0` delegates to `007c1ab0`. These confirm runtime inheritance. Ghidra verification now places RepairHealthPercentPerSecond, BoredTime and BoredRange at runtime module-data +0x4c/+0x50/+0x54 (readers 0070e900/0070e910/00725c00). The measured SageBinaryData.dll x86 Release build (SHA-256 e49b87dbada8a79cef688d73bd1f7af80da0a500af73fadd3a6c3f6851847a7b) puts them at +0x5c/+0x60/+0x64 under its legacy AI base. Its separately qualified EP1 AI base is 0x4c bytes. The retail global AIDozerBoredRadiusModifier at AIData +0x54 agrees with the EP1 AIData build. Reopen the concrete Dozer authoring route when a serialized asset and binding are found. Retail nested allocator 004b2080 and the standalone dispatch both allocate 0x58 bytes. Reader 004b1840 delegates the inherited 08dbc00e type to 004b0c60 and writes the three float rows at the same offsets as the getters. Registry descriptor 00d03704 connects type 8d093323 to the runtime Dozer factory 006fccf0. A usable authored route and an independently emitted native record, including relocation and import metadata, remain open.
 
 - [x] **RadiateFearUpdateModuleData — classify the unavailable EP1 authoring route.**
   - Reborn: The official RA3 and Uprising GameObject choices expose no direct XML element for this concrete type. The 653-stream retail sweep found no aligned occurrence of the concrete class. Coverage is classified as unavailable for Uprising XML authoring. Reopen if an independently serialized concrete record and a usable XML binding are identified.

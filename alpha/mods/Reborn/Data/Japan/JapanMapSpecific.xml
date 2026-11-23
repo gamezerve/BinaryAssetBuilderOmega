@@ -5,12 +5,12 @@
 
 		<!-- Units -->
 		<Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanRadarShip.xml" />
-		<Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanSunkenShip.xml" />
-		<Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanOdessaSpecialTransportVehicle.xml" />
-		<Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/Tutorial_JapanTech1Tank.xml" />
-		<Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/A04_ExplodingTengu.xml" />  
-		<Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanEmperor.xml" />
-		<Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanInfiltrationInfantry_OnlySword.xml" />
+		<!-- <Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanSunkenShip.xml" /> -->
+		<!-- <Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanOdessaSpecialTransportVehicle.xml" /> -->
+		<!-- <Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/Tutorial_JapanTech1Tank.xml" /> -->
+		<!-- <Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/A04_ExplodingTengu.xml" />   -->
+		<!-- <Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanEmperor.xml" /> -->
+		<!-- <Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanInfiltrationInfantry_OnlySword.xml" /> -->
 
 	  <!-- Allied Campaign -->
 
@@ -21,7 +21,7 @@
     <!-- Structures -->
     
     <!-- Props -->
-		<Include type="all" source="DATA:Japan/Props/JapanInfiltrationInfantrySmoke.xml" />
+		<!-- <Include type="all" source="DATA:Japan/Props/JapanInfiltrationInfantrySmoke.xml" /> -->
 	
 	</Includes>
 

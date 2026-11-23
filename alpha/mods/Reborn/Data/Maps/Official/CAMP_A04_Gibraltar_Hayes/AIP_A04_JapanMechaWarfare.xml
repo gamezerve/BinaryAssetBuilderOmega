@@ -46,7 +46,24 @@
     <SpecificUnitCap Unit="JapanScoutInfantry" Cap="2" Difficulty="MEDIUM"/>
     <SpecificUnitCap Unit="JapanScoutInfantry" Cap="3" Difficulty="HARD BRUTAL"/>
     <SpecificUnitCap Unit="JapanAntiInfantryInfantry" Cap="3" Difficulty="EASY MEDIUM HARD BRUTAL"/>
-    
+
+    <!-- Reborn: limit EP1 unit production per difficulty, including the Giga Fortress core and deployed unit. -->
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="0" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="1" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="2" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="3" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="0" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="1" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="2" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="3" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="1" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="2" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="4" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="7" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="3" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="5" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="7" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="10" Difficulty="BRUTAL"/>
   </AIPersonalityDefinition>
   
 	<AIPersonalityDefinition
@@ -79,7 +96,24 @@
     <SpecificUnitCap Unit="JapanScoutInfantry" Cap="0" Difficulty="EASY"/>
     <SpecificUnitCap Unit="JapanScoutInfantry" Cap="0" Difficulty="MEDIUM"/>
     <SpecificUnitCap Unit="JapanScoutInfantry" Cap="0" Difficulty="HARD BRUTAL"/>
-    
+
+    <!-- Reborn: limit EP1 unit production per difficulty, including the Giga Fortress core and deployed unit. -->
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="0" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="1" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="2" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="3" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="0" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="1" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="2" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="3" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="1" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="2" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="4" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="7" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="3" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="5" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="7" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="10" Difficulty="BRUTAL"/>
   </AIPersonalityDefinition>
   
   <AIPersonalityDefinition
@@ -113,6 +147,23 @@
     <SpecificUnitCap Unit="JapanAntiVehicleVehicleTech1" Cap="12" Difficulty="HARD BRUTAL"/>
     <SpecificUnitCap Unit="JapanAntiInfantryInfantry" Cap="3" Difficulty="EASY MEDIUM HARD BRUTAL"/>
 
+    <!-- Reborn: limit EP1 unit production per difficulty, including the Giga Fortress core and deployed unit. -->
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="0" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="1" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="2" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="3" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="0" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="1" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="2" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="3" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="1" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="2" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="4" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="7" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="3" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="5" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="7" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="10" Difficulty="BRUTAL"/>
   </AIPersonalityDefinition>
 
   <AIPersonalityDefinition
@@ -152,7 +203,24 @@
     <SpecificUnitCap Unit="JapanScoutInfantry" Cap="0" Difficulty="MEDIUM"/>
     <SpecificUnitCap Unit="JapanScoutInfantry" Cap="0" Difficulty="HARD BRUTAL"/>
     <SpecificUnitCap Unit="JapanAntiInfantryInfantry" Cap="3" Difficulty="EASY MEDIUM HARD BRUTAL"/>
-    
+
+    <!-- Reborn: limit EP1 unit production per difficulty, including the Giga Fortress core and deployed unit. -->
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="0" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="1" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="2" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanFortressShipEgg" Cap="3" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="0" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="1" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="2" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanFortressShip" Cap="3" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="1" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="2" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="4" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanSentinelVehicle" Cap="7" Difficulty="BRUTAL"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="3" Difficulty="EASY"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="5" Difficulty="MEDIUM"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="7" Difficulty="HARD"/>
+    <SpecificUnitCap Unit="JapanArcherInfantry" Cap="10" Difficulty="BRUTAL"/>
   </AIPersonalityDefinition>
 
 </AssetDeclaration>

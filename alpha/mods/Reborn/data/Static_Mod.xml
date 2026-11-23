@@ -136,6 +136,9 @@
 	
         <!-- Reborn: Import the LanMod5 static/global source content. -->
         <Include type="all" source="DATA:Sounds/MissionDialogue_Mod.xml" />
+
+		<Include type="all" source="MapSpecific.xml" />
+
     </Includes>
 	
 	
