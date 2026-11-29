@@ -1,7 +1,7 @@
 namespace BinaryAssetBuilder.ManifestInspector;
 
 // Reborn: ordered mod-over-SDK alias roots are explicit input, never process-current-directory or registry discovery.
-internal sealed record SdkSourceSearch(string ModData,string ModArt,string ModAudio,string SdkData,string SdkArt,string SdkAudio)
+internal sealed record SdkSourceSearch(string ModData,string ModArt,string ModAudio,string SdkData,string SdkArt,string SdkAudio,string RetailArt)
 {
     // Reborn: retain every earlier candidate so publication can reject newly appearing overrides as well as changed selected files.
     internal sealed record Selection(string Document,string LogicalPath,string Layer,string PhysicalPath,string Root,string[] Candidates)
@@ -12,7 +12,7 @@ internal sealed record SdkSourceSearch(string ModData,string ModArt,string ModAu
     // Reborn: only this exhausted, already validated candidate search can downgrade an ART all/instance include to a warning.
     internal sealed class MissingFileException(string[] candidates):FileNotFoundException("Alias file missing; searched: "+string.Join("; ",candidates))
     {internal string[] Candidates {get;}=candidates;}
-    internal string[] Roots => new[]{ModData,ModArt,ModAudio,SdkData,SdkArt,SdkAudio};
+    internal string[] Roots => new[]{ModData,ModArt,ModAudio,SdkData,SdkArt,SdkAudio,RetailArt};
 
     //-------------------------------------------------------------------------------------------------
     /** Reborn: recheck path precedence independently of content hashes; late mod shadows invalidate a captured SDK winner. */
@@ -46,7 +46,7 @@ internal sealed record SdkSourceSearch(string ModData,string ModArt,string ModAu
         for(var parent=new DirectoryInfo(data);parent!=null;parent=parent.Parent)
             if(parent.Name.Equals("Data",StringComparison.OrdinalIgnoreCase)){data=parent.FullName;break;}
         string mod=Path.GetDirectoryName(data)!;sdk=SdkEnvironmentPreflight.DirectoryPath(sdk);
-        var search=new SdkSourceSearch(data,Path.Combine(mod,"Art"),Path.Combine(mod,"Audio"),stockData==null?Path.Combine(sdk,"SageXML"):SdkEnvironmentPreflight.DirectoryPath(stockData),Path.Combine(sdk,"Art"),Path.Combine(sdk,"Audio"));
+        var search=new SdkSourceSearch(data,Path.Combine(mod,"Art"),Path.Combine(mod,"Audio"),stockData==null?Path.Combine(sdk,"SageXML"):SdkEnvironmentPreflight.DirectoryPath(stockData),Path.Combine(sdk,"Art"),Path.Combine(sdk,"Audio"),Path.Combine(sdk,"catalogs","ra3ep1","art"));
         foreach(string root in search.Roots)SdkEnvironmentPreflight.CheckPath(root);
         for(int i=0;i<search.Roots.Length;i++)for(int j=i+1;j<search.Roots.Length;j++)
             if(search.Roots[i].Equals(search.Roots[j],StringComparison.OrdinalIgnoreCase) || SdkEnvironmentPreflight.Inside(search.Roots[i],search.Roots[j]) || SdkEnvironmentPreflight.Inside(search.Roots[j],search.Roots[i]))throw new InvalidDataException("Alias roots must be distinct and non-overlapping.");
@@ -75,6 +75,11 @@ internal sealed record SdkSourceSearch(string ModData,string ModArt,string ModAu
         Add(mod,"mod",false);
         if(alias=="art" && !tail.Contains('/') && !tail.Contains('\\'))Add(mod,"mod-fanout",true);
         Add(stock,"sdk",alias=="art");
+        // Reborn: the locally imported terrain may satisfy stock artwork only after both authored ART layers.
+        string relativeArt=tail.Replace('\\','/');
+        if(alias=="art" && relativeArt.StartsWith("terrain/",StringComparison.OrdinalIgnoreCase)
+            && !relativeArt["terrain/".Length..].Contains('/') && relativeArt.EndsWith(".tga",StringComparison.OrdinalIgnoreCase))
+            Add(RetailArt,"retail-terrain",false);
         return Choose(candidates.ToArray());
 
         //-------------------------------------------------------------------------------------------------

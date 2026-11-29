@@ -109,6 +109,21 @@ internal static class DeathBehaviorContract
         // Reborn: list markers bind native row slots; count headers bind their native count words.
         void ListHeader(int at,int slot,int length){Row(at,0x6C827073,0x5D448FD8,0);Native(at+8,slot);for(int i=0;i<length;i++)Row(at+12+i*12,0xB151A0EB,0,0);}
     }
+    //-------------------------------------------------------------------------------------------------
+    /** Reborn: qualify the complete retail growth allocation, inherited DieMux graph and both multiplier fields. */
+    //-------------------------------------------------------------------------------------------------
+    internal static Chunk VerifyGrowth(XmlElement owner, Chunk native, XmlSchemaSet official, AssetId[] references)
+    {
+        const uint wire = 0xAE3A906Cu;
+        var model = typeof(TiberiumGrowthModBehaviorModuleData);
+        if (Marshal.SizeOf<DieModuleData>() != 0x34 || Marshal.SizeOf<TiberiumGrowthModBehaviorModuleData>() != 0x3c ||
+            Marshal.OffsetOf(model, nameof(TiberiumGrowthModBehaviorModuleData.GreenTiberiumMultiplier)).ToInt32() != 0x34 ||
+            Marshal.OffsetOf(model, nameof(TiberiumGrowthModBehaviorModuleData.BlueTiberiumMultiplier)).ToInt32() != 0x38)
+            throw new InvalidDataException("EP1 TiberiumGrowthModBehavior allocation differs.");
+        SchemaNativeContract.Verify(owner, model, wire, native, references);
+        return Ep1BehaviorMetadataTokenizer.Tokenize(native, official, nameof(TiberiumGrowthModBehaviorModuleData), model);
+    }
+
     // Reborn: optional death masks use the shared engine bit-ordinal codec and retain absence versus authored empty storage.
     private static byte[] Status(XmlElement owner,string name)=>ConscriptModuleScalarContract.Bytes(owner,new(name,0,32,"Flags:SageBinaryData.ObjectStatusType",null,0xA7BD811E));
     // Reborn: XML list whitespace separates veterancy labels without storing indentation as character data.

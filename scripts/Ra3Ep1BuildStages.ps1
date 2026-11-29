@@ -134,7 +134,8 @@ function New-RebornGlobalBuildStage($Build,[string]$Family,[string]$Run,[string]
 function New-RebornStagePackage([hashtable]$Stages,[string]$Destination,[string]$Compiler,[string]$Sdk,[string]$Run) {
     $roots=@($Stages.Values | ForEach-Object Payload)
     $rootsPath=Join-Path $Run 'selected-stage-roots.json';[IO.File]::WriteAllText($rootsPath,(ConvertTo-Json -InputObject $roots))
-    & $Compiler sdk-verify-stage-links $rootsPath $Sdk
+    # Reborn: keep verification and native failure diagnostics without dumping its success line.
+    & $Compiler sdk-verify-stage-links $rootsPath $Sdk > $null
     if($LASTEXITCODE){throw 'Saved and fresh stream dependencies are incompatible. Rebuild the stage named above.'}
     $entries=[Collections.Generic.List[object]]::new();$names=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
     foreach($stage in $Stages.Values){foreach($file in $stage.Receipt.Files){
@@ -144,7 +145,8 @@ function New-RebornStagePackage([hashtable]$Stages,[string]$Destination,[string]
         $entries.Add([pscustomobject]@{Name=$name;Bytes=[Text.Encoding]::ASCII.GetBytes($name+[char]0);File=$path;Length=[long]$file.Length;Hash=$file.Sha256})
     }}
     $sorted=@($entries | Sort-Object Name)
-    Write-RebornMiscBig $sorted $Destination
+    # Reborn: the BIG writer still verifies every payload; its internal digest is not a build-log line.
+    [void](Write-RebornMiscBig $sorted $Destination)
     Write-SdkBuildLine ('Streams BIG verified: '+$entries.Count+' files from separate saved output families.')
 }
 

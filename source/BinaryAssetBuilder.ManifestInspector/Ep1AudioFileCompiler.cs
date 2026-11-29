@@ -73,31 +73,49 @@ internal static class Ep1AudioFileCompiler
     internal static Dictionary<string,Result> Encode(XmlDocument[] sources,string entry)
     {
         var files=sources.Where(s=>s.DocumentElement!.LocalName=="AudioFile").ToArray();var results=new Dictionary<string,Result>(StringComparer.OrdinalIgnoreCase);if(files.Length==0)return results;
-        string job=Path.Combine(Path.GetTempPath(),"RebornAudio-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(job);var requests=new List<Request>();var waves=new List<Wave>();
+        string job=Path.Combine(Path.GetTempPath(),"RebornAudio-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(job);var requests=new List<Request>();var waves=new List<Wave>();var waveSources=new List<XmlElement>();
         try{
             for(int i=0;i<files.Length;i++){
                 var source=files[i].DocumentElement!;string file=source.GetAttribute("File");
                 if(!System.Text.RegularExpressions.Regex.IsMatch(file,@"^resources/[0-9A-Fa-f]{64}\.(wav|easnd)$"))throw SdkXmlDiagnostics.At(new InvalidDataException("AudioFile requires its captured WAV or EA SND resource."),source.GetAttributeNode("File"));
                 var bytes=SdkEnvironmentPreflight.Read(Path.Combine(Path.GetDirectoryName(entry)!,file.Replace('/',Path.DirectorySeparatorChar)),64*1048576);
-                if(!Path.GetFileNameWithoutExtension(file).Equals(Convert.ToHexString(SHA256.HashData(bytes)),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Captured WAV hash differs: "+file);
+                if(!Path.GetFileNameWithoutExtension(file).Equals(Convert.ToHexString(SHA256.HashData(bytes)),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Captured AudioFile hash differs: "+file);
                 // Reborn: pass through the verified retail compressed payload, with a freshly serialized EP1 descriptor.
                 if(file.EndsWith(".easnd",StringComparison.Ordinal)){
                     results.Add(source.GetAttribute("id"),ReadEncoded(source,bytes));
                     continue;
                 }
-                var pcm=InspectWave(bytes);waves.Add(pcm);var settings=Settings(source,pcm);string input=requests.Count.ToString("D6")+".wav";File.WriteAllBytes(Path.Combine(job,input),bytes);requests.Add(new(source.GetAttribute("id"),input,settings.Codec,settings.Rate,settings.Quality,settings.Streamed));
+                var pcm=InspectWave(bytes);waves.Add(pcm);waveSources.Add(source);var settings=Settings(source,pcm);string input=requests.Count.ToString("D6")+".wav";File.WriteAllBytes(Path.Combine(job,input),bytes);requests.Add(new(source.GetAttribute("id"),input,settings.Codec,settings.Rate,settings.Quality,settings.Streamed));
             }
             if(requests.Count==0)return results;
-            File.WriteAllText(Path.Combine(job,"request.json"),JsonSerializer.Serialize(requests));
-            var start=new ProcessStartInfo(Environment.ProcessPath!){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};start.ArgumentList.Add("audio-file-encode-worker");start.ArgumentList.Add(job);
-            Console.WriteLine("Encoding AudioFile resources: "+files.Length+" WAV file(s).");using var process=Process.Start(start)??throw new InvalidDataException("Audio encoder worker could not start.");var stdout=process.StandardOutput.ReadToEndAsync();var stderr=process.StandardError.ReadToEndAsync();
-            int timeout=checked((int)Math.Min(300000,30000+waves.Sum(w=>(double)w.Samples/w.Rate*w.Channels)*1000));
-            if(!process.WaitForExit(timeout)){process.Kill(true);process.WaitForExit();throw new InvalidDataException("Audio encoder worker timed out.");}
-            if(process.ExitCode!=0)throw new InvalidDataException("Audio encoder worker failed ("+process.ExitCode+"): "+stderr.GetAwaiter().GetResult()+stdout.GetAwaiter().GetResult());
-            var encoded=JsonSerializer.Deserialize<Encoded[]>(File.ReadAllText(Path.Combine(job,"result.json")))??throw new InvalidDataException("Audio encoder result missing.");if(encoded.Length!=files.Length)throw new InvalidDataException("Audio encoder result count differs.");
+            // Reborn: an explicit external selection takes priority for WAVs, but never runs for a pre-encoded-only build.
+            string? external=Ep1ExternalAudioEncoder.ResolveExecutable();
+            Encoded[] encoded;
+            if(!string.IsNullOrEmpty(external)){
+                Console.WriteLine("Encoding AudioFile resources: "+requests.Count+" WAV file(s) via external sndconvert.");
+                encoded=new Encoded[requests.Count];
+                for(int index=0;index<requests.Count;index++){
+                    try{encoded[index]=Ep1ExternalAudioEncoder.Encode(external,job,requests[index],waves[index]);}
+                    catch(Exception e) when(e is IOException or InvalidDataException or System.ComponentModel.Win32Exception or ArgumentException){
+                        throw SdkXmlDiagnostics.At(new InvalidDataException("External WAV encoding failed for AudioFile:"+requests[index].Name+". "+e.Message,e),waveSources[index].GetAttributeNode("File"));
+                    }
+                }
+            }else{
+                if(!File.Exists(Path.Combine(AppContext.BaseDirectory,"audio.dll")))
+                    throw SdkXmlDiagnostics.At(new InvalidDataException("AudioFile:"+requests[0].Name+" uses WAV but no audio encoder is configured. Choose sndconvert.exe in BuildStudio > Audio Encoder, or provide a ready-made .easnd."),waveSources[0].GetAttributeNode("File"));
+                File.WriteAllText(Path.Combine(job,"request.json"),JsonSerializer.Serialize(requests));
+                var start=new ProcessStartInfo(Environment.ProcessPath!){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};start.ArgumentList.Add("audio-file-encode-worker");start.ArgumentList.Add(job);
+                Console.WriteLine("Encoding AudioFile resources: "+requests.Count+" WAV file(s) via local audio.dll.");using var process=Process.Start(start)??throw new InvalidDataException("Audio encoder worker could not start.");var stdout=process.StandardOutput.ReadToEndAsync();var stderr=process.StandardError.ReadToEndAsync();
+                int timeout=checked((int)Math.Min(300000,30000+waves.Sum(w=>(double)w.Samples/w.Rate*w.Channels)*1000));
+                if(!process.WaitForExit(timeout)){process.Kill(true);process.WaitForExit();throw new InvalidDataException("Audio encoder worker timed out.");}
+                if(process.ExitCode!=0)throw new InvalidDataException("Audio encoder worker failed ("+process.ExitCode+"): "+stderr.GetAwaiter().GetResult()+stdout.GetAwaiter().GetResult());
+                encoded=JsonSerializer.Deserialize<Encoded[]>(File.ReadAllText(Path.Combine(job,"result.json")))??throw new InvalidDataException("Audio encoder result missing.");
+            }
+            // Reborn: mixed WAV/easnd sources share the same package, but only WAVs take worker result slots.
+            if(encoded.Length!=requests.Count)throw new InvalidDataException("Audio encoder result count differs.");
             for(int i=0;i<encoded.Length;i++){
                 var e=encoded[i];var request=requests[i];if(e.Name!=request.Name||Path.GetFileName(e.Payload)!=e.Payload||e.Rate!=request.Rate||e.Channels!=waves[i].Channels||e.Samples<=0||(request.Rate==waves[i].Rate&&e.Samples!=waves[i].Samples))throw new InvalidDataException("Audio encoder metadata differs from captured WAV: "+request.Name);
-                byte[] custom=SdkEnvironmentPreflight.Read(Path.Combine(job,e.Payload),256*1048576);var native=Serialize(files[i].DocumentElement!.GetAttribute("SubtitleStringName"),e);var prefix=AudioFileRuntimeProbe.Parse(native.InstanceData,native.InstanceData.Length);using var stream=new MemoryStream(custom,false);var framing=AudioCustomDataProbe.Inspect(stream,prefix,e.Header);
+                byte[] custom=SdkEnvironmentPreflight.Read(Path.Combine(job,e.Payload),256*1048576);var native=Serialize(waveSources[i].GetAttribute("SubtitleStringName"),e);var prefix=AudioFileRuntimeProbe.Parse(native.InstanceData,native.InstanceData.Length);using var stream=new MemoryStream(custom,false);var framing=AudioCustomDataProbe.Inspect(stream,prefix,e.Header);
                 byte tag=request.Codec switch{1=>2,29=>4,31=>6,_=>throw new InvalidDataException("Unsupported audio codec.")};if(framing.CodecTag!=tag)throw new InvalidDataException("Encoded AudioFile codec tag differs from PCCompression: "+e.Name);
                 results.Add(e.Name,new(native,custom));
             }

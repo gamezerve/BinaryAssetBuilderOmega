@@ -80,6 +80,8 @@ $sdk=Get-RebornSdkRoot $PSScriptRoot;$lock=$null;$run=$null;$publishMutex=$null;
 # Reborn: propagate the build-local advisory policy to compiler subprocesses.
 $previousSilentMode=$env:REBORN_SILENT_MODE
 $previousDeveloperTests=$env:REBORN_DEVELOPER_BUILD_TESTS
+# Reborn: snapshot the SDK-local encoder selection once per build and restore the caller's environment afterwards.
+$previousAudioEncoder=$env:REBORN_EXTERNAL_AUDIO_ENCODER
 #-------------------------------------------------------------------------------------------------
 <# Reborn: delete only a newly owned work/output generation after proving containment and refusing every redirected descendant. #>
 #-------------------------------------------------------------------------------------------------
@@ -114,10 +116,9 @@ try{
     $env:REBORN_SILENT_MODE=[string]$SilentMode
     if($SilentMode){Write-SdkBuildLine "Silent Mode enabled; advisory audits skipped."}
     $env:REBORN_DEVELOPER_BUILD_TESTS=[string]$DeveloperBuildTests
-    Write-SdkBuildLine $(if($DeveloperBuildTests){'Build mode: Developer (build tests enabled).'}else{'Build mode: Fast (developer tests disabled; source/reference/output validation remains enabled).'})
-    Start-SdkBuildPhase 1 'Clearing build cache';Stop-SdkBuildPhase 'Skipped: this alpha does not use a persistent asset cache.'
-    Start-SdkBuildPhase 2 'Clearing session cache';Stop-SdkBuildPhase 'Skipped: this alpha does not use a persistent compiler session cache.'
-    Start-SdkBuildPhase 3 'Clearing built mod'
+    # Reborn: announce the opt-in developer mode and number only supported build phases.
+    if($DeveloperBuildTests){Write-SdkBuildLine 'Build mode: Developer (build tests enabled).'}
+    Start-SdkBuildPhase 1 'Clearing built mod'
     Write-SdkBuildLine 'Preparing private build workspace; previous successful output will be retained until publication.'
     if($PSVersionTable.PSVersion.Major-lt 7){throw 'PowerShell 7 is required.'}
     # Reborn: validate before compilation, retain formatting such as 1.00, and reject filename/argument injection.
@@ -131,6 +132,11 @@ try{
     # Reborn: Studio already displays this header; include it once in the saved standalone transcript only.
     $script:BuildLogLines.Insert(0,('Building Mod '+$ModName))
     $settings=Read-RebornSdkPaths $sdk
+    # Reborn: the path is validated only if a WAV needs encoding; pre-encoded inputs ignore unavailable encoders.
+    $audioEncoderSetting=Join-Path $sdk 'uprising-audio-encoder.path'
+    if([IO.File]::Exists($audioEncoderSetting)){
+        $env:REBORN_EXTERNAL_AUDIO_ENCODER=if([IO.FileInfo]::new($audioEncoderSetting).Length -le 32768){[IO.File]::ReadAllText($audioEncoderSetting).TrimEnd([char]13,[char]10)}else{'[invalid encoder path setting]'}
+    }
     # Reborn: disposable directories are optional copy inputs and must exist before startup checks or lock/workspace creation.
     Initialize-RebornSdkWorkDirectories $sdk
     if(-not $StaticManifest){$StaticManifest=$settings.StaticManifest};if(-not $GlobalManifest){$GlobalManifest=$settings.GlobalManifest}
@@ -159,7 +165,7 @@ try{
 	$aptuiFiles = @()
 	$aptuiOutput = $null
 
-	Start-SdkBuildPhase 4 'Building AptUI'
+	Start-SdkBuildPhase 2 'Building AptUI'
 	if($BuildAptUI){
 		$aptuiSource=Join-Path (Split-Path -Parent $ModXml) 'AptUI'
 
@@ -213,7 +219,7 @@ try{
         if($aptuiOutput){& $compiler sdk-export-aptui-stage $aptuiOutput $aptStage.Payload;if($LASTEXITCODE){throw 'Could not stage AptUI output.'}}
         Complete-RebornBuildStage $aptStage $ModName;$stages['AptUI']=$aptStage
     }
-    Start-SdkBuildPhase 5 'Building global data'
+    Start-SdkBuildPhase 3 'Building global data'
     $newGlobalBuild=$null
     $referenceGlobals=@(Get-RebornStageGlobalStreams $stages)
     if($BuildGlobalData -or $BuildMaps){
@@ -225,7 +231,7 @@ try{
     $streams=@(Get-RebornStageGlobalStreams $stages)
     $context=Join-Path $run 'selected-global-streams.json';[IO.File]::WriteAllText($context,(ConvertTo-Json -InputObject $streams -Depth 8))
     $globalBuild=[pscustomobject]@{Context=$context;MapContext=$context;Streams=$streams;Evidence=@($stages.Values | Where-Object Family -in @('Global','MapCatalog') | ForEach-Object {$_.Metadata.Evidence})}
-    Start-SdkBuildPhase 6 'Building static data'
+    Start-SdkBuildPhase 4 'Building static data'
     # Reborn: a map check can use the last compiled catalog even if its static build was never published.
     $catalogPath=Join-Path $sdk ('.work/map-static-catalogs/'+$ModName+'.manifest')
     $package=$null
@@ -291,53 +297,59 @@ try{
         Stop-SdkBuildPhase 'Reusing the last successful static output.'
     }
     if($publishPackage){
-        Start-SdkBuildPhase 7 'Merging assets';Stop-SdkBuildPhase 'Skipped: no separate post-build asset merge is enabled.'
-        Start-SdkBuildPhase 8 'Fixing assets'
+        Start-SdkBuildPhase 5 'Fixing assets'
         if($null-ne $core.AssetCount){Write-SdkBuildLine ('Compiled assets: '+$core.AssetCount)}
         if($core.Asset){Write-SdkBuildLine ('Primary asset: '+$core.Asset)}
-        Write-SdkBuildLine 'Verified backend receipt and package location; native stream qualification ran during static-data compilation. No legacy RA3 hash-fix tool was run.'
+        Write-SdkBuildLine 'Verified backend receipt and package location; native stream qualification ran during static-data compilation.'
         Stop-SdkBuildPhase
     }
-    Start-SdkBuildPhase 9 'Building maps'
+    Start-SdkBuildPhase 6 'Building maps'
     $mapBuild=@();$cacheRoot=$null;$cacheKey=$null
     if($BuildMaps){
-        $mapStaticPackage=$package
-        if(!$BuildStaticData){
-            Assert-RebornPackagePath $catalogPath
-            $savedStatic=if($stages.ContainsKey('Static')){Join-Path $stages['Static'].Payload 'data/mod.manifest'}else{$null}
-            if($savedStatic -and (Test-Path -LiteralPath $savedStatic)){
-                $mapStaticPackage=$savedStatic
-                # Reborn: show exactly which saved manifest supplies static references to this map build.
-                Write-SdkBuildLine ("Build Static Data is unchecked. Map build uses saved static manifest: " + $savedStatic)
-            }elseif(Test-Path -LiteralPath $catalogPath -PathType Leaf){
-                $mapStaticPackage=$catalogPath
-                Write-SdkBuildLine 'Map check uses the static catalog from the last successful local static compile.'
-            }else{
-                $mapStaticPackage=Get-RebornPreviousMapProvider $expectedOutput $ModName
-                if($mapStaticPackage){Write-SdkBuildLine 'Map check uses the verified static catalog from the last successful local package.'}
-                else{Write-SdkBuildLine 'Map check uses stock and selected global streams. No previous local mod static catalog was found.'}
+        # Reborn: discover first so an empty map list skips provider resolution, hashing and cache creation.
+        $mapDataRoot=Split-Path -Parent $ModXml
+        $mapSkipReason=$null
+        $mapFolders=@(Get-RebornOfficialMapFolders $mapDataRoot -OfficialMapDirectory $OfficialMapDirectory -OfficialMapDirectories $officialMapDirectories -SkipReason ([ref]$mapSkipReason))
+        if(!$mapFolders.Count){Stop-SdkBuildPhase $mapSkipReason}
+        else{
+            $mapStaticPackage=$package
+            if(!$BuildStaticData){
+                Assert-RebornPackagePath $catalogPath
+                $savedStatic=if($stages.ContainsKey('Static')){Join-Path $stages['Static'].Payload 'data/mod.manifest'}else{$null}
+                if($savedStatic -and (Test-Path -LiteralPath $savedStatic)){
+                    $mapStaticPackage=$savedStatic
+                    # Reborn: show exactly which saved manifest supplies static references to this map build.
+                    Write-SdkBuildLine ("Build Static Data is unchecked. Map build uses saved static manifest: " + $savedStatic)
+                }elseif(Test-Path -LiteralPath $catalogPath -PathType Leaf){
+                    $mapStaticPackage=$catalogPath
+                    Write-SdkBuildLine 'Map check uses the static catalog from the last successful local static compile.'
+                }else{
+                    $mapStaticPackage=Get-RebornPreviousMapProvider $expectedOutput $ModName
+                    if($mapStaticPackage){Write-SdkBuildLine 'Map check uses the verified static catalog from the last successful local package.'}
+                    else{Write-SdkBuildLine 'Map check uses stock and selected global streams. No previous local mod static catalog was found.'}
+                }
             }
-        }
-        # Reborn: check saved map witnesses at lookup; newly compiled maps bring their captured inputs.
-        $roots=@($sdk,$settings.SdkDataRoot,$settings.UprisingXmlRoot)
-        $witness=New-RebornMapWitness $roots
-        if(!$ValidateOnly){
-            $cacheRoot=Join-Path $expectedOutput ($ModName+'/Maps')
-            $cacheKey=Get-RebornMapCacheKey $sdk $settings $expectedCompiler $StaticManifest $GlobalManifest $globalBuild.MapContext $mapStaticPackage $run
-        }
-        Build-RebornMaps (Split-Path -Parent $ModXml) $sdk $settings $StaticManifest $GlobalManifest $expectedCompiler $run $detail $globalBuild.MapContext ([ref]$mapBuild) $mapStaticPackage -OfficialMapDirectory $OfficialMapDirectory -OfficialMapDirectories $officialMapDirectories -CacheRoot $cacheRoot -CacheKey $cacheKey -Witness $witness -ForceRebuild:($ForceRebuildMaps -or $ValidateOnly)
-        if($mapBuild.Count){
-            # Reborn: changed shared providers invalidate new cache entries, not the compiled generation.
-            if($cacheRoot -and (Get-RebornMapCacheKey $sdk $settings $expectedCompiler $StaticManifest $GlobalManifest $globalBuild.MapContext $mapStaticPackage $run)-cne $cacheKey){
-                Write-SdkBuildLine 'Map cache not saved: shared providers changed during the build.'
-                $cacheRoot=$null
+            # Reborn: check saved map witnesses at lookup; newly compiled maps bring their captured inputs.
+            $roots=@($sdk,$settings.SdkDataRoot,$settings.UprisingXmlRoot)
+            $witness=New-RebornMapWitness $roots
+            if(!$ValidateOnly){
+                $cacheRoot=Join-Path $expectedOutput ($ModName+'/Maps')
+                $cacheKey=Get-RebornMapCacheKey $sdk $settings $expectedCompiler $StaticManifest $GlobalManifest $globalBuild.MapContext $mapStaticPackage $run
             }
-            if($publishPackage){Publish-RebornMapOutputs $mapBuild (Join-Path (Split-Path -Parent (Split-Path -Parent $ModXml)) 'Misc') -Witnessed}
-            $rebuilt=@($mapBuild | Where-Object Fresh).Count
-            Stop-SdkBuildPhase ('Maps compiled: '+$rebuilt+'; reused: '+($mapBuild.Count-$rebuilt))
-        }else{Stop-SdkBuildPhase}
+            Build-RebornMaps $mapDataRoot $sdk $settings $StaticManifest $GlobalManifest $expectedCompiler $run $detail $globalBuild.MapContext ([ref]$mapBuild) $mapStaticPackage -OfficialMapDirectory $OfficialMapDirectory -OfficialMapDirectories $officialMapDirectories -SelectedFolders $mapFolders -CacheRoot $cacheRoot -CacheKey $cacheKey -Witness $witness -ForceRebuild:($ForceRebuildMaps -or $ValidateOnly)
+            if($mapBuild.Count){
+                # Reborn: changed shared providers invalidate new cache entries, not the compiled generation.
+                if($cacheRoot -and (Get-RebornMapCacheKey $sdk $settings $expectedCompiler $StaticManifest $GlobalManifest $globalBuild.MapContext $mapStaticPackage $run)-cne $cacheKey){
+                    Write-SdkBuildLine 'Map cache not saved: shared providers changed during the build.'
+                    $cacheRoot=$null
+                }
+                if($publishPackage){Publish-RebornMapOutputs $mapBuild (Join-Path (Split-Path -Parent (Split-Path -Parent $ModXml)) 'Misc') -Witnessed}
+                $rebuilt=@($mapBuild | Where-Object Fresh).Count
+                Stop-SdkBuildPhase ('Maps compiled: '+$rebuilt+'; reused: '+($mapBuild.Count-$rebuilt))
+            }else{Stop-SdkBuildPhase}
+        }
     }else{Stop-SdkBuildPhase 'Skipped: [Optional] Build Maps is unchecked.'}
-    Start-SdkBuildPhase 10 'Creating big files'
+    Start-SdkBuildPhase 7 'Creating big files'
     if(!$publishPackage){
         Stop-SdkBuildPhase 'Skipped: [Optional] Final BIG and SKUDef publication is disabled.'
         if(!$ValidateOnly){
@@ -373,7 +385,7 @@ try{
     }
     $hash=(Get-FileHash -LiteralPath $package).Hash
     Stop-SdkBuildPhase
-    Start-SdkBuildPhase 11 'Creating skudef file'
+    Start-SdkBuildPhase 8 'Creating skudef file'
     $final=Publish-RebornFinalPackage $ModName $ModVersion $package (Join-Path (Split-Path -Parent (Split-Path -Parent $ModXml)) 'Misc') $FinalModsRoot
     try{
         Save-RebornBuildStages $stages $expectedOutput $ModName
@@ -389,7 +401,7 @@ try{
         [IO.File]::WriteAllLines((Join-Path $output 'last-build.log'),[string[]](@($script:BuildLogLines)+@('Build Completed')))
     }catch{Write-SdkBuildLine ('Warning: ALPHA112 Final package published at '+$final.SkuDefPath+'; saved output/log refresh failed: '+$_.Exception.Message)}
     if(Test-Path -LiteralPath $detail){Copy-Item -LiteralPath $detail -Destination (Join-Path $sdk '.work/last-detail.log') -Force}
-    Write-SdkBuildLine 'Publication completed; game installation files were not modified; no game was launched.'
+    Write-SdkBuildLine 'Publication completed'
 }catch{
     Write-SdkBuildLine ('Error: ALPHA110 '+$_.Exception.Message)
     Write-SdkBuildLine ('Critical: ALPHA111 Build Failed during '+$script:PhaseLabel+'. No successful new publication.')
@@ -399,4 +411,4 @@ try{
     if($runOwned){if($detail -and (Test-Path -LiteralPath $detail)){Copy-Item -LiteralPath $detail -Destination (Join-Path $sdk '.work/last-failure-detail.log') -Force;Write-SdkBuildLine ('Detailed failure log: '+(Join-Path $sdk '.work/last-failure-detail.log'))}else{Write-SdkBuildLine 'No backend compiler log was generated for this failure.'};Write-SdkBuildLine ('Failure log: '+(Join-Path $sdk '.work/last-failure.log'));[IO.File]::WriteAllLines((Join-Path $sdk '.work/last-failure.log'),$script:BuildLogLines)}
     exit 1
 }
-finally{try{if($stageOwned -and (Test-Path -LiteralPath $stage)){Remove-DevAlphaOwned $stage (Join-Path $sdk 'builtmods')};if($runOwned -and (Test-Path -LiteralPath $run)){Remove-DevAlphaOwned $run (Join-Path $sdk '.work')}}finally{$env:REBORN_SILENT_MODE=$previousSilentMode;$env:REBORN_DEVELOPER_BUILD_TESTS=$previousDeveloperTests;if($lock){$lock.Dispose()};if($publishHeld){$publishMutex.ReleaseMutex()};if($publishMutex){$publishMutex.Dispose()};if($cancelEvent){$cancelEvent.Dispose()}}}
+finally{try{if($stageOwned -and (Test-Path -LiteralPath $stage)){Remove-DevAlphaOwned $stage (Join-Path $sdk 'builtmods')};if($runOwned -and (Test-Path -LiteralPath $run)){Remove-DevAlphaOwned $run (Join-Path $sdk '.work')}}finally{$env:REBORN_SILENT_MODE=$previousSilentMode;$env:REBORN_DEVELOPER_BUILD_TESTS=$previousDeveloperTests;$env:REBORN_EXTERNAL_AUDIO_ENCODER=$previousAudioEncoder;if($lock){$lock.Dispose()};if($publishHeld){$publishMutex.ReleaseMutex()};if($publishMutex){$publishMutex.Dispose()};if($cancelEvent){$cancelEvent.Dispose()}}}

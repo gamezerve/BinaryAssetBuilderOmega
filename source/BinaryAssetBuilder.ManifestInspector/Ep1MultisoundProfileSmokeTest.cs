@@ -60,7 +60,7 @@ internal static class Ep1MultisoundProfileSmokeTest
                 baseline.Add(instance.Handle.Name, actual);
             }
             XmlElement root = (XmlElement)main.XmlNode, first = root.ChildNodes.OfType<XmlElement>().First();
-            foreach (var change in new[] { (root, "id", "ChangedRoot"), (root, "TypeId", "0"), (root, "Control", "LOOP"),
+            foreach (var change in new[] { (root, "id", "ChangedRoot"), (root, "TypeId", "0"), (root, "Control", "PLAY_ONE LOOP"),
                 (root, "inheritFrom", "Other"), (root, "Unknown", "x"), (first, "TypeId", "0"), (first, "Weight", "-1"),
                 (first, "Weight", "=Unknown"), (first, "Volume", "100"), (first, "PitchShiftLow", "0"),
                 (first, "PlayPercent", "100"), (first, "VolumeShift", "0") })
@@ -113,7 +113,11 @@ internal static class Ep1MultisoundProfileSmokeTest
             Reject(() => isolated.GetExtendedTypeInformation(0x844D7B9Fu)); Reject(() => isolated.ReInitialize(TargetPlatform.Xbox360));
             Reject(() => isolated.ProcessInstance(repeated.SelfInstances.First())); isolated.ReInitialize(TargetPlatform.Win32);
             Equal(baseline[repeated.SelfInstances.First().Handle.Name], isolated.ProcessInstance(repeated.SelfInstances.First()));
-            if (stockManifests.Length > 0) CheckStock(plugin, repeated, stockManifests);
+            if (stockManifests.Length > 0)
+            {
+                CheckStock(plugin, repeated, stockManifests);
+                CheckStock(plugin, ReadStockAdmissionFixtures(processor, directory), stockManifests, allowOverridable: true);
+            }
             processor.Cache = null!;
             ExpectPolicy(() => processor.ProcessDocumentInternal("missing", "missing", null!, new DocumentProcessor.ProcessOptions { GenerateOutput = true }));
             Require(!Directory.EnumerateFiles(directory, "*.bin").Any(), "Sound compiler profile wrote production streams.");
@@ -176,9 +180,22 @@ internal static class Ep1MultisoundProfileSmokeTest
     }
 
     //-------------------------------------------------------------------------------------------------
-    /** Reborn: compare checked compiler buffers and concretely prepared tuples with the three selected stock Multisounds. */
+    /** Reborn: force the two genuine retail declarations through the experimental profile and ordinary dependency resolver. */
     //-------------------------------------------------------------------------------------------------
-    private static void CheckStock(IAssetBuilderPlugin plugin, AssetDeclarationDocument document, string[] manifests)
+    private static AssetDeclarationDocument ReadStockAdmissionFixtures(DocumentProcessor processor, string directory)
+    {
+        string source = Path.Combine(directory, "reborn-retail-admission.xml");
+        File.WriteAllText(source, Xml("<Multisound id=\"SOV_TeslaTrooper_EMDisruptorsLoopMS\" Control=\"LOOP\">"
+            + "<Subsound>SOV_TeslaTrooper_EMDisruptorsStart</Subsound><Subsound>SOV_TeslaTrooper_EMDisruptorsLoop1</Subsound></Multisound>"
+            + "<Multisound id=\"JAP_NanoSwarm_ShieldLoopMS\"><Subsound>JAP_NanoSwarm_ShieldLoop</Subsound>"
+            + "<Subsound>A02_SuperNanoShield_Loop</Subsound></Multisound>"));
+        return Read(processor, source);
+    }
+
+    //-------------------------------------------------------------------------------------------------
+    /** Reborn: compare checked compiler buffers and concrete tuples with the selected stock Multisounds. */
+    //-------------------------------------------------------------------------------------------------
+    private static void CheckStock(IAssetBuilderPlugin plugin, AssetDeclarationDocument document, string[] manifests, bool allowOverridable = false)
     {
         Settings.Current.ProcessedExternalManifests = manifests.Select(Path.GetFullPath).ToArray();
         Dictionary<string, (Relo.Chunk Data, uint[] Names)> chunks = new(StringComparer.Ordinal);
@@ -197,9 +214,9 @@ internal static class Ep1MultisoundProfileSmokeTest
             if (!metadata.Assets.Any(asset => chunks.ContainsKey(asset.Name))) continue;
             foreach (ManifestAsset asset in metadata.Assets.Where(asset => chunks.ContainsKey(asset.Name)))
                 Require(asset.References.Select(reference => (reference.TypeId, reference.InstanceId)).SequenceEqual(identities[asset.Name]), "Prepared sound tuples differ from stock.");
-            MultisoundNativeSmokeTest.Compare(chunks, path); count++;
+            MultisoundNativeSmokeTest.Compare(chunks, path, allowOverridable); count++;
         }
-        Require(count > 0, "Stock profile comparison requires a manifest with all three selected Multisounds.");
+        Require(count > 0, "Stock profile comparison requires one manifest with all selected Multisounds.");
     }
 
     //-------------------------------------------------------------------------------------------------

@@ -29,7 +29,8 @@ internal static class StrafeAreaUpdateContract
             {
                 int offset = fields[FastHash.GetHashCode(field.Name)].Offset;
                 // Reborn: retail metadata uses target zero for absent optional references.
-                if (offset == 0 && field.FieldType == typeof(Relo.AssetReference<WeaponTemplate>))
+                if (offset == 0 && (field.FieldType == typeof(Relo.AssetReference<WeaponTemplate>) ||
+                    field.Name == nameof(StrafeAreaUpdateModuleData.SecondaryWeaponName)))
                     continue;
                 if (offset - module.Native != Marshal.OffsetOf<StrafeAreaUpdateModuleData>(field.Name).ToInt32())
                     throw new InvalidDataException("Stock StrafeAreaUpdate field offset differs: " + field.Name);

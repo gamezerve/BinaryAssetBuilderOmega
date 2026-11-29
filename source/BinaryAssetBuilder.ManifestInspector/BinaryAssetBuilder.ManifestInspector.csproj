@@ -20,8 +20,6 @@
   <!-- Reborn: embed the reviewed metadata row layouts used by normal builds. -->
   <ItemGroup>
     <EmbeddedResource Include="Ep1MetadataRules.json" LogicalName="Ep1MetadataRules.json" />
-    <!-- Reborn: bounded reference records for legacy fixed-shape GameObject verification. -->
-    <EmbeddedResource Include="*.verification.bin" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- Reborn: deploy the existing native PC audio encoder with the same synchronized compiler generation. -->

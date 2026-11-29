@@ -94,12 +94,11 @@ public static partial class Marshaler
     }
 
     //-------------------------------------------------------------------------------------------------
-    /** Reborn: compile every original AIBuildDelayRange attribute, graph and ordered list without legacy KW fields. */
+    /** Reborn: serialize the five native delay-range fields and leave the pipeline-only XML id in the source graph. */
     //-------------------------------------------------------------------------------------------------
     public static unsafe void Marshal(Node node,Ep1AIBuildDelayRange* target,Tracker state)
     {
         if(node is null)return;
-        Marshal(node.GetAttributeValue(nameof(Ep1AIBuildDelayRange.id),null),&target->id,state);
         Marshal(node.GetAttributeValue(nameof(Ep1AIBuildDelayRange.MinDelay),"0s"),&target->MinDelay,state);
         Marshal(node.GetAttributeValue(nameof(Ep1AIBuildDelayRange.MaxDelay),"0s"),&target->MaxDelay,state);
         Marshal(node.GetAttributeValue(nameof(Ep1AIBuildDelayRange.MinTTKRatio),"1"),&target->MinTTKRatio,state);

@@ -63,8 +63,10 @@ public sealed class Ra3Ep1MultisoundPlugin : IAssetBuilderPlugin, IAssetBuilderO
             throw new NotSupportedException("Multisound requires current schema-bound identity and complete strong dependency preparation without inheritance/custom/weak/file metadata.");
         string id = root.GetAttribute("id");
         if (id.Length == 0 || id.Length > 128 || id != id.Trim()) throw new NotSupportedException("Multisound root ID is not bounded.");
-        if (root.GetAttribute("Control") != "" && root.GetAttribute("Control") != "PLAY_ONE")
-            throw new NotSupportedException("Only stock-proven default/PLAY_ONE control is admitted.");
+        // Reborn: the retail Tesla disruptor definition uses LOOP alone, never the combined bitmask.
+        string control = root.GetAttribute("Control");
+        if (control != "" && control != "PLAY_ONE" && control != "LOOP")
+            throw new NotSupportedException("Only stock-proven default/PLAY_ONE/LOOP control is admitted.");
         int count = 0;
         HashSet<ulong> identities = new();
         foreach (XmlNode child in root.ChildNodes)
@@ -114,14 +116,19 @@ public sealed class Ra3Ep1MultisoundPlugin : IAssetBuilderPlugin, IAssetBuilderO
         if (expected.TypeId == 0) expected.TypeName = "BaseAudioEventInfo";
         InstanceHandle original = instance.ReferencedInstances[ordinal], concrete = instance.ValidatedReferencedInstances[ordinal];
         if (original == null || concrete == null
-            || expected.TypeName != "BaseAudioEventInfo" && expected.TypeName != "AudioEvent" && expected.TypeName != "Multisound"
+            || expected.TypeName != "BaseAudioEventInfo" && !ConcreteSound(expected.TypeName)
             || original.TypeName != expected.TypeName || original.TypeId != expected.TypeId || original.InstanceId != expected.InstanceId
             || concrete.InstanceId != expected.InstanceId || concrete.TypeId != new InstanceHandle(concrete.TypeName, concrete.InstanceName).TypeId
             || concrete.InstanceId != InstanceHandle.GetInstanceId(concrete.InstanceName)
-            || concrete.TypeName != "AudioEvent" && concrete.TypeName != "Multisound"
+            || !ConcreteSound(concrete.TypeName)
             || expected.TypeName != "BaseAudioEventInfo" && expected.TypeName != concrete.TypeName)
             throw new NotSupportedException("Subsound concrete identity does not match its normalized dependency slot.");
     }
+
+    //-------------------------------------------------------------------------------------------------
+    /** Reborn: accept the three concrete types independently witnessed by stock Multisound streams. */
+    //-------------------------------------------------------------------------------------------------
+    private static bool ConcreteSound(string type) => type is "AudioEvent" or "AudioEventOverridable" or "Multisound";
 
     //-------------------------------------------------------------------------------------------------
     /** Reborn: require official schema types, bounded attributes and intact compiler-injected type identities. */

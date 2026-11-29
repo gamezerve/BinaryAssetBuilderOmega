@@ -8,7 +8,7 @@ namespace BinaryAssetBuilder.ManifestInspector;
 internal static class HighlanderBodyContract
 {
     //-------------------------------------------------------------------------------------------------
-    /** Reborn: admit only the exact fieldless official extension and disclose that its game behavior lacks a populated retail witness. */
+    /** Reborn: admit only the exact fieldless official extension and report the missing retail sample in developer mode. */
     //-------------------------------------------------------------------------------------------------
     internal static void Qualify(XmlSchemaSet schemas)
     {
@@ -16,6 +16,6 @@ internal static class HighlanderBodyContract
         var extension=(schema?.ContentModel as XmlSchemaComplexContent)?.Content as XmlSchemaComplexContentExtension;
         if(extension?.BaseTypeName.Name!="ActiveBodyModuleData"||extension.Attributes.Count!=0||extension.Particle is not XmlSchemaSequence sequence||sequence.Items.Count!=0||Marshal.SizeOf<Ep1ActiveBodyModuleData>()!=76)
             throw new InvalidDataException("HighlanderBody must remain the fieldless official EP1 ActiveBody extension.");
-        Console.WriteLine("Warning: LEGACYMODULE ' HighlanderBody ' uses the official fieldless extension and the retail-qualified EP1 ActiveBody base; no populated Uprising retail witness was found. In-game Highlander behavior is not independently verified.");
+        SdkBuildTests.ReportMissingRetailSample("HighlanderBody");
     }
 }

@@ -109,7 +109,7 @@ internal static class AudioEventNativeSmokeTest
             Float(optionalGolden.InstanceBuffer, 212, 0.25f); Float(optionalGolden.InstanceBuffer, 216, 2);
             optionalGolden.RelocationBuffer = Words(slots.Select(offset => (uint)offset).Append(uint.MaxValue).ToArray());
             Equal(Compile(Read(processor, optional).SelfInstances.Single()), optionalGolden);
-            // Reborn: official validation rejects malformed scalars/flags; explicitly unrecovered LimitGroup cannot silently serialize empty slots.
+            // Reborn: official validation rejects malformed scalars/flags before native compilation.
             foreach (string bad in new[] { "Control=\"UNKNOWN\"", "ShrunkenPitchModifier=\"oops\"" })
             {
                 string negative = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".xml");
@@ -119,17 +119,19 @@ internal static class AudioEventNativeSmokeTest
             }
             string group = Path.Combine(directory, "group.xml");
             File.WriteAllText(group, "<AssetDeclaration xmlns=\"uri:ea.com:eala:asset\"><AudioEvent id=\"Group\"><LimitGroup>First</LimitGroup></AudioEvent></AssetDeclaration>");
-            bool groupRejected = false;
-            try { Compile(Read(processor, group).SelfInstances.Single()); }
-            catch (NotSupportedException exception) when (exception.Message.Contains("LimitGroup", StringComparison.Ordinal)) { groupRejected = true; }
-            Require(groupRejected, "Unrecovered LimitGroup was silently marshalled.");
+            // Reborn: the independent loader evidence fixes count/pointer offsets and the one-word import stride.
+            var grouped = Compile(Read(processor, group).SelfInstances.Single());
+            Require(grouped.InstanceBuffer.Length == 156 && BitConverter.ToUInt32(grouped.InstanceBuffer, 0x74) == 1 &&
+                BitConverter.ToUInt32(grouped.InstanceBuffer, 0x78) == 152 && BitConverter.ToUInt32(grouped.InstanceBuffer, 152) == 1 &&
+                grouped.RelocationBuffer.SequenceEqual(Words(0x78, uint.MaxValue)) &&
+                grouped.ImportsBuffer.SequenceEqual(Words(152, uint.MaxValue)), "AudioEvent LimitGroup list or typed import differs.");
             string recovery = Path.Combine(directory, "recovery.xml"); File.Copy(source, recovery);
             Equal(Compile(Read(processor, recovery).SelfInstances.Single()), golden);
             string extendedRecovery = Path.Combine(directory, "extended-recovery.xml"); File.Copy(extended, extendedRecovery);
             foreach (InstanceDeclaration sound in Read(processor, extendedRecovery).SelfInstances)
                 Equal(Compile(sound), expected[sound.Handle.Name].Data);
             Require(!Directory.EnumerateFiles(directory, "*.bin").Any(), "Audio native proof emitted streams.");
-            Console.WriteLine("AudioEvent native self-test: OK (isolated 128/152/12 layout; unchanged legacy 96/120/8; five stock goldens; defaults/EP1 flags/weighted lists/optional pointers; LimitGroup rejected; no audio plugin/codec)");
+            Console.WriteLine("AudioEvent native self-test: OK (isolated 128/152/12 layout; unchanged legacy 96/120/8; five stock goldens; defaults/EP1 flags/weighted lists/optional pointers; LimitGroup row and import; no audio plugin/codec)");
         }
         finally { Settings.Current = saved; }
     }

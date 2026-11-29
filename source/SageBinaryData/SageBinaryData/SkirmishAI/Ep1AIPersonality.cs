@@ -72,7 +72,7 @@ public unsafe struct Ep1AIResourceMultiplierCheat
 [StructLayout(LayoutKind.Sequential)]
 public unsafe struct Ep1AIBuildDelayRange
 {
-    public AnsiString id;
+    // Reborn: the XML id is an inheritance key only. Retail advances the runtime list by 0x14 bytes.
     public Time MinDelay;
     public Time MaxDelay;
     public float MinTTKRatio;

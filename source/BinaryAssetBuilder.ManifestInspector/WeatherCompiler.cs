@@ -17,6 +17,16 @@ internal static class WeatherCompiler
             sizeof(CloudType) != 8 || sizeof(WeatherData) != 12)
             throw new InvalidDataException("EP1 Weather native layout differs.");
         var xml = SdkXmlDiagnostics.Parse(Encoding.UTF8.GetBytes(source.OuterXml));
+        // Reborn: retail dereferences both vector pointers whenever the outer Cloud record is present.
+        if (xml.DocumentElement!["Cloud", SchemaSet.XmlNamespace] is { } cloud)
+        {
+            var missing = new[] { nameof(CloudType.CloudTextureSize), nameof(CloudType.CloudOffsetPerSecond) }
+                .Where(name => cloud[name, SchemaSet.XmlNamespace] is null).ToArray();
+            if (missing.Length != 0)
+                throw SdkXmlDiagnostics.At(new InvalidDataException(
+                    "Weather Cloud requires both CloudTextureSize and CloudOffsetPerSecond; missing " +
+                    string.Join(", ", missing) + "."), cloud);
+        }
         var namespaces = new XmlNamespaceManager(xml.NameTable);
         namespaces.AddNamespace("ea", SchemaSet.XmlNamespace);
         Ep1Weather* root;

@@ -10,4 +10,13 @@ internal static class SdkBuildTests
     /** Reborn: required stock metadata loading is ordinary progress in fast builds; only a developer comparison may claim qualification PASS. */
     //-------------------------------------------------------------------------------------------------
     internal static void MetadataProgress(string name,string developerMessage,string detail)=>Console.WriteLine(Enabled?developerMessage:"Native metadata ready: "+name+" ("+detail+").");
+
+    //-------------------------------------------------------------------------------------------------
+    /** Reborn: distinguish a missing retail comparison sample from an unsupported source feature. */
+    //-------------------------------------------------------------------------------------------------
+    internal static void ReportMissingRetailSample(string source)
+    {
+        if (Enabled)
+            Console.WriteLine($"Warning: NATIVEWITNESS '{source}' has no populated retail Uprising sample for comparison. Schema and native layout validation still apply.");
+    }
 }

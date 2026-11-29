@@ -21,6 +21,8 @@ public sealed class Ra3Ep1AudioEventPlugin : IAssetBuilderPlugin, IAssetBuilderO
     public bool AllowOverridableAuthoring { get; set; }
     // Reborn: the normal route enables these forms only after independent original native control/list witness qualification.
     public bool AllowExtendedStockAuthoring { get; set; }
+    // Reborn: only the ordinary EP1 authoring route opts into verified group imports.
+    public bool AllowLimitGroupAuthoring { get; set; }
     public string ProfileName => "RA3EP1-AudioEvent-Experimental-v1";
     public bool CanWriteProductionOutput => false;
     public bool CanUseBuildCache => false;
@@ -90,7 +92,7 @@ public sealed class Ra3Ep1AudioEventPlugin : IAssetBuilderPlugin, IAssetBuilderO
                 throw new NotSupportedException("AudioEvent control flag is not stock-proven in this profile.");
         if (!AllowSchemaSubmixSliders && root.HasAttribute("SubmixSlider") && root.GetAttribute("SubmixSlider") != "SOUNDFX" && !(AllowAmbientAuthoring && root.GetAttribute("SubmixSlider") == "AMBIENT"))
             throw new NotSupportedException("Only explicit stock-proven SOUNDFX slider is admitted.");
-        int count = 0, extraBytes = root.HasAttribute("SubmixSlider") ? 4 : 0, relocations = root.HasAttribute("SubmixSlider") ? 1 : 0;
+        int count = 0, fileCount = 0, extraBytes = root.HasAttribute("SubmixSlider") ? 4 : 0, relocations = root.HasAttribute("SubmixSlider") ? 1 : 0;
         HashSet<string> ranges = new(StringComparer.Ordinal), lists = new(StringComparer.Ordinal);
         HashSet<ulong> identities = new();
         foreach (XmlNode node in root.ChildNodes)
@@ -99,19 +101,32 @@ public sealed class Ra3Ep1AudioEventPlugin : IAssetBuilderPlugin, IAssetBuilderO
             string name = child.LocalName;
             if (name == "Attack" || name == "Sound" || name == "Decay")
             {
-                if (!AllowExtendedStockAuthoring && count >= 32) throw new NotSupportedException("AudioEvent admits at most 32 AudioFile references.");
+                if (!AllowExtendedStockAuthoring && fileCount >= 32) throw new NotSupportedException("AudioEvent admits at most 32 AudioFile references.");
                 CheckElement(child, name, "AudioFileRefWithWeight", new[] { "Weight", "Volume" });
                 if (child.HasAttribute("Volume") && child.GetAttribute("Volume") != "100")
                     throw new NotSupportedException("Nondefault child Volume is not stock-proven.");
                 foreach (XmlNode value in child.ChildNodes)
                     if (value is not XmlText && value is not XmlWhitespace && value is not XmlSignificantWhitespace && value is not XmlComment)
                         throw new NotSupportedException("AudioFile child requires plain reference text.");
-                CheckImport(child.InnerText, instance, count);
+                CheckImport(child.InnerText, instance, count, "AudioFile");
+                fileCount++;
                 InstanceHandle target = instance.ValidatedReferencedInstances[count++];
                 // Reborn: repeated concrete files retain their original occurrence and weight; never collapse authored random/sequence choices.
                 if (!identities.Add(((ulong)target.TypeId << 32) | target.InstanceId) && !AllowExtendedStockAuthoring)
                     throw new NotSupportedException("Repeated concrete AudioFile aliases are not admitted.");
                 if (lists.Add(name)) relocations++;
+            }
+            // Reborn: retain each typed group as a strong import into a four-byte native row.
+            else if (name == "LimitGroup")
+            {
+                if (!AllowLimitGroupAuthoring) throw new NotSupportedException("AudioEvent LimitGroup is not admitted by this profile.");
+                CheckElement(child, name, "AudioEventLimitGroupRef", Array.Empty<string>());
+                foreach (XmlNode value in child.ChildNodes)
+                    if (value is not XmlText && value is not XmlWhitespace && value is not XmlSignificantWhitespace && value is not XmlComment)
+                        throw new NotSupportedException("LimitGroup requires plain reference text.");
+                CheckImport(child.InnerText, instance, count++, "AudioEventLimitGroup");
+                if (lists.Add(name)) relocations++;
+                extraBytes += 4;
             }
             else if (AllowSchemaSubmixSliders && name == "VolumeSliderMultiplier")
             {
@@ -152,7 +167,7 @@ public sealed class Ra3Ep1AudioEventPlugin : IAssetBuilderPlugin, IAssetBuilderO
         using Tracker tracker = new((void**)&native, (uint)sizeof(Marshaler.Ep1AudioEvent), false);
         Marshaler.Marshal(new Node(copy.DocumentElement.CreateNavigator(), ns), native, tracker);
         Chunk chunk = new();
-        if (!tracker.MakeRelocatable(chunk) || chunk.InstanceBuffer.Length != checked(152 + count * 12 + extraBytes)
+        if (!tracker.MakeRelocatable(chunk) || chunk.InstanceBuffer.Length != checked(152 + fileCount * 12 + extraBytes)
             || chunk.RelocationBuffer.Length != (relocations == 0 ? 0 : (relocations + 1) * 4)
             || chunk.ImportsBuffer.Length != (count == 0 ? 0 : (count + 1) * 4))
             throw new InvalidOperationException("AudioEvent native buffer shape differs.");
@@ -160,26 +175,27 @@ public sealed class Ra3Ep1AudioEventPlugin : IAssetBuilderPlugin, IAssetBuilderO
     }
 
     //-------------------------------------------------------------------------------------------------
-    /** Reborn: accept only one core-normalized ordinal whose original and concrete AudioFile identities match current text exactly. */
+    /** Reborn: accept only one core-normalized ordinal whose original and concrete native identities match the declared reference family. */
     //-------------------------------------------------------------------------------------------------
-    private static void CheckImport(string value, InstanceDeclaration instance, int ordinal)
+    private static void CheckImport(string value, InstanceDeclaration instance, int ordinal, string type)
     {
         int slash = value.LastIndexOf('\\');
         if (slash <= 0 || value.IndexOf('\\') != slash
             || !uint.TryParse(value.Substring(slash + 1), NumberStyles.None, CultureInfo.InvariantCulture, out uint index)
             || index != ordinal || index >= instance.ReferencedInstances.Count)
-            throw new NotSupportedException("AudioFile requires its ordered core-normalized selector.");
+            throw new NotSupportedException(type + " requires its ordered core-normalized selector.");
         string name = value.Substring(0, slash); int colon = name.IndexOf(':');
         if (name != name.Trim() || name.StartsWith("=", StringComparison.Ordinal) || colon == 0
             || colon == name.Length - 1 || colon != name.LastIndexOf(':') || name.Length > 256)
-            throw new NotSupportedException("AudioFile normalized name is invalid.");
-        InstanceHandle expected = new(name); if (expected.TypeId == 0) expected.TypeName = "AudioFile";
+            throw new NotSupportedException(type + " normalized name is invalid.");
+        InstanceHandle expected = new(name); if (expected.TypeId == 0) expected.TypeName = type;
+        uint typeId = FastHash.GetHashCode(type);
         InstanceHandle original = instance.ReferencedInstances[ordinal], concrete = instance.ValidatedReferencedInstances[ordinal];
-        if (expected.TypeName != "AudioFile" || original == null || concrete == null || original.TypeName != "AudioFile"
-            || original.TypeId != 0x166B084Du || original.InstanceId != expected.InstanceId
-            || concrete.TypeName != "AudioFile" || concrete.TypeId != 0x166B084Du || concrete.InstanceId != expected.InstanceId
+        if (expected.TypeName != type || original == null || concrete == null || original.TypeName != type
+            || original.TypeId != typeId || original.InstanceId != expected.InstanceId
+            || concrete.TypeName != type || concrete.TypeId != typeId || concrete.InstanceId != expected.InstanceId
             || concrete.InstanceId != InstanceHandle.GetInstanceId(concrete.InstanceName))
-            throw new NotSupportedException("AudioFile identity does not match its prepared slot.");
+            throw new NotSupportedException(type + " identity does not match its prepared slot.");
     }
 
     //-------------------------------------------------------------------------------------------------

@@ -23,8 +23,8 @@ public struct StrafeAreaUpdateModuleData
 {
     public UpdateModuleData Base;
     public AssetReference<WeaponTemplate> WeaponName;
-    // Reborn: retail EP1 places the optional secondary weapon before the radius.
-    public AssetReference<WeaponTemplate> SecondaryWeaponName;
+    // Reborn: retail EP1 dereferences the optional secondary slot before reading the linked weapon.
+    public unsafe AssetReference<WeaponTemplate>* SecondaryWeaponName;
     public float Radius;
     public float MinRadius;
     public float PreattackDistance;

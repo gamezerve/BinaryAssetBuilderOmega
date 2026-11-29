@@ -12,7 +12,7 @@ function Copy-RebornSupportTree([string]$Source,[string]$Destination) {
     }
 }
 $null=New-Item -ItemType Directory -Force -Path (Join-Path $Sdk 'scripts')
-foreach($name in @('Invoke-Ra3Ep1DevAlphaBuild.ps1','Invoke-Ra3Ep1ConscriptAlphaBuild.ps1','Invoke-Ra3Ep1AlphaBuild.ps1','New-Ra3Ep1MissingArtPlaceholders.ps1','Ra3Ep1BuildLog.ps1','Ra3Ep1GlobalData.ps1','Ra3Ep1BuildStages.ps1','Ra3Ep1Maps.ps1','Ra3Ep1MapCache.ps1','Ra3Ep1FinalPackage.ps1','Ra3Ep1PortablePaths.ps1')){
+foreach($name in @('Invoke-Ra3Ep1DevAlphaBuild.ps1','Invoke-Ra3Ep1ConscriptAlphaBuild.ps1','Invoke-Ra3Ep1AlphaBuild.ps1','New-Ra3Ep1MissingArtPlaceholders.ps1','Ra3Ep1BuildLog.ps1','Ra3Ep1GlobalData.ps1','Ra3Ep1BuildStages.ps1','Ra3Ep1Maps.ps1','Ra3Ep1MapCache.ps1','Ra3Ep1FinalPackage.ps1','Ra3Ep1PortablePaths.ps1','Prepare-Ra3Ep1RetailCatalogs.ps1')){
     Copy-Item -LiteralPath (Join-Path $Repository ('scripts/'+$name)) -Destination (Join-Path $Sdk ('scripts/'+$name)) -Force
 }
 # Reborn: legacy Windows PowerShell runs synchronization too, so avoid requiring its unavailable Path.GetRelativePath API.
@@ -21,5 +21,7 @@ Copy-RebornSupportTree (Join-Path $Repository 'schemas/ra3ep1/xsd') (Join-Path $
 # Reborn: keep dependency/copy guidance inside the portable folder rather than linking only to repository documentation.
 if(Test-Path -LiteralPath (Join-Path $Repository 'docs/PORTABLE_ALPHA.md')){
     $null=New-Item -ItemType Directory -Force -Path (Join-Path $Sdk 'Documentation')
+    # Reborn: make the catalog preparation instructions available without a repository checkout.
+    Copy-Item -LiteralPath (Join-Path $Repository 'docs/RA3EP1_LOCAL_RETAIL_CATALOG.md') -Destination (Join-Path $Sdk 'Documentation/RA3EP1_LOCAL_RETAIL_CATALOG.md') -Force
     Copy-Item -LiteralPath (Join-Path $Repository 'docs/PORTABLE_ALPHA.md') -Destination (Join-Path $Sdk 'Documentation/PortableSDK.md') -Force
 }

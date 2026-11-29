@@ -143,7 +143,7 @@ internal static class MultisoundNativeSmokeTest
     //-------------------------------------------------------------------------------------------------
     /** Reborn: compare only selected stock native slices and ordered concrete audio identities, not full game streams. */
     //-------------------------------------------------------------------------------------------------
-    internal static void Compare(Dictionary<string, (Chunk Data, uint[] Names)> expected, string path)
+    internal static void Compare(Dictionary<string, (Chunk Data, uint[] Names)> expected, string path, bool allowOverridable = false)
     {
         ManifestDocument manifest = ManifestReader.Read(File.ReadAllBytes(path));
         TypeRegistryAudit.ValidateTarget(manifest.Header.Version, manifest.Header.AllTypesHash);
@@ -154,7 +154,7 @@ internal static class MultisoundNativeSmokeTest
             if (expected.TryGetValue(asset.Name, out var value))
             {
                 Require(asset.TypeId == 0xA3A7AF37u && asset.TypeHash == 0xF79C5A89u && asset.Tokenized == 0
-                    && asset.References.All(reference => reference.TypeId == 0x844D7B9Fu)
+                    && asset.References.All(reference => reference.TypeId == 0x844D7B9Fu || allowOverridable && reference.TypeId == 0x10845383u)
                     && asset.References.Select(reference => reference.InstanceId).SequenceEqual(value.Names)
                     && value.Data.InstanceBuffer.SequenceEqual(AssetStreamProbe.ReadRange(Path.ChangeExtension(path, ".bin"), null, bin, asset.InstanceDataSize))
                     && value.Data.RelocationBuffer.SequenceEqual(AssetStreamProbe.ReadRange(Path.ChangeExtension(path, ".relo"), null, relo, asset.RelocationDataSize))

@@ -38,6 +38,9 @@ namespace Reborn
         // Reborn: keep the build action and status visible at the bottom even when the map checklist grows.
         private static Panel buildFooter;
         private static Button buildButton;
+        // Reborn: keep the optional encoder setting separate from per-mod build options.
+        private static Button audioEncoderButton;
+        private const string AudioEncoderSettingFile = "uprising-audio-encoder.path";
         private static Control buildButtonOwner;
         private static BuildStatusIndicator buildStatus;
         private static bool buildInProgress;
@@ -102,6 +105,10 @@ namespace Reborn
             buildFooter.Controls.Add(compilerVersion);
             // Reborn: size only the width so the label can center vertically across the footer.
             compilerVersion.Width = compilerVersion.PreferredWidth;
+            // Reborn: keep the browsable per-SDK encoder setting available even with no mod selected.
+            audioEncoderButton = new Button { Name = "rebornAudioEncoder", Text = "Audio Encoder...", Dock = DockStyle.Right, AutoSize = true, AccessibleName = "Audio Encoder Settings" };
+            audioEncoderButton.Click += delegate { ShowAudioEncoderSettings(form, AppDomain.CurrentDomain.BaseDirectory); };
+            buildFooter.Controls.Add(audioEncoderButton);
             if (button != null)
             {
                 // Reborn: reparent the existing button so its event handler, enabled state and build action remain EA's own.
@@ -157,6 +164,82 @@ namespace Reborn
         {
             if (buildButton != null && !buildButton.IsDisposed)
                 buildButton.Enabled = !buildInProgress && (buildButtonOwner == null || buildButtonOwner.Enabled);
+            // Reborn: the worker uses a fixed encoder setting for its lifetime.
+            if (audioEncoderButton != null && !audioEncoderButton.IsDisposed)
+                audioEncoderButton.Enabled = !buildInProgress;
+        }
+
+        //-------------------------------------------------------------------------------------------------
+        /** Reborn: let the user select or clear a local sndconvert executable without copying it or changing their mod. */
+        //-------------------------------------------------------------------------------------------------
+        private static void ShowAudioEncoderSettings(IWin32Window owner, string sdk)
+        {
+            string setting = Path.Combine(sdk, AudioEncoderSettingFile);
+            try
+            {
+                using (var dialog = new Form { Text = "Audio Encoder", StartPosition = FormStartPosition.CenterParent, ClientSize = new Size(570, 125), MinimumSize = new Size(570, 155), MinimizeBox = false, MaximizeBox = false, ShowInTaskbar = false })
+                {
+                    // Reborn: distinguish the packaged recommendation from an explicit user override.
+                    string bundled = Path.Combine(sdk, @"tools\audio\sndconvert.exe");
+                    string selected = ReadAudioEncoderPath(setting);
+                    string fallback = File.Exists(bundled) ? bundled : String.Empty;
+                    string description = fallback.Length > 0 ? "Recommended: bundled sndconvert. Browse only to override it." : "Bundle not installed. Browse to select a local sndconvert.";
+                    var hint = new Label { Text = description + "\nReady-made .easnd files do not require an encoder.", AutoSize = true, Location = new Point(12, 12) };
+                    var path = new TextBox { ReadOnly = true, Text = selected.Length == 0 ? fallback : selected, Left = 12, Top = 55, Width = 463, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, AccessibleName = "External audio encoder path" };
+                    var browse = new Button { Text = "Browse...", Left = 485, Top = 53, Width = 73, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+                    var clear = new Button { Text = "Use Default", Left = 386, Top = 88, Width = 89, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+                    var close = new Button { Text = "Close", Left = 485, Top = 88, Width = 73, Anchor = AnchorStyles.Top | AnchorStyles.Right, DialogResult = DialogResult.Cancel };
+                    clear.Enabled = selected.Length != 0;
+                    browse.Click += delegate
+                    {
+                        using (var picker = new OpenFileDialog { Title = "Select sndconvert.exe", Filter = "Sound converter (*.exe)|*.exe", CheckFileExists = true, RestoreDirectory = true })
+                        {
+                            if (File.Exists(path.Text)) { picker.InitialDirectory = Path.GetDirectoryName(path.Text); picker.FileName = Path.GetFileName(path.Text); }
+                            if (picker.ShowDialog(dialog) != DialogResult.OK) return;
+                            try { SaveAudioEncoderPath(setting, picker.FileName); path.Text = ReadAudioEncoderPath(setting); clear.Enabled = true; }
+                            catch (Exception error) { MessageBox.Show(dialog, error.Message, dialog.Text, MessageBoxButtons.OK, MessageBoxIcon.Error); }
+                        }
+                    };
+                    clear.Click += delegate
+                    {
+                        try { SaveAudioEncoderPath(setting, null); path.Text = fallback; clear.Enabled = false; }
+                        catch (Exception error) { MessageBox.Show(dialog, error.Message, dialog.Text, MessageBoxButtons.OK, MessageBoxIcon.Error); }
+                    };
+                    dialog.Controls.AddRange(new Control[] { hint, path, browse, clear, close });
+                    dialog.CancelButton = close;
+                    dialog.ShowDialog(owner);
+                }
+            }
+            catch (IOException error) { MessageBox.Show(owner, error.Message, "Audio Encoder", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+            catch (UnauthorizedAccessException error) { MessageBox.Show(owner, error.Message, "Audio Encoder", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        //-------------------------------------------------------------------------------------------------
+        /** Reborn: bound the path read and let a stale choice be changed or cleared rather than blocking Studio startup. */
+        //-------------------------------------------------------------------------------------------------
+        private static string ReadAudioEncoderPath(string setting)
+        {
+            if (!File.Exists(setting)) return String.Empty;
+            if (new FileInfo(setting).Length > 32768) return "[Invalid encoder path setting]";
+            return File.ReadAllText(setting).TrimEnd('\r', '\n');
+        }
+
+        //-------------------------------------------------------------------------------------------------
+        /** Reborn: persist only the explicit selected executable via a same-directory replacement. */
+        //-------------------------------------------------------------------------------------------------
+        private static void SaveAudioEncoderPath(string setting, string fullPath)
+        {
+            if (String.IsNullOrEmpty(fullPath)) { File.Delete(setting); return; }
+            if (!Path.IsPathRooted(fullPath) || !String.Equals(Path.GetExtension(fullPath), ".exe", StringComparison.OrdinalIgnoreCase) || !File.Exists(fullPath))
+                throw new InvalidDataException("Choose an existing sndconvert executable.");
+            string temporary = setting + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, Path.GetFullPath(fullPath), new UTF8Encoding(false));
+                if (File.Exists(setting)) File.Replace(temporary, setting, null);
+                else File.Move(temporary, setting);
+            }
+            finally { File.Delete(temporary); }
         }
 
         //-------------------------------------------------------------------------------------------------

@@ -13,12 +13,13 @@ The reference was read from attachment
 `891397d0-210f-4909-946c-47874458cc9e/Yapıştırılan metin.txt`.
 The large machine-specific transcript is not copied into the repository.
 
-Implemented presentation checkpoint: the live repository driver now emits all
-eleven numbered phases, phase durations, explicit skipped-stage reasons, streamed
-source/diagnostic lines, output paths and failure-phase summaries. Its backend
-still combines native compilation, qualification and initial archive generation
-inside step 6; steps 8 and 10 describe receipt checks and staging honestly.
-This is presentation compatibility, not eleven independent compiler features.
+<!-- Reborn: record the supported phases and preserve detailed checks without printing routine internals. -->
+The Uprising driver reports eight numbered phases, phase durations, explicit
+skipped-stage reasons, streamed source/diagnostic lines, output paths and
+failure-phase summaries. It omits the unused cache-cleaning and merge phases
+from the RA3 reference. The normal build does not print a mode banner, routine
+saved-stream verification success, or the archive digest. Stream validation
+still runs and failures are shown. The digest remains in the build receipt.
 Full raw backend output is retained at `alpha/.work/last-detail.log` on success
 and `alpha/.work/last-failure-detail.log` on backend failure. The four public
 output files are unchanged; `last-build.log` is now the readable transcript.
@@ -31,21 +32,18 @@ saved readable transcript includes its own completion and total duration.
 
 ## Studio envelope and phase order
 
-Studio starts with `Building Mod <name>`. The reference has these phases:
+Studio starts with `Building Mod <name>`. Uprising uses these phases:
 
-| Step | Reference label | Required behavior |
+| Step | Label | Required behavior |
 | --- | --- | --- |
-| 1 | Clearing build cache | Report actual cache cleanup or an explicit skip. |
-| 2 | Clearing session cache | Report actual session cleanup or an explicit skip. |
-| 3 | Clearing built mod | Prepare owned staging; retain the last good public output until successful replacement. |
-| 4 | Building AptUI | Compile requested UI inputs; absence and unsupported requested inputs must be distinguished. |
-| 5 | Building global data | Compile requested global data or identify verified precompiled dependencies. |
-| 6 | Building static data | Resolve source, definitions, inheritance and schemas, then compile mod assets. |
-| 7 | Merging assets | Report actual merge work, not a placeholder success. |
-| 8 | Fixing assets | Report actual EP1-specific validation/transformation and counts. |
-| 9 | Building official maps | Process requested map overrides, with per-map diagnostics. |
-| 10 | Creating big files | Report archive creation and actual entry counts. |
-| 11 | Creating skudef file | Report SKUDef creation and final package locations. |
+| 1 | Clearing built mod | Prepare owned staging; retain the last good public output until successful replacement. |
+| 2 | Building AptUI | Compile requested UI inputs; absence and unsupported requested inputs must be distinguished. |
+| 3 | Building global data | Compile requested global data or identify verified precompiled dependencies. |
+| 4 | Building static data | Resolve source, definitions, inheritance and schemas, then compile mod assets. |
+| 5 | Fixing assets | Summarize the verified static compilation receipt for publication. |
+| 6 | Building maps | Process requested map overrides, with per-map diagnostics. |
+| 7 | Creating big files | Report archive creation and actual entry counts. |
+| 8 | Creating skudef file | Report SKUDef creation and final package locations. |
 
 Each executed phase emits `Step <n>: <label>` and
 `Step time taken: <TimeSpan>`. Skipped phases explain why. A requested feature
@@ -86,6 +84,15 @@ and expose progress while work runs rather than replaying everything at exit.
 Warnings/errors must continue to populate Studio's Error Log tree.
 Normal output should not dump internal JSON receipts; keep receipts on disk
 and log their paths. Detailed diagnostics remain available separately.
+
+<!-- Reborn: separate source errors and actionable advisories from historical coverage statements. -->
+Normal builds do not emit the former unconditional `ALPHA001`–`ALPHA006`
+coverage banners. Invalid or unsupported inputs still fail with their actual
+asset, field or source diagnostics. Resource advisories and publication warnings
+remain. Developer builds can report `NATIVEWITNESS` for an authored
+`AICommander`, `HighlanderBody` or `UnpauseSpecialPowerUpgrade` that has no
+populated stock Uprising comparison sample. This is a comparison limitation,
+not an exemption from schema or native layout validation.
 
 ## Postprocessors and output safety
 

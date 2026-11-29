@@ -2,7 +2,7 @@
 param([Parameter(Mandatory)][string]$FixtureSdk,[Parameter(Mandatory)][string]$MapsScript)
 $ErrorActionPreference='Stop'
 . $MapsScript
-function Write-SdkBuildLine([string]$Text) { }
+function Write-SdkBuildLine([string]$Text) { Write-Output $Text }
 $checks=0
 #-------------------------------------------------------------------------------------------------
 <# Reborn: selection failures must remain explicit rather than compiling a larger set. #>
@@ -12,7 +12,16 @@ function Assert-Selection([bool]$Condition,[string]$Name) { if(!$Condition){thro
 <# Reborn: malformed, stale and out-of-mod map requests must fail before any native tool could run. #>
 #-------------------------------------------------------------------------------------------------
 function Assert-Rejected([scriptblock]$Action,[string]$Name) { $rejected=$false;try{& $Action | Out-Null}catch{$rejected=$true};Assert-Selection $rejected $Name }
-$data=Join-Path $FixtureSdk 'mods/Alpha/Data'
+# Reborn: enable pass-through logging so a warning in the success stream cannot be mistaken for a folder.
+$withoutMaps=Join-Path $FixtureSdk 'mods/NoMaps/Data'
+$reason=$null
+$none=@(Get-RebornOfficialMapFolders $withoutMaps -SkipReason ([ref]$reason))
+Assert-Selection (!$none.Count -and $reason -like '*Official maps directory not found:*') 'Missing Official folder is a reason, never a path'
+Assert-Rejected {Get-RebornOfficialMapFolders $withoutMaps -OfficialMapDirectory (Join-Path $withoutMaps 'Maps/Official/Removed')} 'Explicit deleted root still fails'
+$null=New-Item -ItemType Directory -Path (Join-Path $withoutMaps 'Maps/Official') -Force
+$none=@(Get-RebornOfficialMapFolders $withoutMaps -SkipReason ([ref]$reason))
+Assert-Selection (!$none.Count -and $reason -like '*No map folders in:*') 'Empty Official folder is a reason, never a path'
+$data=Join-Path $FixtureSdk 'mods/Alpha/Data' 
 $root=Join-Path $data 'Maps/Official'
 $all=@(Get-RebornOfficialMapFolders $data)
 Assert-Selection ($all.Count-eq 6) 'All map discovery'

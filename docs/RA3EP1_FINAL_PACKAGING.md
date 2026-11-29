@@ -44,8 +44,17 @@ are checked before publication.
 
 ## Publication and retention
 
-The target directory keeps a `mod-publish.lock` coordination file and a
-per-version `.<name>_<version>.package.json` ownership/hash receipt. A matching
+<!-- Reborn: separate public game packages from shared publisher metadata and rollback files. -->
+Only BIGs and SKUDefs are generated in the public mod directory. Publication
+keeps `mod-publish.lock`, per-version `.<name>_<version>.package.json` ownership
+receipts and temporary staging under `.mod-publish/Mods/<name>/`, beside
+the `Mods` directory. An alternate destination uses the same layout with its
+own root name in place of `Mods`. The state stays on the destination volume and
+is shared across current SDK installations targeting that root. Legacy receipts
+from the mod directory or `.reborn-publish` move without rewriting their contents,
+and idle, empty legacy locks are
+retired. Publishers older than this layout must be updated before targeting
+an already migrated output. A matching
 same-version rebuild replaces only its verified two or three files and receipt.
 Earlier three-file receipts, including the old empty Misc BIG, are accepted for
 safe migration; unknown or modified Misc files are never silently removed.

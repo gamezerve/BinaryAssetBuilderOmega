@@ -10,6 +10,10 @@ public static partial class Marshaler
     {
         switch (type)
         {
+            // Reborn: keep the original EP1 wire ID while selecting the EP1 missile layout.
+            case Ep1MissileUpdateModuleData.WireTypeId:
+                MarshalPolymorphicType<Ep1MissileUpdateModuleData, BehaviorModuleData>(node, target, state);
+                break;
             case Ep1SupplyCenterDockUpdateModuleData.WireTypeId:
                 MarshalPolymorphicType<Ep1SupplyCenterDockUpdateModuleData, BehaviorModuleData>(node, target, state);
                 break;

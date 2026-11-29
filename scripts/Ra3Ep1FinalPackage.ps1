@@ -176,23 +176,108 @@ function Assert-RebornModVersion([string]$Version) {
 }
 
 #-------------------------------------------------------------------------------------------------
+<# Reborn: keep publication state beside the Mods root, on the same volume and shared by SDKs targeting that root. #>
+#-------------------------------------------------------------------------------------------------
+function Get-RebornPublishLayout([string]$ModName,[string]$ModsRoot) {
+    if($ModName -cnotmatch '\A[A-Za-z0-9_-]{1,48}\z'){throw 'Invalid final mod name.'}
+    if(-not $ModsRoot){$documents=[Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments);if(-not $documents){throw 'Windows Documents known folder is unavailable.'};$ModsRoot=Join-Path $documents 'Red Alert 3 Uprising/Mods'}
+    $root=[IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath($ModsRoot))
+    $parent=[IO.Path]::GetDirectoryName($root)
+    # Reborn: use the neutral directory name and remember the previous name for upgrades.
+    $base=if($parent){$parent}else{$root}
+    $legacyBase=Join-Path $base '.reborn-publish'
+    $stateRoot=Join-Path $base '.mod-publish';$legacyRoot=$legacyBase
+    if($parent){$leaf=[IO.Path]::GetFileName($root);$stateRoot=Join-Path $stateRoot $leaf;$legacyRoot=Join-Path $legacyRoot $leaf}
+    $output=Join-Path $root $ModName;$state=Join-Path $stateRoot $ModName
+    Assert-RebornPackagePath $output;Assert-RebornPackagePath $state
+    return [pscustomobject]@{Output=$output;State=$state;Lock=(Join-Path $state 'mod-publish.lock');LegacyState=(Join-Path $legacyRoot $ModName);LegacyBase=$legacyBase}
+}
+
+#-------------------------------------------------------------------------------------------------
+<# Reborn: read only exact-version managed archive names and their content hashes, never arbitrary receipt paths. #>
+#-------------------------------------------------------------------------------------------------
+function Read-RebornPackageInventory([string]$Receipt,[string]$ModName,[string]$Version) {
+    Assert-RebornPackagePath $Receipt
+    $old=Get-Content -LiteralPath $Receipt -Raw | ConvertFrom-Json
+    if($old.Format -cne 'RebornDocumentsPackage1' -or $old.ModName -cne $ModName -or $old.Version -cne $Version){throw "Unmanaged final package receipt retained: $Receipt"}
+    $stem=$ModName+'_'+$Version;$streamsName=$stem+'_Streams.big';$miscName=$stem+'_Misc.big';$skuName=$stem+'.skudef'
+    $partPattern='\A'+[regex]::Escape($stem)+'_Misc_(?:[2-9]|[1-9][0-9]+)\.big\z'
+    $files=[Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach($entry in $old.Files){
+        if(($entry.Name -cnotin @($streamsName,$miscName,$skuName) -and $entry.Name -cnotmatch $partPattern) -or $entry.Sha256 -cnotmatch '\A[0-9A-F]{64}\z'){throw "Unmanaged final package receipt entry retained: $Receipt"}
+        if(-not $files.TryAdd($entry.Name,$entry.Sha256)){throw "Duplicate final package receipt entry retained: $Receipt"}
+    }
+    if(-not $files.ContainsKey($streamsName) -or -not $files.ContainsKey($skuName)){throw "Incomplete final package receipt retained: $Receipt"}
+    return ,$files
+}
+
+#-------------------------------------------------------------------------------------------------
+<# Reborn: acquire the destination's shared publication lock before changing state or moving a package. #>
+#-------------------------------------------------------------------------------------------------
+function Open-RebornPublishLock($Layout) {
+    Assert-RebornPackagePath $Layout.Lock
+    $null=New-Item -ItemType Directory -Path $Layout.State -Force
+    return [IO.File]::Open($Layout.Lock,[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+}
+
+#-------------------------------------------------------------------------------------------------
+<# Reborn: move legacy receipts verbatim while the caller holds the new lock; retire only idle, empty old lock files. #>
+#-------------------------------------------------------------------------------------------------
+function Move-RebornLegacyPublishState($Layout,[string]$ModName) {
+    # Reborn: accept both the original in-output metadata and metadata from the previous sibling folder.
+    $sources=@($Layout.LegacyState,$Layout.Output | Where-Object {Test-Path -LiteralPath $_ -PathType Container})
+    $legacyLocks=[Collections.Generic.List[object]]::new()
+    try {
+        foreach($source in $sources){
+            Assert-RebornPackagePath $source
+            foreach($name in 'mod-publish.lock','.reborn-publish.lock'){
+                $path=Join-Path $source $name
+                if(!(Test-Path -LiteralPath $path)){continue}
+                Assert-RebornPackagePath $path
+                $handle=[IO.File]::Open($path,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::Delete)
+                $legacyLocks.Add([pscustomobject]@{Path=$path;Handle=$handle})
+                if($handle.Length -ne 0){throw "Unexpected legacy publish lock retained: $path"}
+            }
+        }
+        $pattern='\A\.'+[regex]::Escape($ModName)+'_(?<version>[A-Za-z0-9](?:[A-Za-z0-9._-]{0,46}[A-Za-z0-9])?)\.package\.json\z'
+        foreach($source in $sources){
+            foreach($file in Get-ChildItem -LiteralPath $source -Filter '*.package.json' -Force -File){
+                if($file.Name -cnotmatch $pattern){continue}
+                $version=$Matches['version']
+                $null=Read-RebornPackageInventory $file.FullName $ModName $version
+                $target=Join-Path $Layout.State $file.Name;Assert-RebornPackagePath $target
+                if(Test-Path -LiteralPath $target){
+                    if([Reborn.PackageFile]::Hash($file.FullName) -cne [Reborn.PackageFile]::Hash($target)){throw "Conflicting legacy package receipt retained: $($file.FullName)"}
+                    [IO.File]::Delete($file.FullName)
+                }else{[IO.File]::Move($file.FullName,$target)}
+            }
+        }
+        foreach($legacy in $legacyLocks){[IO.File]::Delete($legacy.Path)}
+    }finally{foreach($legacy in $legacyLocks){$legacy.Handle.Dispose()}}
+    # Reborn: retire only empty legacy directories, leaving any saved recovery generations where they are.
+    foreach($directory in @($Layout.LegacyState,[IO.Path]::GetDirectoryName($Layout.LegacyState),$Layout.LegacyBase) | Select-Object -Unique){
+        if(!(Test-Path -LiteralPath $directory -PathType Container)){continue}
+        Assert-RebornPackagePath $directory
+        if(Get-ChildItem -LiteralPath $directory -Force | Select-Object -First 1){continue}
+        try{[IO.Directory]::Delete($directory,$false)}catch [IO.IOException]{} # Reborn: another migration may have changed the directory after the check.
+    }
+}
+
+#-------------------------------------------------------------------------------------------------
 <# Reborn: publish streams, optional nonempty Misc and SKUDef with rollback, preserving other versions and refusing unowned or modified collisions. #>
 #-------------------------------------------------------------------------------------------------
 function Publish-RebornFinalPackage([string]$ModName,[string]$Version,[string]$Streams,[string]$Misc,[string]$ModsRoot,[long]$MiscBigLimit=[uint32]::MaxValue) {
-    if($ModName -cnotmatch '\A[A-Za-z0-9_-]{1,48}\z'){throw 'Invalid final mod name.'}
     Assert-RebornModVersion $Version
-    if(-not $ModsRoot){$documents=[Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments);if(-not $documents){throw 'Windows Documents known folder is unavailable.'};$ModsRoot=Join-Path $documents 'Red Alert 3 Uprising/Mods'}
-    # Reborn: receipts always contain absolute paths, including isolated developer test destinations.
-    $ModsRoot=[IO.Path]::GetFullPath($ModsRoot)
-    $output=Join-Path $ModsRoot $ModName;Assert-RebornPackagePath $output
-    $null=New-Item -ItemType Directory -Path $output -Force
-    # Reborn: serialize all publishers targeting this directory, including a second SDK checkout.
-    $lockPath=Join-Path $output 'mod-publish.lock';Assert-RebornPackagePath $lockPath
-    $publicationLock=[IO.File]::Open($lockPath,[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+    $layout=Get-RebornPublishLayout $ModName $ModsRoot;$output=$layout.Output
     $stem=$ModName+'_'+$Version;$streamsName=$stem+'_Streams.big';$miscName=$stem+'_Misc.big';$skuName=$stem+'.skudef';$receiptName='.'+$stem+'.package.json'
-    $stage=Join-Path $output ('.reborn-stage-'+[guid]::NewGuid().ToString('N'));$cleanup=$true;$stageOwned=$false
-    $owned=@($streamsName,$miscName,$skuName,$receiptName);$saved=[Collections.Generic.List[string]]::new();$added=[Collections.Generic.List[string]]::new()
+    # Reborn: stage and roll back on the destination volume without leaving private artifacts in the mod directory.
+    $stage=Join-Path $layout.State ('.reborn-stage-'+[guid]::NewGuid().ToString('N'));$cleanup=$true;$stageOwned=$false
+    $receipt=Join-Path $layout.State $receiptName
+    $owned=@($streamsName,$miscName,$skuName,$receiptName);$saved=[Collections.Generic.List[object]]::new();$added=[Collections.Generic.List[string]]::new()
+    $publicationLock=Open-RebornPublishLock $layout
     try {
+        $null=New-Item -ItemType Directory -Path $output -Force
+        Move-RebornLegacyPublishState $layout $ModName
         $null=New-Item -ItemType Directory -Path $stage;$stageOwned=$true
         Copy-Item -LiteralPath $Streams -Destination (Join-Path $stage $streamsName)
         $miscParts=@(New-RebornMiscBigs $Misc (Join-Path $stage $miscName) $MiscBigLimit)
@@ -211,35 +296,29 @@ function Publish-RebornFinalPackage([string]$ModName,[string]$Version,[string]$S
             foreach($part in $miscParts){[pscustomobject]@{Name=$part.Name;Sha256=$part.Sha256}}
             [pscustomobject]@{Name=$skuName;Sha256=[Reborn.PackageFile]::Hash((Join-Path $stage $skuName))}
         )
-        $receipt=Join-Path $output $receiptName
         # Reborn: old receipts own only verified exact-version files; extra parts follow the same rollback path.
         $previousFiles=[Collections.Generic.Dictionary[string,string]]::new([StringComparer]::OrdinalIgnoreCase)
         if(Test-Path -LiteralPath $receipt){
-            Assert-RebornPackagePath $receipt;$old=Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json
-            if($old.Format -cne 'RebornDocumentsPackage1' -or $old.ModName -cne $ModName -or $old.Version -cne $Version){throw 'Unmanaged final package receipt retained.'}
-            $partPattern='\A'+[regex]::Escape($stem)+'_Misc_(?:[2-9]|[1-9][0-9]+)\.big\z'
-            foreach($entry in $old.Files){
-                if($entry.Name -cnotin @($streamsName,$miscName,$skuName) -and $entry.Name -cnotmatch $partPattern){throw 'Unmanaged final package receipt entry retained.'}
-                if(-not $previousFiles.TryAdd($entry.Name,$entry.Sha256)){throw 'Duplicate final package receipt entry retained.'}
-            }
-            if(-not $previousFiles.ContainsKey($streamsName) -or -not $previousFiles.ContainsKey($skuName)){throw 'Incomplete final package receipt retained.'}
+            $previousFiles=Read-RebornPackageInventory $receipt $ModName $Version
         }
         $owned=@($owned+@($miscParts.Name)+@($previousFiles.Keys) | Select-Object -Unique)
+        $targets=@{$receiptName=$receipt};Assert-RebornPackagePath $receipt
         foreach($name in $owned){
             if($name -ceq $receiptName){continue}
             $target=Join-Path $output $name;Assert-RebornPackagePath $target
+            $targets[$name]=$target
             if($previousFiles.ContainsKey($name)){
                 if(-not(Test-Path -LiteralPath $target -PathType Leaf) -or [Reborn.PackageFile]::Hash($target) -cne $previousFiles[$name]){throw ('Modified final package retained: '+$name)}
             }elseif(Test-Path -LiteralPath $target){throw ('Unmanaged final package collision retained: '+$name)}
         }
         [IO.File]::WriteAllText((Join-Path $stage $receiptName),([pscustomobject]@{Format='RebornDocumentsPackage1';ModName=$ModName;Version=$Version;Files=$inventory;MiscEntries=$miscCount}|ConvertTo-Json -Depth 5))
         # Reborn: only explicitly verified files of this exact version move; unrelated mod files never enter cleanup.
-        foreach($name in $owned){$target=Join-Path $output $name;if(Test-Path -LiteralPath $target){[IO.File]::Move($target,(Join-Path $stage ($name+'.previous')));$saved.Add($name)}}
+        foreach($name in $owned){$target=$targets[$name];if(Test-Path -LiteralPath $target){$backup=Join-Path $stage ($name+'.previous');[IO.File]::Move($target,$backup);$saved.Add([pscustomobject]@{Target=$target;Backup=$backup})}}
         # Reborn: an owned previous Misc is backed up above but not restored on success when the new source has no packaged files.
-        foreach($name in @($newFiles)+@($receiptName)){[IO.File]::Move((Join-Path $stage $name),(Join-Path $output $name));$added.Add($name)}
+        foreach($name in @($newFiles)+@($receiptName)){$target=$targets[$name];[IO.File]::Move((Join-Path $stage $name),$target);$added.Add($target)}
     }catch{
         # Reborn: a failed rollback must retain the recovery generation, never delete the user's only previous copies.
-        try{foreach($name in $added){[IO.File]::Delete((Join-Path $output $name))};foreach($name in $saved){[IO.File]::Move((Join-Path $stage ($name+'.previous')),(Join-Path $output $name))}}catch{$cleanup=$false;throw ('Publication recovery retained at '+$stage+': '+$_.Exception.Message)}
+        try{foreach($target in $added){[IO.File]::Delete($target)};foreach($savedFile in $saved){[IO.File]::Move($savedFile.Backup,$savedFile.Target)}}catch{$cleanup=$false;throw ('Publication recovery retained at '+$stage+': '+$_.Exception.Message)}
         throw
     }finally{
         # Reborn: remove only the exact fresh staging child after checking that no redirected descendants appeared.

@@ -55,9 +55,10 @@ Its dedicated backend recompiles the selected XML through actual Core and the
 existing complete native/metadata/reference/stream controls; it does not copy
 a cached BIG. Canonical source hash admission rejects any unreviewed changes.
 The optional sixth paths setting `UprisingXmlRoot` is required for this route.
-Temporary diagnostic files stay within the owned work generation. ALPHA005
-reports the bounded limitation. General GameObject,
-art, FX/audio/map compilation and new-ID recruitment are not silently enabled.
+Temporary diagnostic files stay within the owned work generation. This was the
+initial fixture boundary, not the current SDK's coverage. Later GameObject,
+resource and map support uses its own validators. The unconditional `ALPHA005`
+message from this phase is no longer emitted.
 
 ## Validation of this integration
 

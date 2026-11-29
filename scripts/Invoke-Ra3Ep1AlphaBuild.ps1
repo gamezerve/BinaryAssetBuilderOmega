@@ -18,7 +18,7 @@ function Test-AlphaDirectory([string]$Path){
 }
 try {
     if($PSVersionTable.PSVersion.Major-lt 7){throw 'PowerShell 7 is required.'}
-    Write-Output 'Warning: ALPHA001 Partial SDK support. Unsupported assets will fail this build, not be skipped.'
+    # Reborn: route-specific restrictions are reported only when the selected input fails admission.
     $ModXml=[IO.Path]::GetFullPath($ModXml)
     for($item=Get-Item -LiteralPath $ModXml;$null-ne $item;$item=if($item.PSIsContainer){$item.Parent}else{$item.Directory}){
         if(($item.Attributes-band [IO.FileAttributes]::ReparsePoint)-ne 0){throw 'Redirected mod input refused.'}
@@ -76,7 +76,6 @@ try {
         # Reborn: use original selected source geometry for Includes, never resolve relative imports from the generated single-file snapshot.
         if($sourceMode){
             $output=Join-Path $directory 'build';$sourceRoot=Split-Path -Parent $ModXml
-            Write-Output 'Warning: ALPHA004 Experimental armor source path: 1..32 user-defined owner armors, confined instance/definition Includes, bounded inheritance and =$NAME. No GameObject consumer or new-package gameplay proof is implied; unsupported list replacement and mixed types fail.'
             # Reborn: standalone diagnostic callers remain strict; the live SDK supplies mod-over-SDK roots explicitly.
             $searchArgs=@();if($SdkRoot){$searchArgs+= $SdkRoot;if($SdkDataRoot){$searchArgs+=$SdkDataRoot}}
             $json=@(& $exe armor-source-preflight $sourceRoot $ModXml $output @searchArgs)
@@ -113,7 +112,6 @@ try {
             if($LASTEXITCODE-ne 0){$json|Write-Output;throw 'Selected XML failed AK47 admission.'}
             $admission=($json-join [Environment]::NewLine)|ConvertFrom-Json
             if($ValidateOnly){Write-Output ('Reborn: AK47 input admitted; validation only, no package built. '+$directory);return}
-            Write-Output 'Warning: ALPHA003 Only SovietAntiInfantryInfantryAK47 Damage 0..10000 is editable. Earlier Damage=50 has user-observed gameplay evidence; this new package is not automatically gameplay-verified. Mixed types, other fields, IDs, includes and inheritance are unsupported.'
             $output=Join-Path $directory 'build'
             & $exe weapon-authored-build $snapshot $output $StaticManifest $GlobalManifest
             if($LASTEXITCODE-ne 0){throw 'Authored AK47 Core/package build failed.'}
@@ -134,8 +132,6 @@ try {
             if($LASTEXITCODE-ne 0){$json|Write-Output;throw 'Pair XML failed admission.'}
             $admission=($json-join [Environment]::NewLine)|ConvertFrom-Json
             if($ValidateOnly){Write-Output ('Reborn: pair input admitted; no package built. '+$directory);return}
-            # Reborn: distinguish observed pair revisions from an arbitrary newly authored package's unproven runtime behavior.
-            Write-Output 'Warning: ALPHA002 Two supported yard armors share one stream; 18 editable percentages each. Soviet GUN=5000 and Allied GUN=5000 have user-observed combined-stream evidence in separate revisions. Allied GUN=250 and other edits remain unconfirmed; this new build is not automatically gameplay-verified.'
             $output=Join-Path $directory 'build'
             & $exe armor-pair-authored-build $snapshot $output $StaticManifest
             if($LASTEXITCODE-ne 0){throw 'Pair Core/package build failed.'}
@@ -159,7 +155,6 @@ try {
         if($LASTEXITCODE-ne 0){$json|Write-Output;throw 'Selected XML failed alpha armor admission.'}
         $admission=($json-join [Environment]::NewLine)|ConvertFrom-Json
         if($ValidateOnly){Write-Output ('Reborn: selected mod input admitted; validation only, no package built. '+$directory);return}
-        Write-Output 'Warning: ALPHA002 Standalone AlliedConYardArmor or SovietConYardArmor: thirteen ordered coefficients and five optional scalars, integer 0..10000. Allied GUN/CANNON and Soviet GUN have user-observed gameplay evidence; other edits require runtime testing.'
         $output=Join-Path $directory 'build'
         & $exe armor-authored-build $snapshot $output $StaticManifest
         if($LASTEXITCODE-ne 0){throw 'Authored XML/Core/package build failed.'}

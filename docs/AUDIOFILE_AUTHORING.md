@@ -23,6 +23,27 @@ audio file and authored XML are not rewritten.
 GameObject sound fields reference the AudioEvent ID. Its Sound/Attack/Decay
 entries reference AudioFile IDs, not WAV filenames.
 
+## Use the recommended bundled encoder
+
+BuildStudio and the standalone compiler automatically use
+`tools/audio/sndconvert.exe` when present. The executable is kept separate
+from the compiler and the matching source and notices accompany the
+distribution. Neither the executable nor its source is copied into mods.
+
+**Audio Encoder... → Browse...** can override this with a local executable.
+The choice stays in the SDK's `uprising-audio-encoder.path`. **Use Default**
+clears an override. A configured but missing or incompatible executable fails
+explicitly. If no override or bundled tool exists, the local SDK can still
+use its existing `audio.dll` when present.
+
+The encoder processes private captured WAVs and respects `PCCompression`
+(NONE, XAS or EALAYER3), `PCQuality`, `PCSampleRate` and `IsStreamedOnPC`.
+Builds validate SNR/SNS output, preserve source WAVs and XML, and require no
+manual conversion or intermediate files. Ready-made `.easnd` files bypass
+both encoders and can be mixed with WAV declarations in the same build.
+
+The legacy `audio.dll` is an existing BinaryAssetBuilder dependency, not a new encoder written for Uprising. The external executable tested here is Jonathan Wilson's [sagetools](https://github.com/jonwil/sagetools) `sndconvert`, built separately from the `tools.sln` source at commit `49373be5e922e8d7ae0b2caa2c74fa6c64d6cf4c` as Release / Win32. Neither is a separate ".easnd encoder". `.easnd` is an input-file convention for already encoded EA PC SND data: a complete SNR for RAM, or the eight-byte SNR header followed by SNS for streaming. [The release candidate notes](UPRISING_SDK_RELEASE_CANDIDATE_VALIDATION.md) track provenance and tested scope.
+
 ## Supported source and output
 
 - Input: RIFF/WAVE PCM16. The parser accepts ancillary RIFF chunks and checks
@@ -42,8 +63,8 @@ entries reference AudioFile IDs, not WAV filenames.
   ASCII. GUIPreset remains editor metadata; platform-specific Xenon/PS3 settings
   do not change Win32 output.
 
-The existing repository PC encoder DLL is deployed with the synchronized alpha
-toolchain. Encoding runs as a batch in an isolated x86 worker. Source hashes are
+The existing repository PC encoder DLL is deployed with the synchronized local
+alpha toolchain. Legacy DLL encoding runs as a batch in an isolated x86 worker. Source hashes are
 checked before encoding, and the parent independently validates the resulting
 runtime prefix and SNR/SNS framing against source-derived metadata.
 

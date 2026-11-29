@@ -6,7 +6,7 @@ using SageBinaryData;
 // Reborn: native AudioEvent evidence is isolated from legacy KW records and never registers a production audio processor.
 public static partial class Marshaler
 {
-    // Reborn: reference IL 0x0600003D establishes the 128-byte Win32 base, including reserved unimplemented LimitGroup slots.
+    // Reborn: reference IL 0x0600003D establishes the 128-byte Win32 base, including the count and pointer for the four-byte group imports.
     [StructLayout(LayoutKind.Sequential)]
     public unsafe struct Ep1BaseSingleSound
     {
@@ -38,7 +38,7 @@ public static partial class Marshaler
         public List<AudioVolumeSliderMultiplier> VolumeSliderMultiplier;
         public RealRange* MinRangeShift;
         public RealRange* MaxRangeShift;
-        public List<uint> LimitGroup;
+        public List<AssetReference<Ep1AudioEventLimitGroup>> LimitGroup;
         public Ep1TimeRange* NonInterruptibleTime;
     }
 
@@ -69,12 +69,11 @@ public static partial class Marshaler
     public enum Ep1AudioControlFlag { LOOP, SEQUENTIAL, RANDOMSTART, INTERRUPT, SMART_LIMITING, FADE_ON_KILL, FADE_ON_START, ALLOW_KILL_MID_FILE, IMMEDIATE_DECAY_ON_KILL }
 
     //-------------------------------------------------------------------------------------------------
-    /** Reborn: reject unsupported group references before allocating native tables, then retain reference Attack/Sound/Decay-before-base order. */
+    /** Reborn: retain reference Attack/Sound/Decay-before-base allocation order. */
     //-------------------------------------------------------------------------------------------------
     public static unsafe void Marshal(Node node, Ep1AudioEvent* objT, Tracker state)
     {
         if (node is null) return;
-        if (node.GetChildNode("LimitGroup", null) != null) throw new NotSupportedException("Native AudioEvent LimitGroup references are not recovered yet.");
         Marshal(node.GetChildNodes("Attack"), &objT->Attack, state);
         Marshal(node.GetChildNodes("Sound"), &objT->Sound, state);
         Marshal(node.GetChildNodes("Decay"), &objT->Decay, state);
@@ -121,6 +120,8 @@ public static partial class Marshaler
         Marshal(node.GetChildNodes("VolumeSliderMultiplier"), &objT->VolumeSliderMultiplier, state);
         Marshal(node.GetChildNode("MinRangeShift", null), &objT->MinRangeShift, state);
         Marshal(node.GetChildNode("MaxRangeShift", null), &objT->MaxRangeShift, state);
+        // Reborn: the EP1 reader projects each four-byte linked group import from +0x74/+0x78.
+        Marshal(node.GetChildNodes("LimitGroup"), &objT->LimitGroup, state);
         Node time = node.GetChildNode("NonInterruptibleTime", null);
         if (time != null)
         {

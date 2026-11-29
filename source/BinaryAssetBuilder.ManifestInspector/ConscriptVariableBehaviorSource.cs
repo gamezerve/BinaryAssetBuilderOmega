@@ -81,7 +81,9 @@ internal static class ConscriptVariableBehaviorSource
         foreach(var owner in behaviors)
         {
             // Reborn: match the full authored module to its own source-driven EP1 proof.
-            if (ReviewedDockAndOwnershipContract.Supports(owner.NativeType))
+            if (ReviewedDockAndOwnershipContract.Supports(owner.NativeType) ||
+                owner.NativeType == typeof(SageBinaryData.Ep1MissileUpdateModuleData) ||
+                owner.NativeType == typeof(SageBinaryData.TiberiumGrowthModBehaviorModuleData))
             {
                 origins.Add(owner.Element.GetAttribute("id"), SchemaNativeContract.Origin);
                 selected.Add(owner);

@@ -108,24 +108,16 @@ internal static class GameObjectStockReview
     }
 
     //-------------------------------------------------------------------------------------------------
-    /** Reborn: use the embedded fixed-shape comparison record and current runtime identities in fast builds. */
+    /** Reborn: read verification records on demand from the locally prepared retail BIN, never from an embedded asset. */
     //-------------------------------------------------------------------------------------------------
     internal static (ManifestAsset Asset,byte[] Bytes,Projection Projection) VerificationRecord(string manifest,string name)
     {
-        var snapshot=ReadCatalog(Path.GetFullPath(manifest));
-        if(!snapshot.Assets.TryGetValue("GameObject:"+name,out var selected))
-            throw new InvalidDataException("Original GameObject identity not found: "+name);
-        using var stream=typeof(GameObjectStockReview).Assembly.GetManifestResourceStream(name+".verification.bin")
-            ??throw new InvalidDataException("Embedded GameObject verification record missing: "+name);
-        var bytes=new byte[checked((int)stream.Length)];
-        stream.ReadExactly(bytes);
-        var asset=selected.Asset;
-        if(asset.TypeId!=0x942FFF2Du||asset.TypeHash!=0xCEB9FE36u||asset.Tokenized!=1||
-           bytes.Length!=asset.InstanceDataSize)
-            throw new InvalidDataException("Embedded GameObject verification fingerprint differs: "+name);
-        if(SdkBuildTests.Enabled && !Capture(manifest,asset.Name).Bytes.AsSpan().SequenceEqual(bytes))
-            throw new InvalidDataException("Embedded GameObject verification record differs from retail: "+name);
-        return (asset,bytes,Decode(bytes,asset.References.ToArray()));
+        string binary = Path.ChangeExtension(Path.GetFullPath(manifest), ".bin");
+        SdkEnvironmentPreflight.CheckPath(binary);
+        if (!File.Exists(binary))
+            throw new FileNotFoundException("Prepare the local Uprising retail catalog before compiling GameObject assets. Missing stock sidecar: " + binary, binary);
+        var (_, _, asset, _, bytes, projection) = Capture(manifest, "GameObject:" + name);
+        return (asset, bytes, projection);
     }
 
     //-------------------------------------------------------------------------------------------------

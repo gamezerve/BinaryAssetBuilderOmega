@@ -13,6 +13,12 @@ internal static class Program
     {
         try
         {
+            // Reborn: the installer calls this bounded, read-only game importer before attempting any build.
+            if (args.Length is 3 or 4 && args[0] == "sdk-prepare-retail-catalogs")
+            {
+                SdkRetailCatalogImport.Run(args[1], args[2], args.Length == 4 ? args[3] : "English");
+                return 0;
+            }
             // Reborn: audit complete original-native settings layouts independently of missing aggregate include sources.
             // Reborn: independently prove original behavior fields and metadata even if their complete owner has unrelated missing art.
             if(args.Length==4&&args[0]=="stock-behavior-native-qualification"){CompilerSmokeTest.InitializeHashProvider();return StockBehaviorQualification.Run(args[1],args[2],args[3]);}
@@ -375,6 +381,9 @@ internal static class Program
             // Reborn: DDS format/preservation and stock comparisons are offline, separately from game launches or package publication.
             if(args.Length==1&&args[0]=="dds-texture-self-test")
             {CompilerSmokeTest.InitializeHashProvider();Ep1DdsTextureSmokeTest.Run();return 0;}
+            // Reborn: exercise authored EP1 Cloud vectors and the DDS metadata word independently of retail assets.
+            if(args.Length==1&&args[0]=="weather-ondemand-self-test")
+            {WeatherOnDemandSmokeTest.Run();return 0;}
             if(args.Length==3&&args[0]=="dds-texture-stock-self-test")
             {Ep1DdsTextureSmokeTest.CompareStock(args[1],args[2]);return 0;}
             // Reborn: an empty bone palette alone may use a relocation exactly at the native buffer end.
@@ -2021,14 +2030,7 @@ internal static class Program
         using var receipt = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(prepared, "source-input.json")));
         var source = receipt.RootElement;
         int assetCount = source.GetProperty("AssetCount").GetInt32();
-        string title = source.GetProperty("PrimaryType").GetString()!;
-        if (title == "GameObject")
-        {
-            Console.WriteLine("Warning: ALPHA005 Partial GameObject support. Fixed graph: reviewed root/module fields, local IDs, optional root imports, existing typed reference retargeting, six dynamic root strings and existing nested numeric owners.");
-            Console.WriteLine("Warning: ALPHA006 Partial native layout support: variable Behaviors, root text, ArmorSet lists, hardpoint/Weapon lists with optional imports, fixed fields, compatible targets and source-sized upgrade lists/animation are supported together. Turret/contained weapon slots, other unimplemented native layouts and resource compilation still require implementation.");
-        }
-        else
-            Console.WriteLine($"Building explicit {title} support assets; no GameObject is required or generated.");
+        // Reborn: only report issues found in the submitted assets; coverage is not a warning on admission.
         Console.WriteLine($"Validation completed: {source.GetProperty("Sources").GetArrayLength()} source file(s), {assetCount} asset(s) admitted.");
         Console.WriteLine($"Compilation started: {assetCount} asset(s).");
         CompileConscript(args[5], args[6], args[7], source.GetProperty("GamePath").GetString()!, args[8],
@@ -2435,6 +2437,8 @@ internal static class Program
         // Reborn: marker candidates are package metadata checks, not native suffix selection or playable-mod certification.
         Console.WriteLine("  stream-variant-audit <BIG> <relative-stream-stem-without-extension>");
         Console.WriteLine("  stream-variant-self-test");
+        // Reborn: expose the clean-SDK retail import command before other inspection options.
+        Console.WriteLine("  sdk-prepare-retail-catalogs <installed-uprising-root> <clean-sdk-root> [archive-language]");
         Console.WriteLine("  inspect <manifest-or-big> [--entry <BIG entry>] [--json]");
         Console.WriteLine("  verify  <manifest-or-big> [--entry <BIG entry>] [--json]");
         Console.WriteLine("  compare <left> <right> [--left-entry <entry>] [--right-entry <entry>] [--json]");

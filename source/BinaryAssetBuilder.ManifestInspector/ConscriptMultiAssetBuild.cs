@@ -289,9 +289,9 @@ internal static class ConscriptMultiAssetBuild
                     var root = xml.DocumentElement!;
                     if(root.ChildNodes.OfType<XmlElement>().FirstOrDefault(e=>e.LocalName == "PrerequisiteTemplate") is XmlElement unsupported)
                         throw SdkXmlDiagnostics.At(new InvalidDataException("Unsupported EP1 mission field: "+unsupported.LocalName),unsupported);
-                    // Reborn: the campaign commander layout has no populated EP1 retail witness.
-                    if(root.ChildNodes.OfType<XmlElement>().Any(e=>e.LocalName=="AICommander"))
-                        Console.WriteLine("Warning: LEGACYMODULE ' AICommander ' in MissionTemplate:"+root.GetAttribute("id")+" uses the Uprising schema; no populated retail EP1 example was found. In-game behavior is unverified.");
+                    // Reborn: the missing retail comparison does not make an authored AICommander unsupported.
+                    if(type=="MissionTemplate" && root.ChildNodes.OfType<XmlElement>().Any(e=>e.LocalName=="AICommander"))
+                        SdkBuildTests.ReportMissingRetailSample("AICommander in MissionTemplate:"+root.GetAttribute("id"));
                     instance = Normalize(xml);
                     var (native, layout) = CampaignManagerCompiler.Compile(instance.XmlNode);
                     var proof = SchemaNativeContract.Resolve(xml, schemas, available);

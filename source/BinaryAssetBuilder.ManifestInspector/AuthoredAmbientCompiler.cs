@@ -34,7 +34,9 @@ internal static class AuthoredAmbientCompiler
             AllowAmbientAuthoring=true,
             AllowSchemaSubmixSliders=true,
             AllowOverridableAuthoring=true,
-            AllowExtendedStockAuthoring=true
+            AllowExtendedStockAuthoring=true,
+            // Reborn: the normal stream linker owns concrete AudioEventLimitGroup imports.
+            AllowLimitGroupAuthoring=true
         };
         plugin.Initialize(TargetPlatform.Win32);
         instance.Handle.TypeHash=plugin.GetExtendedTypeInformation(instance.Handle.TypeId).TypeHash;

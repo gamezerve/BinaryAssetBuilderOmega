@@ -17,7 +17,9 @@ function Read-RebornMapSelection([string]$Path) {
 #-------------------------------------------------------------------------------------------------
 <# Reborn: validate every explicit folder before compiling any map, preserving All and the legacy single-map parameter. #>
 #-------------------------------------------------------------------------------------------------
-function Get-RebornOfficialMapFolders([string]$DataRoot,[string]$OfficialMapDirectory,[string[]]$OfficialMapDirectories) {
+function Get-RebornOfficialMapFolders([string]$DataRoot,[string]$OfficialMapDirectory,[string[]]$OfficialMapDirectories,[ref]$SkipReason) {
+    # Reborn: output contains only DirectoryInfo objects. The caller displays optional no-input text.
+    if($null-ne $SkipReason){$SkipReason.Value=$null}
     if($OfficialMapDirectory -and $null-ne $OfficialMapDirectories){throw 'Choose a single map directory or a list of map directories, not both.'}
     $explicit=$OfficialMapDirectory -or $null-ne $OfficialMapDirectories
     $requested=if($OfficialMapDirectory){@($OfficialMapDirectory)}else{$OfficialMapDirectories}
@@ -25,7 +27,7 @@ function Get-RebornOfficialMapFolders([string]$DataRoot,[string]$OfficialMapDire
     $root=Join-Path $DataRoot 'Maps/Official'
     if(-not(Test-Path -LiteralPath $root -PathType Container)){
         if($explicit){throw ('Selected Official maps directory is no longer available: '+$root)}
-        Write-SdkBuildLine ('Skipped: [No input] Official maps directory not found: '+$root)
+        if($null-ne $SkipReason){$SkipReason.Value='Skipped: [No input] Official maps directory not found: '+$root}
         return
     }
     $folders=@(Get-ChildItem -LiteralPath $root -Directory | Sort-Object Name)
@@ -43,17 +45,23 @@ function Get-RebornOfficialMapFolders([string]$DataRoot,[string]$OfficialMapDire
             }
         }
     }
-    if(-not $folders){Write-SdkBuildLine ('Skipped: [No input] No map folders in: '+$root)}
+    if(!$folders.Count -and $null-ne $SkipReason){$SkipReason.Value='Skipped: [No input] No map folders in: '+$root}
     return $folders
 }
 
 #-------------------------------------------------------------------------------------------------
 <# Reborn: discover maps, use the actual native source backend and retain all successful map files until the full map stage passes. #>
 #-------------------------------------------------------------------------------------------------
-function Build-RebornMaps([string]$DataRoot,[string]$Sdk,[hashtable]$Settings,[string]$StaticManifest,[string]$GlobalManifest,[string]$Compiler,[string]$Work,[string]$Detail,[string]$GlobalContext,[ref]$Result,[string]$ModStaticPackage,[string]$OfficialMapDirectory,[string[]]$OfficialMapDirectories,[string]$CacheRoot,[string]$CacheKey,[hashtable]$Witness,[switch]$ForceRebuild) {
+function Build-RebornMaps([string]$DataRoot,[string]$Sdk,[hashtable]$Settings,[string]$StaticManifest,[string]$GlobalManifest,[string]$Compiler,[string]$Work,[string]$Detail,[string]$GlobalContext,[ref]$Result,[string]$ModStaticPackage,[string]$OfficialMapDirectory,[string[]]$OfficialMapDirectories,[string]$CacheRoot,[string]$CacheKey,[hashtable]$Witness,[switch]$ForceRebuild,[IO.DirectoryInfo[]]$SelectedFolders) {
     $plans=[Collections.Generic.List[object]]::new()
-    $folders=@(Get-RebornOfficialMapFolders $DataRoot -OfficialMapDirectory $OfficialMapDirectory -OfficialMapDirectories $OfficialMapDirectories)
     $explicit=$OfficialMapDirectory -or $null-ne $OfficialMapDirectories
+    # Reborn: production passes its discovery result before cache setup; direct callers may still discover here.
+    if($PSBoundParameters.ContainsKey('SelectedFolders')){$folders=$SelectedFolders}
+    else{
+        $reason=$null
+        $folders=@(Get-RebornOfficialMapFolders $DataRoot -OfficialMapDirectory $OfficialMapDirectory -OfficialMapDirectories $OfficialMapDirectories -SkipReason ([ref]$reason))
+        if($reason){Write-SdkBuildLine $reason}
+    }
     foreach($folder in $folders){
         Assert-RebornPackagePath $folder.FullName
         $entry=Join-Path $folder.FullName 'map.xml'

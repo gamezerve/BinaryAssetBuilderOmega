@@ -10,7 +10,7 @@ public static partial class Marshaler
             return;
         }
         Marshal(node.GetAttributeValue(nameof(StrafeAreaUpdateModuleData.WeaponName), null), &objT->WeaponName, state);
-        // Reborn: marshal the optional EP1 weapon and option mask.
+        // Reborn: the secondary weapon owns a relocated import cell, unlike the direct primary import.
         Marshal(node.GetAttributeValue(nameof(StrafeAreaUpdateModuleData.SecondaryWeaponName), null), &objT->SecondaryWeaponName, state);
         Ep1Flags<StrafeAreaUpdateFlagType>(node.GetAttributeValue(nameof(StrafeAreaUpdateModuleData.Options), null), objT->Options.Value, 4, 1, state);
         Marshal(node.GetAttributeValue(nameof(StrafeAreaUpdateModuleData.Radius), "0"), &objT->Radius, state);

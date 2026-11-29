@@ -392,6 +392,9 @@ MigrationBackup/
 /alpha/EALABuild.dll
 /alpha/EULA for RA3 MOD SDK.rtf
 /alpha/uprising-alpha.paths
+# Reborn: the local encoder choice is not portable release content.
+/alpha/uprising-audio-encoder.path
+/alpha/uprising-audio-encoder.path.*.tmp
 /alpha/toolchain.json
 # Reborn: local original EA source library is copied for SDK use, not published before redistribution review.
 /alpha/SageXML/

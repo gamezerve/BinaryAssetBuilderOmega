@@ -21,7 +21,8 @@ internal static class UnpauseSpecialPowerUpgradeContract
             throw new InvalidDataException("UnpauseSpecialPowerUpgrade must extend the EP1 Upgrade base with a strong power reference and one boolean.");
         var grammar=AttributeModifierUpgradeContract.Qualify(manifest,baseline,schemas,catalog);
         grammar.QualifyUnpauseSpecialPowerUpgrade(schemas.Schemas);
-        Console.WriteLine("Warning: LEGACYMODULE ' UnpauseSpecialPowerUpgrade ' uses the Uprising schema and retail-qualified Upgrade base; no original Uprising source example was found. In-game unpause behavior is not independently verified.");
+        // Reborn: normal builds still qualify the schema/base; only developer builds report the missing witness.
+        SdkBuildTests.ReportMissingRetailSample("UnpauseSpecialPowerUpgrade");
         return grammar;
     }
 }

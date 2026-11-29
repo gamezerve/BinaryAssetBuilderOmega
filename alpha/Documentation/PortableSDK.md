@@ -27,6 +27,9 @@ stay in the same SDK. The bundled runtime and baseline copies do not modify
 their original installations. Original game audio/media payloads are not
 automatically manufactured by the SDK.
 
+<!-- Reborn: a clean installation prepares its own catalog instead of shipping pre-extracted game streams. -->
+For a fresh SDK, prepare the retail catalog from an installed copy of Uprising before the first build. See [Preparing the Uprising retail catalog locally](RA3EP1_LOCAL_RETAIL_CATALOG.md). The developer alpha may already have a local catalog. Catalog preparation will not overwrite it.
+
 ## Remaining host requirements
 
 - 64-bit Windows with 32-bit application support; this bundle targets Windows
