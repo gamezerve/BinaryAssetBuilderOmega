@@ -132,6 +132,19 @@
     <Coords x="0" y="0" />
     <TextureDimensions x="128" y="128" />
   </PackedTextureImage>
+  
+  <LogicCommandSet id="AlliedAirportControlTowerCommandSetRank1">
+	<!-- Reborn: all protocol columns use this same level-1 command and power ID. -->
+	<!-- <Cmd>Command_ParadropLvl1</Cmd> -->
+  </LogicCommandSet>
+  <LogicCommandSet id="AlliedAirportControlTowerCommandSetRank2">
+	<!-- Reborn: all protocol columns use this same level-2 command and power ID. -->
+	<!-- <Cmd>Command_ParadropLvl2</Cmd> -->
+  </LogicCommandSet>
+  <LogicCommandSet id="AlliedAirportControlTowerCommandSetRank3">
+	<!-- Reborn: all protocol columns use this same level-3 command and power ID. -->
+  	<!-- <Cmd>Command_ParadropLvl3</Cmd> -->
+  </LogicCommandSet>
       
 
 

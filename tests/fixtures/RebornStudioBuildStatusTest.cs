@@ -52,11 +52,13 @@ class RebornStudioBuildStatusTest
                 log.AppendText("Step 10: Creating big files\n");Expect("Creating BIG files",Color.Gold);
                 log.AppendText("Step 11: Creating skudef file\n");Expect("Creating SKUDef",Color.Gold);
                 Invoke("BuildSucceeded");Expect("Ready",Color.ForestGreen);Require(button.Enabled,"Build button was not restored after completion.");Save(form,Path.Combine(args[2],"ready.png"));
-                Invoke("BuildStarting");log.AppendText("Error: ALPHA110 failed\nCritical: ALPHA111 Build Failed during Step 6\n");Expect("Stopped",Color.Firebrick);
+                // Reborn: the new stage code keeps the specific error, while the unchanged Critical protocol stops the UI.
+                Invoke("BuildStarting");log.AppendText("Error: MAPBUILD missing terrain\nCritical: BUILDFAILED Build Failed during Step 6\n");Expect("Stopped",Color.Firebrick);
                 log.AppendText("Step time taken: 00:00:01\nStep 10: Creating big files\n");Expect("Stopped",Color.Firebrick);
                 log.Clear();Expect("Stopped",Color.Firebrick);Invoke("BuildSucceeded");Expect("Stopped",Color.Firebrick);
                 Save(form,Path.Combine(args[2],"stopped.png"));
                 Invoke("BuildStarting");log.AppendText("Step 6: Building static data\nSkipped: [Optional] Static is unchecked.\n");Invoke("BuildSucceeded");Expect("Ready",Color.ForestGreen);
+                Invoke("BuildStarting");log.AppendText("Build failed. Review the build output for details.\n");Expect("Stopped",Color.Firebrick);
                 Invoke("BuildFailed");Expect("Stopped",Color.Firebrick);
                 Invoke("BuildStarting");Thread callback=new Thread(delegate(){Invoke("BuildFailed");});callback.Start();callback.Join();Application.DoEvents();Expect("Stopped",Color.Firebrick);
                 Invoke("BuildStarting");Invoke("BuildSucceeded");Expect("Ready",Color.ForestGreen);

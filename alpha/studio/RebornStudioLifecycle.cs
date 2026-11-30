@@ -267,7 +267,8 @@ namespace Reborn
                 if (!buildInProgress || Regex.IsMatch(line, @"\bBuild Failed\b", RegexOptions.IgnoreCase)) BuildFailed();
                 return;
             }
-            if (line.StartsWith("Alpha build failed;", StringComparison.OrdinalIgnoreCase)) { BuildFailed(); return; }
+            // Reborn: treat Studio's neutral failure footer as terminal even without an error-code prefix.
+            if (line.StartsWith("Build failed.", StringComparison.OrdinalIgnoreCase)) { BuildFailed(); return; }
             if (line.Equals("Build Completed", StringComparison.OrdinalIgnoreCase) || line.Equals("Build Completed!", StringComparison.OrdinalIgnoreCase))
             { if (buildInProgress) BuildSucceeded(); return; }
             if (!buildInProgress) return;
@@ -698,7 +699,7 @@ namespace Reborn
                 Guid token; if (!Guid.TryParseExact(args[1], "N", out token)) throw new InvalidDataException("Invalid build session.");
                 return RunHost(args);
             }
-            catch (Exception error) { Console.WriteLine("Critical: ALPHA130 Studio build host failed: " + error.Message); return 1; }
+            catch (Exception error) { Console.WriteLine("Critical: STUDIOHOST Studio build host failed: " + error.Message); return 1; }
         }
 
         //-------------------------------------------------------------------------------------------------
@@ -734,7 +735,7 @@ namespace Reborn
                     if (cancel.WaitOne(0))
                     {
                         CleanupCancelledRun(token);
-                        Console.WriteLine("Critical: ALPHA131 Build cancelled by Studio close; owned workers stopped and SDK lock released.");
+                        Console.WriteLine("Critical: BUILDCANCELLED Build cancelled by Studio close. Owned workers stopped and SDK lock released.");
                         return 1223;
                     }
                     return unchecked((int)code);
@@ -763,7 +764,7 @@ namespace Reborn
             string root = Path.Combine(sdk, ".work", token);
             if (!Directory.Exists(root)) return;
             string marker = Path.Combine(root, "studio-owner.txt");
-            if (!File.Exists(marker) || File.ReadAllText(marker) != token) { Console.WriteLine("Warning: ALPHA132 Unmarked cancelled work retained."); return; }
+            if (!File.Exists(marker) || File.ReadAllText(marker) != token) { Console.WriteLine("Warning: CANCELWORKRETAINED Missing or mismatched ownership marker. Cancelled work retained at " + root); return; }
             for (DirectoryInfo at = new DirectoryInfo(root); at != null; at = at.Parent)
                 if ((at.Attributes & FileAttributes.ReparsePoint) != 0) throw new IOException("Redirected cancelled work retained.");
             foreach (string path in Directory.GetFileSystemEntries(root, "*", SearchOption.AllDirectories))

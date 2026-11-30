@@ -55,7 +55,8 @@ try {
     if($LASTEXITCODE){Write-Host ($schemaCheck -join [Environment]::NewLine);throw 'The bundled native compiler schema baseline did not validate.'}
     Write-Host 'Reborn: bundled authoring schemas accepted.'
     & (Join-Path $sdk 'scripts/Prepare-Ra3Ep1RetailCatalogs.ps1') -GameDirectory $game -SdkDirectory $sdk -Language $Language
-    [IO.File]::WriteAllText($receipt,([ordered]@{Format='RebornLocalSdkSetup1';ArchiveLanguage=$Language;Catalog='catalogs/ra3ep1/retail-catalog.json';BundledStudio=$true;ExternalAlphaData=$true;InstallsSageXml=$true;InstallsSchemas=$true;InstallsComparison=$true}|ConvertTo-Json))
+    # Reborn: record the self-contained installer layout separately from catalogs made from the local game.
+    [IO.File]::WriteAllText($receipt,([ordered]@{Format='RebornLocalSdkSetup1';ArchiveLanguage=$Language;Catalog='catalogs/ra3ep1/retail-catalog.json';BundledStudio=$true;EmbeddedAuthoringData=$true;InstallsSageXml=$true;InstallsSchemas=$true;InstallsComparison=$true}|ConvertTo-Json))
     # Reborn: install the Studio configuration last so a failed import cannot look like a ready SDK.
     [IO.File]::WriteAllLines($settings,@(
         '# Reborn: paths are relative to the installed SDK. No lookup uses the developer workspace.',

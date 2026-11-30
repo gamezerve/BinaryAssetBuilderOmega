@@ -62,6 +62,17 @@ not duplicate `Building Mod`, final completion or timing lines in that view.
 Phase timing must describe the real operation even while several operations
 share one backend executable.
 
+<!-- Reborn: use operation names in active diagnostics while preserving the EA Studio severity protocol. -->
+The detailed build error uses the affected phase code: `BUILDSETUP`,
+`APTUIBUILD`, `GLOBALBUILD`, `STATICBUILD`, `OUTPUTVERIFY`, `MAPBUILD`,
+`BIGBUILD` or `PUBLISHFAILED`. Its message retains the original cause. Backend
+diagnostics can be more specific, such as `XMLINPUT`, `XMLADMISSION`,
+`XMLCOMPILE` or `WBRESOLUTION`. `Critical: BUILDFAILED` remains the terminal
+Studio failure marker. `PUBLISHSTATE` is a warning after a successful package
+commit when saved state or logs could not be updated. `STUDIOHOST`,
+`BUILDCANCELLED` and `CANCELWORKRETAINED` identify host failures, cancellation
+and retained work respectively. Internal filenames are not diagnostic codes.
+
 ## Compiler detail
 
 Use elapsed-time prefixes like `[00:00:00.0012160]` for compiler events. Include:

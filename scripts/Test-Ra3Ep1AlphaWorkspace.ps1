@@ -49,7 +49,7 @@ foreach($name in @('Reborn','Armor250','ArmorCannon','SovietArmor','CombinedArmo
         }
         $text=Get-Content -LiteralPath $log -Raw
         # Reborn: valid legacy authoring routes report their results, not unconditional coverage warnings.
-        if($text -match '(?m)^Warning: ALPHA00[1-6]\b' -or $text.Contains('Error: ALPHA100') -or $text.Contains('Critical: ALPHA101')){throw 'Combined callback diagnostics differ.'}
+        if($text -match '(?m)^Warning: ALPHA00[1-6]\b' -or $text -match '(?m)^(?:Error|Critical):' ){throw 'Combined callback diagnostics differ.'}
         $rows.Add([pscustomobject]@{Sample=$name;ArmorCount=2;Receipt=(Join-Path $created[0].FullName 'alpha-build.json');ArchiveSha256=$digest})
         continue
     }
@@ -65,7 +65,7 @@ foreach($name in @('Reborn','Armor250','ArmorCannon','SovietArmor','CombinedArmo
     $text=Get-Content -LiteralPath $log -Raw
     if($text -match '(?m)^Warning: ALPHA00[1-6]\b'){throw 'Obsolete alpha warnings reached a successful build.'}
     # Reborn: successful packages must not carry the failure marker that drives EA Studio's callback.
-    if($text.Contains('Error: ALPHA100') -or $text.Contains('Critical: ALPHA101')){throw 'Successful build emitted a failure diagnostic.'}
+    if($text -match '(?m)^(?:Error|Critical):' ){throw 'Successful build emitted a failure diagnostic.'}
     $rows.Add([pscustomobject]@{Sample=$name;GunPercent=$expected;Receipt=(Join-Path $created[0].FullName 'alpha-build.json');ArchiveSha256=$digest})
 }
 # Reborn: source-aware workspaces use the same selected-mod driver with only the focused schema allowlist and no source repository.
@@ -84,7 +84,7 @@ if(Test-Path -LiteralPath (Join-Path $Workspace 'mods/ArmorSource/data/mod.xml')
     if($receipt.Profile-cne 'armor-source' -or $receipt.ArmorCount-ne 2 -or $source.ArmorCount-ne 2 -or @($source.Sources).Count-ne 3 -or @($build.ArmorIds).Count-ne 2 -or $build.ArmorIds -cnotcontains 'AlliedConYardArmor' -or $build.ArmorIds -cnotcontains 'RebornNewArmor' -or $build.ArmorIds -ccontains 'RebornSourceBase' -or -not $source.OwnerOnlyOutput -or -not $source.SourceSnapshotsVerified -or $receipt.GameExecuted -or $receipt.RuntimeOverrideProven -or -not $receipt.PrebuiltCompilerUsed -or $receipt.CompilerPath-cne (Join-Path $compiler 'BinaryAssetBuilder.ManifestInspector.exe')){throw 'Source alpha selection/provenance/consumer boundary differs.'}
     if((Get-FileHash -LiteralPath $receipt.PackagePath -Algorithm SHA256).Hash-cne $build.DefaultReaderPackageSha256 -or -not $build.ActualCoreOutputUsed -or -not $build.AuthoredPayloadVerified -or -not $build.DefaultReaderPackage){throw 'Source alpha native/package proof differs.'}
     $text=Get-Content -LiteralPath $log -Raw
-    if($text -match '(?m)^Warning: ALPHA00[1-6]\b' -or $text.Contains('Critical: ALPHA101') -or $text.Contains('Error: ALPHA100') -or (Test-Path -LiteralPath (Join-Path $created[0].FullName 'compiler-build.log'))){throw 'Source alpha callback/prebuilt boundary differs.'}
+    if($text -match '(?m)^Warning: ALPHA00[1-6]\b' -or $text -match '(?m)^(?:Error|Critical):' -or (Test-Path -LiteralPath (Join-Path $created[0].FullName 'compiler-build.log'))){throw 'Source alpha callback/prebuilt boundary differs.'}
     $rows.Add([pscustomobject]@{Sample='ArmorSource';ArmorCount=2;ArchiveSha256=$build.DefaultReaderPackageSha256;Receipt=(Join-Path $created[0].FullName 'alpha-build.json')})
     # Reborn: validation must prepare Includes without producing native output, a BIG or successful alpha receipt.
     $before=@(Get-ChildItem -LiteralPath $output -Directory).FullName;$log=Join-Path $test 'source-validation.log'
@@ -115,7 +115,7 @@ if(Test-Path -LiteralPath (Join-Path $Workspace 'mods/ArmorSource/data/mod.xml')
         $before=@(Get-ChildItem -LiteralPath $output -Directory).FullName;$log=Join-Path $test ($fault+'.log')
         & $runtime -NoProfile -File $driver -ModXml $input -StaticManifest $StaticManifest -CompilerDirectory $compiler -OutputRoot $output *> $log
         $code=$LASTEXITCODE;$text=Get-Content -LiteralPath $log -Raw
-        if($code-ne 1 -or -not $text.Contains('Error: ALPHA100') -or -not $text.Contains('Critical: ALPHA101')){throw 'Source refusal callback differs.'}
+        if($code-ne 1 -or -not $text.Contains('Error: XMLADMISSION') -or -not $text.Contains('Critical: XMLBUILDFAILED')){throw 'Source refusal callback differs.'}
         foreach($partial in @(Get-ChildItem -LiteralPath $output -Directory|Where-Object FullName -NotIn $before)){
             if(Test-Path -LiteralPath (Join-Path $partial.FullName 'alpha-build.json')){throw 'Failed source input published a successful alpha receipt.'}
         }
@@ -130,7 +130,7 @@ $negativeLog=Join-Path $test 'invalid.log'
 # Reborn: assert both detailed error and critical callback markers; EA Studio does not inspect process ExitCode.
 $negativeExit=$LASTEXITCODE
 $negativeText=Get-Content -LiteralPath $negativeLog -Raw
-if($negativeExit-ne 1 -or -not $negativeText.Contains('Error: ALPHA100') -or -not $negativeText.Contains('Critical: ALPHA101')){throw 'Unsupported input did not return the expected error and Studio failure marker.'}
+if($negativeExit-ne 1 -or -not $negativeText.Contains('Error: XMLINPUT') -or -not $negativeText.Contains('Critical: XMLBUILDFAILED')){throw 'Unsupported input did not return the expected error and Studio failure marker.'}
 if(@(Get-ChildItem -LiteralPath $output -Directory|Where-Object FullName -NotIn $before).Count-ne 0){throw 'Invalid XML created alpha output.'}
 # Reborn: exercise the new weapon dispatch independently of all unchanged armor golden packages.
 if(Test-Path -LiteralPath (Join-Path $Workspace 'mods/ConscriptAK47/data/mod.xml')){
@@ -147,7 +147,7 @@ if(Test-Path -LiteralPath (Join-Path $Workspace 'mods/ConscriptAK47/data/mod.xml
     $digest='0225F0ED8B1128BD69FA0CEA807D1E0225F083F037E8A9C15E8FD476E2525B11'
     if($receipt.WeaponId-cne 'SovietAntiInfantryInfantryAK47' -or $receipt.Damage-ne 50 -or $build.Damage-ne 50 -or $build.PackageSha256-cne $digest -or (Get-FileHash -LiteralPath $build.PackagePath).Hash-cne $digest -or -not $receipt.PrebuiltCompilerUsed -or $receipt.CompilerPath-cne (Join-Path $compiler 'BinaryAssetBuilder.ManifestInspector.exe') -or -not $build.ActualCoreOutputUsed -or -not $build.AuthoredPayloadVerified -or $build.GameExecuted){throw 'Selected weapon package/receipt differs.'}
     $text=Get-Content -LiteralPath $weaponLog -Raw
-    if($text -match '(?m)^Warning: ALPHA00[1-6]\b' -or $text.Contains('Critical: ALPHA101') -or $text.Contains('Error: ALPHA100') -or (Test-Path -LiteralPath (Join-Path $created[0].FullName 'compiler-build.log'))){throw 'Weapon callback/prebuilt boundary differs.'}
+    if($text -match '(?m)^Warning: ALPHA00[1-6]\b' -or $text -match '(?m)^(?:Error|Critical):' -or (Test-Path -LiteralPath (Join-Path $created[0].FullName 'compiler-build.log'))){throw 'Weapon callback/prebuilt boundary differs.'}
     $rows.Add([pscustomobject]@{Sample='ConscriptAK47';Damage=50;ArchiveSha256=$digest;Receipt=(Join-Path $created[0].FullName 'alpha-build.json')})
     # Reborn: fail each unsupported selected weapon without a success receipt; retained partial diagnostic artifacts are not packages.
     $weaponXml=Get-Content -LiteralPath $sample -Raw
@@ -164,7 +164,8 @@ if(Test-Path -LiteralPath (Join-Path $Workspace 'mods/ConscriptAK47/data/mod.xml
         if($fault-cne 'missing-global'){$arguments+=@('-GlobalManifest',$GlobalManifest)}
         & $runtime @arguments *> $log
         $text=Get-Content -LiteralPath $log -Raw
-        if($LASTEXITCODE-ne 1 -or -not $text.Contains('Error: ALPHA100') -or -not $text.Contains('Critical: ALPHA101')){throw ('Weapon fault accepted or missing failure callback: '+$fault)}
+        $expectedCode=if($fault-ceq 'missing-global'){'SDKCONFIG'}else{'XMLADMISSION'}
+        if($LASTEXITCODE-ne 1 -or -not $text.Contains('Error: '+$expectedCode+' ') -or -not $text.Contains('Critical: XMLBUILDFAILED')){throw ('Weapon fault accepted or missing failure callback: '+$fault)}
         foreach($created in @(Get-ChildItem -LiteralPath $output -Directory|Where-Object FullName -NotIn $before)){
             if((Test-Path -LiteralPath (Join-Path $created.FullName 'alpha-build.json')) -or @(Get-ChildItem -LiteralPath $created.FullName -Recurse -Filter '*.big').Count){throw 'Rejected weapon published success/package.'}
         }

@@ -11,7 +11,7 @@ param(
     [string]$StudioSourceDirectory,
     [string]$SageXmlDirectory,
     [string]$InnoCompiler=(Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'),
-    [ValidatePattern('^\d+\.\d+(\.\d+)?$')][string]$Version='1.11'
+    [ValidatePattern('^\d+\.\d+(\.\d+)?$')][string]$Version='1.13'
 )
 $ErrorActionPreference='Stop'
 if($PSVersionTable.PSVersion.Major-lt 7){throw 'Build Setup with PowerShell 7.'}
@@ -103,7 +103,9 @@ foreach($leaf in 'Invoke-Ra3Ep1DevAlphaBuild.ps1','Invoke-Ra3Ep1ConscriptAlphaBu
     Add-Payload (Join-Path $repo "scripts/$leaf") "scripts/$leaf"
 }
 Add-Payload (Join-Path $PSScriptRoot 'Installer/Complete-UprisingSdkInstall.ps1') 'scripts/Complete-UprisingSdkInstall.ps1'
-$alphaData=& (Join-Path $PSScriptRoot 'New-UprisingAlphaSdkData.ps1') -Repository $repo -Destination (Join-Path $out 'SDK-Data') -SageXmlDirectory $SageXmlDirectory
+# Reborn: maintain a separate audited build-time data root, but compile both payloads into the same installer.
+$authoringStage=Join-Path $out 'AuthoringPayload'
+$alphaData=& (Join-Path $PSScriptRoot 'New-UprisingAlphaSdkData.ps1') -Repository $repo -Destination $authoringStage -SageXmlDirectory $SageXmlDirectory
 Add-Payload (Join-Path $repo 'docs/UPRISING_SDK_SETUP.md') 'README.md' 
 Add-Payload (Join-Path $repo 'docs/RA3EP1_LOCAL_RETAIL_CATALOG.md') 'Documentation/RA3EP1_LOCAL_RETAIL_CATALOG.md'
 Add-Payload (Join-Path $repo 'docs/AUDIOFILE_AUTHORING.md') 'Documentation/AUDIOFILE_AUTHORING.md'
@@ -112,7 +114,7 @@ $compilerFiles=@(Get-ChildItem -LiteralPath (Join-Path $stage 'tools/compiler') 
 })
 [IO.File]::WriteAllText((Join-Path $stage 'toolchain.json'),([ordered]@{Format='RebornDevSdk1';Files=$compilerFiles}|ConvertTo-Json -Depth 4))
 
-# Reborn: final byte manifest covers the actual Inno source tree and explicitly rejects retail/authored game content.
+# Reborn: keep the tool payload distinct from authoring content and exclude prepared catalogs and installed-game binaries.
 $payloadFiles=@(Get-ChildItem -LiteralPath $stage -Recurse -Force -File | ForEach-Object {
     $relative=[IO.Path]::GetRelativePath($stage,$_.FullName).Replace('\','/')
     if($relative -match '^(catalogs/|mods/|SageXML/|Schemas/|Art/|Audio/|tools/resources/)' -or
@@ -122,10 +124,11 @@ $payloadFiles=@(Get-ChildItem -LiteralPath $stage -Recurse -Force -File | ForEac
     [pscustomobject]@{Path=$relative;Bytes=$_.Length;Sha256=(Get-FileHash -LiteralPath $_.FullName).Hash}
 })
 $receipt=Join-Path $out 'payload-manifest.json'
-[IO.File]::WriteAllText($receipt,([ordered]@{Format='RebornUprisingSdkSetup1';Version=$Version;BundlesStudio=$true;ExternalAlphaData=$true;ExternalDataDirectory='SDK-Data';ExternalFiles=$alphaData.Files;AlphaSampleFiles=$alphaData.SampleFiles;NoInputMapsFixed=$true;RequiresLocalSchemas=$false;PublicRedistributionReviewed=$false;IncludesRetail=$false;Files=$payloadFiles}|ConvertTo-Json -Depth 5))
-& $inno.FullName '/Qp' "/DPayloadDir=$stage" "/DBuildStudioVersion=$Version" "/O$out" (Join-Path $PSScriptRoot 'Installer/UprisingBuildStudio.iss')
+$embeddedFiles=@($payloadFiles)+@($alphaData.Files)
+[IO.File]::WriteAllText($receipt,([ordered]@{Format='RebornUprisingSdkSetup2';Version=$Version;BundlesStudio=$true;BundlesSageXml=$true;BundlesSchemas=$true;BundlesComparison=$true;EmbeddedAuthoringData=$true;RequiresSidecar=$false;AlphaSampleFiles=$alphaData.SampleFiles;NoInputMapsFixed=$true;RequiresLocalSchemas=$false;PublicRedistributionReviewed=$false;IncludesRetailArchives=$false;Files=$embeddedFiles}|ConvertTo-Json -Depth 5))
+& $inno.FullName '/Qp' "/DPayloadDir=$stage" "/DAuthoringDir=$authoringStage" "/DBuildStudioVersion=$Version" "/O$out" (Join-Path $PSScriptRoot 'Installer/UprisingBuildStudio.iss')
 if($LASTEXITCODE){throw 'Inno Setup compilation failed.'}
 $setup=Join-Path $out "UprisingModBuildStudio-Setup-$Version.exe"
 $digest=(Get-FileHash -LiteralPath $setup).Hash
 [IO.File]::WriteAllText($setup+'.sha256',"$digest  $(Split-Path -Leaf $setup)`r`n")
-[pscustomobject]@{Setup=$setup;SHA256=$digest;PayloadManifest=$receipt;PayloadFiles=$payloadFiles.Count}
+[pscustomobject]@{Setup=$setup;SHA256=$digest;PayloadManifest=$receipt;PayloadFiles=$embeddedFiles.Count}

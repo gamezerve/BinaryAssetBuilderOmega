@@ -7,14 +7,16 @@ $script:BuildMissingArtWarnings=[Collections.Generic.HashSet[string]]::new([Stri
 $script:BuildClock=[Diagnostics.Stopwatch]::StartNew()
 $script:PhaseClock=$null
 $script:PhaseLabel='Initializing'
+# Reborn: failures before the first numbered phase belong to build setup.
+$script:PhaseErrorCode='BUILDSETUP'
 #-------------------------------------------------------------------------------------------------
 <# Reborn: capture exactly the human-readable lines displayed by Studio for the saved build log. #>
 #-------------------------------------------------------------------------------------------------
 function Write-SdkBuildLine([string]$Message){if($env:REBORN_SILENT_MODE-eq "1" -and $Message -match "^\s*(?:\[[^\]]+\]\s*)?Warning:"){return};$script:BuildLogLines.Add($Message);Write-Output $Message}
 #-------------------------------------------------------------------------------------------------
-<# Reborn: time real phases independently while keeping the original SDK step numbering. #>
+<# Reborn: associate the build phase with a stable diagnostic code independent of the display text. #>
 #-------------------------------------------------------------------------------------------------
-function Start-SdkBuildPhase([int]$Number,[string]$Label){$script:PhaseLabel="Step ${Number}: $Label";$script:PhaseClock=[Diagnostics.Stopwatch]::StartNew();Write-SdkBuildLine $script:PhaseLabel}
+function Start-SdkBuildPhase([int]$Number,[string]$Label,[string]$ErrorCode){$script:PhaseLabel="Step ${Number}: $Label";$script:PhaseErrorCode=$ErrorCode;$script:PhaseClock=[Diagnostics.Stopwatch]::StartNew();Write-SdkBuildLine $script:PhaseLabel}
 #-------------------------------------------------------------------------------------------------
 <# Reborn: append the local completion clock to each phase duration without labelling skipped or failed work as successful. #>
 #-------------------------------------------------------------------------------------------------

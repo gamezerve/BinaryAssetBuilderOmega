@@ -1608,5 +1608,25 @@
 		EnterEvent="S_A07Threat1">
 	</PathMusicGameDynamicState>
 
+  <!-- Reborn: replace the stock tactical Lydia portrait only in the Brighton Beach map stream. -->
+  <PackedTextureImage id="Lydia" Texture="RebornCoopLissetteAtlas" Rotated="false">
+    <Dimensions x="106" y="106" />
+    <Coords x="0" y="0" />
+    <TextureDimensions x="128" y="128" />
+  </PackedTextureImage>
+  
+  <LogicCommandSet id="AlliedAirportControlTowerCommandSetRank1">
+	<!-- Reborn: all protocol columns use this same level-1 command and power ID. -->
+	<!-- <Cmd>Command_ParadropLvl1</Cmd> -->
+  </LogicCommandSet>
+  <LogicCommandSet id="AlliedAirportControlTowerCommandSetRank2">
+	<!-- Reborn: all protocol columns use this same level-2 command and power ID. -->
+	<!-- <Cmd>Command_ParadropLvl2</Cmd> -->
+  </LogicCommandSet>
+  <LogicCommandSet id="AlliedAirportControlTowerCommandSetRank3">
+	<!-- Reborn: all protocol columns use this same level-3 command and power ID. -->
+  	<!-- <Cmd>Command_ParadropLvl3</Cmd> -->
+  </LogicCommandSet>
+
 
 </AssetDeclaration>

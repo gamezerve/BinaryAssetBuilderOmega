@@ -68,7 +68,7 @@ Studio's existing cancellation/publication guard stays held throughout this step
 
 `alpha/builtmods/<name>` is internal compatibility output, not the final user
 destination. Its receipt links the `FinalPackage` paths. If the final package
-commits but internal cache/log refresh fails, ALPHA112 reports that distinction
+commits but internal cache/log refresh fails, `PUBLISHSTATE` reports that distinction
 rather than falsely claiming no publication occurred. No source or game
 installation files are modified.
 

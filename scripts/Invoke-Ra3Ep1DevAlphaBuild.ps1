@@ -118,7 +118,7 @@ try{
     $env:REBORN_DEVELOPER_BUILD_TESTS=[string]$DeveloperBuildTests
     # Reborn: announce the opt-in developer mode and number only supported build phases.
     if($DeveloperBuildTests){Write-SdkBuildLine 'Build mode: Developer (build tests enabled).'}
-    Start-SdkBuildPhase 1 'Clearing built mod'
+    Start-SdkBuildPhase 1 'Clearing built mod' 'BUILDSETUP'
     Write-SdkBuildLine 'Preparing private build workspace; previous successful output will be retained until publication.'
     if($PSVersionTable.PSVersion.Major-lt 7){throw 'PowerShell 7 is required.'}
     # Reborn: validate before compilation, retain formatting such as 1.00, and reject filename/argument injection.
@@ -128,7 +128,7 @@ try{
     # Reborn: use a separate static mod entry without shadowing the original DATA:static.xml.
     if(-not $ModXml){$ModXml=Join-Path $sdk ('mods/'+$ModName+'/data/Static_Mod.xml')};$ModXml=[IO.Path]::GetFullPath($ModXml)
     $ModName=Split-Path -Leaf (Split-Path -Parent (Split-Path -Parent $ModXml))
-    if($ModName-notmatch '^[A-Za-z0-9_-]{1,48}$' -or $ModXml-ine (Join-Path $sdk ('mods/'+$ModName+'/data/Static_Mod.xml'))){throw 'Select alpha/mods/<name>/data/Static_Mod.xml; paths cannot escape the live SDK.'}
+    if($ModName-notmatch '^[A-Za-z0-9_-]{1,48}$' -or $ModXml-ine (Join-Path $sdk ('mods/'+$ModName+'/data/Static_Mod.xml'))){throw 'Select mods/<name>/data/Static_Mod.xml inside this SDK.'}
     # Reborn: Studio already displays this header; include it once in the saved standalone transcript only.
     $script:BuildLogLines.Insert(0,('Building Mod '+$ModName))
     $settings=Read-RebornSdkPaths $sdk
@@ -141,15 +141,15 @@ try{
     Initialize-RebornSdkWorkDirectories $sdk
     if(-not $StaticManifest){$StaticManifest=$settings.StaticManifest};if(-not $GlobalManifest){$GlobalManifest=$settings.GlobalManifest}
     $expectedCompiler=Join-Path $sdk 'tools/compiler';$expectedOutput=Join-Path $sdk 'builtmods'
-    if($CompilerDirectory -and [IO.Path]::GetFullPath($CompilerDirectory)-ine $expectedCompiler){throw 'Stable alpha cannot use an unrelated compiler.'}
-    if($OutputRoot -and [IO.Path]::GetFullPath($OutputRoot)-ine $expectedOutput){throw 'Stable alpha outputs stay inside alpha/builtmods.'}
+    if($CompilerDirectory -and [IO.Path]::GetFullPath($CompilerDirectory)-ine $expectedCompiler){throw 'The SDK must use its registered compiler directory.'}
+    if($OutputRoot -and [IO.Path]::GetFullPath($OutputRoot)-ine $expectedOutput){throw 'Intermediate outputs must stay in the builtmods directory of this SDK.'}
     # Reborn: validate the selected Data directory for stage-only builds, even if no static source exists.
     $buildInput=if($BuildStaticData){$ModXml}else{Split-Path -Parent $ModXml}
     foreach($path in @($buildInput,$expectedCompiler,$expectedOutput,(Join-Path $sdk '.work'))){for($item=Get-Item -LiteralPath $path;$null-ne $item;$item=if($item.PSIsContainer){$item.Parent}else{$item.Directory}){if(($item.Attributes-band [IO.FileAttributes]::ReparsePoint)-ne 0){throw 'Redirected stable SDK path refused.'}}}
     # Reborn: one lock spans tool generation selection, backend execution and publication; concurrent sync cannot replace a running compiler generation.
     $lock=[IO.File]::Open((Join-Path $sdk '.sdk.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
     $toolchain=Get-Content -LiteralPath (Join-Path $sdk 'toolchain.json') -Raw|ConvertFrom-Json
-    foreach($entry in $toolchain.Files){if((Get-FileHash -LiteralPath (Join-Path $expectedCompiler $entry.Name) -Algorithm SHA256).Hash-cne $entry.Sha256){throw 'Alpha compiler generation differs from its synchronization receipt.'}}
+    foreach($entry in $toolchain.Files){if((Get-FileHash -LiteralPath (Join-Path $expectedCompiler $entry.Name) -Algorithm SHA256).Hash-cne $entry.Sha256){throw ('Compiler file does not match the toolchain receipt: '+$entry.Name)}}
     $runId=if($StudioSession){$StudioSession}else{[guid]::NewGuid().ToString('N').Substring(0,8)}
     # Reborn: a refused occupied directory is never owned by this invocation and must not enter finally cleanup.
     $run=Join-Path $sdk ('.work/'+$runId);$null=New-Item -ItemType Directory -Path $run;$runOwned=$true;$log=Join-Path $run 'build.log'
@@ -165,7 +165,7 @@ try{
 	$aptuiFiles = @()
 	$aptuiOutput = $null
 
-	Start-SdkBuildPhase 2 'Building AptUI'
+	Start-SdkBuildPhase 2 'Building AptUI' 'APTUIBUILD'
 	if($BuildAptUI){
 		$aptuiSource=Join-Path (Split-Path -Parent $ModXml) 'AptUI'
 
@@ -219,7 +219,7 @@ try{
         if($aptuiOutput){& $compiler sdk-export-aptui-stage $aptuiOutput $aptStage.Payload;if($LASTEXITCODE){throw 'Could not stage AptUI output.'}}
         Complete-RebornBuildStage $aptStage $ModName;$stages['AptUI']=$aptStage
     }
-    Start-SdkBuildPhase 3 'Building global data'
+    Start-SdkBuildPhase 3 'Building global data' 'GLOBALBUILD'
     $newGlobalBuild=$null
     $referenceGlobals=@(Get-RebornStageGlobalStreams $stages)
     if($BuildGlobalData -or $BuildMaps){
@@ -231,7 +231,7 @@ try{
     $streams=@(Get-RebornStageGlobalStreams $stages)
     $context=Join-Path $run 'selected-global-streams.json';[IO.File]::WriteAllText($context,(ConvertTo-Json -InputObject $streams -Depth 8))
     $globalBuild=[pscustomobject]@{Context=$context;MapContext=$context;Streams=$streams;Evidence=@($stages.Values | Where-Object Family -in @('Global','MapCatalog') | ForEach-Object {$_.Metadata.Evidence})}
-    Start-SdkBuildPhase 4 'Building static data'
+    Start-SdkBuildPhase 4 'Building static data' 'STATICBUILD'
     # Reborn: a map check can use the last compiled catalog even if its static build was never published.
     $catalogPath=Join-Path $sdk ('.work/map-static-catalogs/'+$ModName+'.manifest')
     $package=$null
@@ -265,12 +265,12 @@ try{
         if(-not $isConscript){$arguments+=@('-SdkRoot',$sdk);if($settings.SdkDataRoot){$arguments+=@('-SdkDataRoot',$settings.SdkDataRoot)}}
         # Reborn: stream complete lines immediately; JSON/readback diagnostics remain in the full detail log.
         & $settings.PowerShell7 @arguments 2>&1 | ForEach-Object {Write-SdkCompilerLine ([string]$_) $detail};$code=$LASTEXITCODE
-        if($code-ne 0){throw 'Alpha backend failed; previous successful output is unchanged.'}
+        if($code-ne 0){throw 'Static compiler failed. Previous successful output is unchanged.'}
         Stop-SdkBuildPhase
         # Reborn: both map validation and packaging use the verified static output in this private generation.
         if(!$ValidateOnly -or $BuildMaps){
             $receipts=@(Get-ChildItem -LiteralPath $run -Filter alpha-build.json -Recurse)
-            if($receipts.Count-ne 1){throw 'Expected one successful alpha backend receipt.'}
+            if($receipts.Count-ne 1){throw ('Expected one successful compiler receipt. Found '+$receipts.Count+'.')}
             $receipt=Get-Content -LiteralPath $receipts[0].FullName -Raw|ConvertFrom-Json
             $core=Get-Content -LiteralPath $receipt.BuildReceipt -Raw|ConvertFrom-Json
             $package=if($receipt.PackagePath){$receipt.PackagePath}elseif($core.PackagePath){$core.PackagePath}else{$core.DefaultReaderPackagePath}
@@ -297,13 +297,13 @@ try{
         Stop-SdkBuildPhase 'Reusing the last successful static output.'
     }
     if($publishPackage){
-        Start-SdkBuildPhase 5 'Fixing assets'
+        Start-SdkBuildPhase 5 'Fixing assets' 'OUTPUTVERIFY'
         if($null-ne $core.AssetCount){Write-SdkBuildLine ('Compiled assets: '+$core.AssetCount)}
         if($core.Asset){Write-SdkBuildLine ('Primary asset: '+$core.Asset)}
         Write-SdkBuildLine 'Verified backend receipt and package location; native stream qualification ran during static-data compilation.'
         Stop-SdkBuildPhase
     }
-    Start-SdkBuildPhase 6 'Building maps'
+    Start-SdkBuildPhase 6 'Building maps' 'MAPBUILD'
     $mapBuild=@();$cacheRoot=$null;$cacheKey=$null
     if($BuildMaps){
         # Reborn: discover first so an empty map list skips provider resolution, hashing and cache creation.
@@ -349,7 +349,7 @@ try{
             }else{Stop-SdkBuildPhase}
         }
     }else{Stop-SdkBuildPhase 'Skipped: [Optional] Build Maps is unchecked.'}
-    Start-SdkBuildPhase 7 'Creating big files'
+    Start-SdkBuildPhase 7 'Creating big files' 'BIGBUILD'
     if(!$publishPackage){
         Stop-SdkBuildPhase 'Skipped: [Optional] Final BIG and SKUDef publication is disabled.'
         if(!$ValidateOnly){
@@ -385,7 +385,7 @@ try{
     }
     $hash=(Get-FileHash -LiteralPath $package).Hash
     Stop-SdkBuildPhase
-    Start-SdkBuildPhase 8 'Creating skudef file'
+    Start-SdkBuildPhase 8 'Creating skudef file' 'PUBLISHFAILED'
     $final=Publish-RebornFinalPackage $ModName $ModVersion $package (Join-Path (Split-Path -Parent (Split-Path -Parent $ModXml)) 'Misc') $FinalModsRoot
     try{
         Save-RebornBuildStages $stages $expectedOutput $ModName
@@ -397,14 +397,17 @@ try{
         Write-SdkBuildLine ('Final Streams BIG: '+$final.StreamsPath)
         if($final.MiscEntries -gt 0){Write-SdkBuildLine ('Final Misc BIG: '+($final.MiscPaths -join ', '))}
         Write-SdkBuildLine ('Final SKUDef: '+$final.SkuDefPath)
+        # Reborn: distinguish the signed Reborn release from an ordinary unsigned SDK publication.
+        if($final.SignaturePath){Write-SdkBuildLine ('Reborn signature embedded in: '+$final.SignaturePath)}
         Stop-SdkBuildPhase
         [IO.File]::WriteAllLines((Join-Path $output 'last-build.log'),[string[]](@($script:BuildLogLines)+@('Build Completed')))
-    }catch{Write-SdkBuildLine ('Warning: ALPHA112 Final package published at '+$final.SkuDefPath+'; saved output/log refresh failed: '+$_.Exception.Message)}
+    }catch{Write-SdkBuildLine ('Warning: PUBLISHSTATE Final package published at '+$final.SkuDefPath+'; saved output/log refresh failed: '+$_.Exception.Message)}
     if(Test-Path -LiteralPath $detail){Copy-Item -LiteralPath $detail -Destination (Join-Path $sdk '.work/last-detail.log') -Force}
     Write-SdkBuildLine 'Publication completed'
 }catch{
-    Write-SdkBuildLine ('Error: ALPHA110 '+$_.Exception.Message)
-    Write-SdkBuildLine ('Critical: ALPHA111 Build Failed during '+$script:PhaseLabel+'. No successful new publication.')
+    # Reborn: the detailed error names the affected phase; Studio still receives its terminal failure marker.
+    Write-SdkBuildLine ('Error: '+$script:PhaseErrorCode+' '+$_.Exception.Message)
+    Write-SdkBuildLine ('Critical: BUILDFAILED Build Failed during '+$script:PhaseLabel+'. No successful new publication.')
     Stop-SdkBuildPhase
     Write-SdkBuildLine ('Build time taken: '+$script:BuildClock.Elapsed.ToString('c'))
     # Reborn: identify whether this failure actually produced backend detail; never point a preflight failure at an older raw log.

@@ -1,11 +1,11 @@
-# Reborn: stage Alpha authoring trees verbatim and keep the whole data tree beside, not inside, Setup.
+# Reborn: stage the editable Alpha authoring trees for embedding, without generated packages or game archives.
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$Repository,[Parameter(Mandatory)][string]$Destination,[string]$SageXmlDirectory)
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath($Repository)
 $alpha=Join-Path $repo 'alpha'
 $output=[IO.Path]::GetFullPath($Destination)
-if(Test-Path -LiteralPath $output){throw 'Use a fresh external SDK data folder.'}
+if(Test-Path -LiteralPath $output){throw 'Use a fresh authoring payload directory.'}
 if(!$SageXmlDirectory){$SageXmlDirectory=Join-Path $alpha 'SageXML'}
 $null=New-Item -ItemType Directory -Path $output
 $inventory=[Collections.Generic.List[object]]::new()

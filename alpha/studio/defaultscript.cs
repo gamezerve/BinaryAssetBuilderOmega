@@ -83,7 +83,7 @@ namespace EALABuild
                 string name = BuildHelper.BuildTarget;
                 // Reborn: the selected mod folder determines the validated source path and final package basename.
                 if (String.IsNullOrEmpty(name) || name.Length > 48 || name.IndexOfAny(new char[] { '\\', '/', '"', ':', ';', '\r', '\n' }) >= 0 || name == "." || name == "..")
-                    throw new InvalidDataException("Invalid alpha mod name.");
+                    throw new InvalidDataException("Invalid mod name.");
                 // Reborn: the static mod entry remains distinct from the stock DATA:static.xml library.
                 string input = Path.Combine(Path.Combine(Path.Combine(SdkRoot, "mods"), name), "data\\Static_Mod.xml");
                 // Reborn: map/global/AptUI-only checks use the selected Data directory without requiring Static_Mod.xml.
@@ -132,7 +132,7 @@ namespace EALABuild
                     request.Arguments += " -OfficialMapSelectionFile \"" + selectionFile + "\"";
                 }
                 if (BuildHelper.GetNextExecutableStep() != 1)
-                    throw new InvalidDataException("Unexpected alpha build step state.");
+                    throw new InvalidDataException("Unexpected Studio build step state.");
                 BuildHelper.RunStep(StepType.RunExecutable, request);
             }
             catch
@@ -150,7 +150,7 @@ namespace EALABuild
         //-------------------------------------------------------------------------------------------------
         /** Reborn: make an unsuccessful backend visible and retain diagnostic output without automatic retry or cleanup. */
         //-------------------------------------------------------------------------------------------------
-        public void onStepFailure(int stepId) { Lifecycle("BuildFailed"); Lifecycle("Complete"); BuildHelper.DisplayLine("Alpha build failed; no install or launch was attempted. Review the build output."); }
+        public void onStepFailure(int stepId) { Lifecycle("BuildFailed"); Lifecycle("Complete"); BuildHelper.DisplayLine("Build failed. Review the build output for details."); }
 
         //-------------------------------------------------------------------------------------------------
         /** Reborn: keep Windows Forms types in the separately compiled helper, preserving EA's exact two-reference CodeDOM contract. */
@@ -220,25 +220,25 @@ namespace EALABuild
         //-------------------------------------------------------------------------------------------------
         private static Dictionary<string, string> ReadPaths(string path)
         {
-            if (new FileInfo(path).Length > 16384) throw new InvalidDataException("Alpha path configuration exceeds bound.");
+            if (new FileInfo(path).Length > 16384) throw new InvalidDataException("SDK path configuration exceeds 16 KiB.");
             Dictionary<string, string> settings = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (string line in File.ReadAllLines(path))
             {
                 if (line.Length == 0 || line.StartsWith("#", StringComparison.Ordinal)) continue;
                 int separator = line.IndexOf('=');
-                if (separator <= 0) throw new InvalidDataException("Invalid alpha path setting.");
+                if (separator <= 0) throw new InvalidDataException("Invalid SDK path setting.");
                 string key = line.Substring(0, separator);
                 // Reborn: official source root is used only by the bounded Conscript build driver; legacy configurations remain valid.
                 // Reborn: backend localization availability is optional; accept its setting without making the CSF a startup dependency.
                 // Reborn: WorldBuilderManifest is consumed by dependency diagnostics, not passed as a runtime stream or copied into packages.
                 if ((key != "PowerShell7" && key != "Driver" && key != "StaticManifest" && key != "CompilerDirectory" && key != "GlobalManifest" && key != "WorldBuilderManifest" && key != "UprisingXmlRoot" && key != "SdkDataRoot" && key != "StockStrings") || settings.ContainsKey(key))
-                    throw new InvalidDataException("Unknown or duplicate alpha path setting.");
+                    throw new InvalidDataException("Unknown or duplicate SDK path setting: " + key);
                 // Reborn: portable paths are relative to the actual EALAModStudio directory, never the caller's working directory.
                 string value = line.Substring(separator + 1);
                 settings.Add(key, Path.GetFullPath(Path.IsPathRooted(value) ? value : Path.Combine(SdkRoot, value)));
             }
             if (!settings.ContainsKey("PowerShell7") || !settings.ContainsKey("Driver") || !settings.ContainsKey("StaticManifest") || !settings.ContainsKey("CompilerDirectory"))
-                throw new InvalidDataException("Alpha requires all four base path settings; GlobalManifest enables weapon builds.");
+                throw new InvalidDataException("The SDK path configuration is missing one or more required settings.");
             return settings;
         }
     }

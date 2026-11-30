@@ -187,7 +187,7 @@ if($SetupExecutable){
 $stockMap=Join-Path $sdk ('SageXML/Maps/Official/'+$MapName)
 $map=Join-Path $data ('Maps/Official/'+$MapName)
 Copy-Item -LiteralPath $stockMap -Destination $map -Recurse
-if($payload.BundlesSageXml){
+if($payload.BundlesSageXml -and !$payload.EmbeddedAuthoringData){
     # Reborn: add existing map binary/art only to the isolated test mod, never to installed SageXML or the EXE.
     if(!$MapFixtureSageXmlDirectory){$MapFixtureSageXmlDirectory=Join-Path $SourceKitDirectory 'SageXML'}
     $testMap=Join-Path $MapFixtureSageXmlDirectory ('Maps/Official/'+$MapName)
@@ -209,7 +209,8 @@ $results=@()
 $sampleWithoutMaps=$null
 Push-Location $env:WINDIR
 try{
-    if($SetupExecutable -and $payload.NoInputMapsFixed){
+    # Reborn: newer installers use their actual Alpha sample; the single-EXE regression has a separate no-maps probe.
+    if($SetupExecutable -and $payload.NoInputMapsFixed -and !$payload.EmbeddedAuthoringData){
         # Reborn: this release's unmodified sample has no map directory or Global/AptUI content.
         $sample=Join-Path $sdk 'mods/SampleMod/Data'
         if(Test-Path -LiteralPath (Join-Path $sample 'Maps/Official')){throw 'The installed SampleMod must not contain maps for this regression.'}

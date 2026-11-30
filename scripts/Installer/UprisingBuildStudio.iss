@@ -1,8 +1,11 @@
 #ifndef PayloadDir
   #error PayloadDir is required
 #endif
+#ifndef AuthoringDir
+  #error AuthoringDir is required
+#endif
 #ifndef BuildStudioVersion
-  #define BuildStudioVersion "1.11"
+  #define BuildStudioVersion "1.13"
 #endif
 
 [Setup]
@@ -34,14 +37,13 @@ SetupLogging=yes
 [Files]
 ; Reborn: the build supplies a newly assembled and audited payload, never the developer SDK directory.
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-; Reborn: authoring data stays beside the EXE and is copied to its Alpha paths. Editable SampleMod survives uninstall.
-Source: "{src}\SDK-Data\SageXML\*"; DestDir: "{app}\SageXML"; Flags: external ignoreversion recursesubdirs createallsubdirs
-Source: "{src}\SDK-Data\Schemas\*"; DestDir: "{app}\Schemas"; Flags: external ignoreversion recursesubdirs createallsubdirs
-Source: "{src}\SDK-Data\Art\*"; DestDir: "{app}\Art"; Flags: external ignoreversion recursesubdirs createallsubdirs
-Source: "{src}\SDK-Data\Audio\*"; DestDir: "{app}\Audio"; Flags: external ignoreversion recursesubdirs createallsubdirs
-; Reborn: skip generated maps even if the companion folder has stale build output.
-Source: "{src}\SDK-Data\mods\SampleMod\*"; DestDir: "{app}\mods\SampleMod"; Excludes: "\Misc\Data\Maps,\Misc\Data\Maps\*"; Flags: external ignoreversion recursesubdirs createallsubdirs uninsneveruninstall
-Source: "{src}\SDK-Data\tools\resources\*"; DestDir: "{app}\tools\resources"; Flags: external ignoreversion recursesubdirs createallsubdirs
+; Reborn: use embedded authoring data at its original Alpha paths. Editable SampleMod survives uninstall.
+Source: "{#AuthoringDir}\SageXML\*"; DestDir: "{app}\SageXML"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#AuthoringDir}\Schemas\*"; DestDir: "{app}\Schemas"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#AuthoringDir}\Art\*"; DestDir: "{app}\Art"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#AuthoringDir}\Audio\*"; DestDir: "{app}\Audio"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#AuthoringDir}\mods\SampleMod\*"; DestDir: "{app}\mods\SampleMod"; Excludes: "\Misc\Data\Maps,\Misc\Data\Maps\*"; Flags: ignoreversion recursesubdirs createallsubdirs uninsneveruninstall
+Source: "{#AuthoringDir}\tools\resources\*"; DestDir: "{app}\tools\resources"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\Uprising Mod BuildStudio"; Filename: "{app}\EALAModStudio.exe"; WorkingDir: "{app}"
@@ -193,7 +195,7 @@ begin
     if FileExists(SteamPath + '\Data\ra3ep1_1.1.game') then Candidate := SteamPath;
   end;
   Inputs := CreateInputDirPage(wpSelectDir, 'Uprising installation', 'Choose the installed game directory.',
-    'Setup will read the installed game for its SDK catalogs. Authoring data is copied from SDK-Data beside Setup.', False, '');
+    'Setup includes the SDK authoring files. It reads the installed game to prepare its local catalogs.', False, '');
   Inputs.Add('Installed Uprising 1.1:');
   Inputs.Values[0] := ExpandConstant('{param:UPRISINGDIR|}');
   if Inputs.Values[0] = '' then Inputs.Values[0] := Candidate;
@@ -229,22 +231,7 @@ begin
     Result := 'The destination must be separate from the game installation.';
     Exit;
   end;
-  // Reborn: an EXE by itself is incomplete. Check its release data before any installation writes.
-  if (PhysicalRoot(ExpandConstant('{src}\SDK-Data')) = '') or
-     not FileExists(ExpandConstant('{src}\SDK-Data\mods\SampleMod\Data\Static_Mod.xml')) or
-     not FileExists(ExpandConstant('{src}\SDK-Data\SageXML\Soviet\Units\SovietAntiInfantryInfantry.xml')) or
-     not FileExists(ExpandConstant('{src}\SDK-Data\Schemas\CnC3Types.xsd')) or
-     not FileExists(ExpandConstant('{src}\SDK-Data\Audio\AudioAssets.xml')) or
-     not DirExists(ExpandConstant('{src}\SDK-Data\Art')) or
-     not FileExists(ExpandConstant('{src}\SDK-Data\tools\resources\schemas\ra3ep1\xsd\CnC3Types.xsd')) or
-     not FileExists(ExpandConstant('{src}\SDK-Data\tools\resources\tests\fixtures\live-alpha\ConscriptBuildTime1\data\mod.xml')) then begin
-    Result := 'The SDK-Data folder is missing or incomplete. Keep the release data folder next to Setup.';
-    Exit;
-  end;
-  if Overlap(Target, PhysicalRoot(ExpandConstant('{src}\SDK-Data'))) then begin
-    Result := 'The installation target must be separate from SDK-Data.';
-    Exit;
-  end;
+  // Reborn: all SDK data is embedded; only the local game and the destination are runtime inputs.
   if not EmptyDestination(Target) then Result := 'Choose an empty SDK destination. Setup will not replace an existing SDK or mod.';
 end;
 
