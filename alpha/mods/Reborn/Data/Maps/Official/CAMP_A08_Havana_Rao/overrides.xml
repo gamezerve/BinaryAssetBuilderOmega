@@ -2419,5 +2419,12 @@ Special Mirage Tank Mirage Field toggle on/off loud enough to hear over talking 
             <TextureSize x="512" y="512"/>
       </RadarTerrainImage>
 
+  <!-- Reborn: replace the stock tactical Giles portrait only in the Havanna map stream. -->
+  <PackedTextureImage id="Giles" Texture="RebornCoopGilesAtlas" Rotated="false">
+    <Dimensions x="106" y="106" />
+    <Coords x="0" y="0" />
+    <TextureDimensions x="128" y="128" />
+  </PackedTextureImage>
+
 		
 </AssetDeclaration>

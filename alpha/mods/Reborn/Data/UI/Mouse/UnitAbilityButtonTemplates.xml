@@ -70,29 +70,24 @@
   </UnitAbilityButtonTemplate>
 <!-- No Worky Properly -->
 
-<!-- No Worky Properly -->
+  <!-- Reborn: keep one building button and chain the stock source and destination powers in HUD order. -->
   <UnitAbilityButtonTemplate
-		id="ButtonPlayerPowerChronosphere2"
-		LogicCommand="Command_SpawnObjectsForChrono">
-		<Data>
-      <TargetedSpecialPower
-        RadiusCursor="Target_Allied_Chronosphere_2"
-				StateData="ButtonStatePlayerPowerChronosphere"
-				ValidTargetCursor="TargetAbility"/>
-    </Data>
-  </UnitAbilityButtonTemplate>
-<!-- No Worky Properly -->
-  <UnitAbilityButtonTemplate
-		id="ButtonPlayerPowerChronosphere1"
-		LogicCommand="Command_SelectObjectsForChrono">
-		<Data>
-      <TargetedSpecialPower
+    id="ButtonUnitAbilityChronosphere"
+    LogicCommand="Command_SpawnObjectsForChrono">
+    <Data>
+      <MultiplePowersTargetedSpecialPower
         RadiusCursor="Target_Allied_Chronosphere_1"
-				StateData="ButtonStatePlayerPowerChronosphere"
-				ValidTargetCursor="TargetAbility"/>
+        StateData="ButtonStatePlayerPowerChronosphere"
+        ValidTargetCursor="TargetAbility">
+        <AdditionalSpecialPowerTemplate>SpecialPowerChronosphereObjectSelect</AdditionalSpecialPowerTemplate>
+        <AdditionalSpecialPowerTemplate>SpecialPowerChronosphereObjectSpawn</AdditionalSpecialPowerTemplate>
+        <AdditionalRadiusCursor>Target_Allied_Chronosphere_1</AdditionalRadiusCursor>
+        <AdditionalRadiusCursor>Target_Allied_Chronosphere_2</AdditionalRadiusCursor>
+        <AdditionalValidTargetCursor>TargetAbility</AdditionalValidTargetCursor>
+        <AdditionalValidTargetCursor>TargetAbility</AdditionalValidTargetCursor>
+      </MultiplePowersTargetedSpecialPower>
     </Data>
   </UnitAbilityButtonTemplate>
-<!-- No Worky Properly -->
 
   <UnitAbilityButtonTemplate
 		id="ButtonPlayerPowerTelekineticProjectorDevice"

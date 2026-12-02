@@ -38,8 +38,6 @@ namespace Reborn
         // Reborn: keep the build action and status visible at the bottom even when the map checklist grows.
         private static Panel buildFooter;
         private static Button buildButton;
-        // Reborn: keep the optional encoder setting separate from per-mod build options.
-        private static Button audioEncoderButton;
         private const string AudioEncoderSettingFile = "uprising-audio-encoder.path";
         private static Control buildButtonOwner;
         private static BuildStatusIndicator buildStatus;
@@ -105,10 +103,6 @@ namespace Reborn
             buildFooter.Controls.Add(compilerVersion);
             // Reborn: size only the width so the label can center vertically across the footer.
             compilerVersion.Width = compilerVersion.PreferredWidth;
-            // Reborn: keep the browsable per-SDK encoder setting available even with no mod selected.
-            audioEncoderButton = new Button { Name = "rebornAudioEncoder", Text = "Audio Encoder...", Dock = DockStyle.Right, AutoSize = true, AccessibleName = "Audio Encoder Settings" };
-            audioEncoderButton.Click += delegate { ShowAudioEncoderSettings(form, AppDomain.CurrentDomain.BaseDirectory); };
-            buildFooter.Controls.Add(audioEncoderButton);
             if (button != null)
             {
                 // Reborn: reparent the existing button so its event handler, enabled state and build action remain EA's own.
@@ -164,9 +158,6 @@ namespace Reborn
         {
             if (buildButton != null && !buildButton.IsDisposed)
                 buildButton.Enabled = !buildInProgress && (buildButtonOwner == null || buildButtonOwner.Enabled);
-            // Reborn: the worker uses a fixed encoder setting for its lifetime.
-            if (audioEncoderButton != null && !audioEncoderButton.IsDisposed)
-                audioEncoderButton.Enabled = !buildInProgress;
         }
 
         //-------------------------------------------------------------------------------------------------

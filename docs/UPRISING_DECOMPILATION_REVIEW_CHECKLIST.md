@@ -6,7 +6,20 @@ This file is a review queue, not an authorization to change compiler layouts. Ea
 
 ## Open
 
-No outstanding review items.
+- [ ] **DeployStyleAIUpdate EP1 timing layout uses the legacy AI base.**
+  - Reborn: Retail Uprising 1.1 reads `UnpackTime` from module data `+0x4c` at `0070e1a0` and `PackTime` from `+0x50` at `0070e220`. The verified consumers are the deploy and pack state deadlines at `0084200b` and `00842139`.
+  - Reborn: The current `Marshaler.ModulesAIModuleData.cs` case for normalized type `0xee30dfd4` selects `DeployStyleAIUpdateModuleData` with the legacy `0x5c` base rather than the `0x4c` EP1 base. The installed x86 writer produced a `0x6c` record with explicit `1.25s` and `2.5s` at `+0x5c/+0x60`. The retail-reader offsets held `0x00000001/0x00000000`. The installed and EA EP1 XSDs agree, so this is not an XML declaration discrepancy.
+  - Reborn: The retail tagged nested and standalone dispatchers for `0xee30dfd4` allocate `0x5c` and share reader `004b1c20`. Its field-hash cases put the modifier resolver destination at `+0x54` and the four bools at `+0x58..+0x5b`. Together with the time slots, all seven extension fields are shifted `+0x10` in the deployed x86 writer model. The native verifier and hash table are in Reborn commit `4ba91ad9`, `Reconstruction/DeployStyleAIAssetReader`.
+  - Reborn: Before implementation, verify the linked EP1 GameObject path, omitted and unequal explicit times, representative flag values, and modifier relocation/import readback. Preserve the legacy writer routes. The reproduction in Reborn commit `a0a2331e`, `Reconstruction/DeployStyleAIUpdate`, covers the normalized AI-module dispatcher and relocatable payload. No linked retail asset-load or gameplay test has been run.
+- [ ] **AssaultTransportAIUpdate EP1 — native module is missing from the AI writer dispatcher.**
+  - Reborn: Retail tagged dispatch for `0x1ae125b4` allocates `0x54` and calls `004b17a0`. After the EP1 base, the reader binds `MembersGetHealedAtLifeRatio` at `+0x4c` (default 0) and `ClearRangeRequiredToContinueAttackMove` at `+0x50` (default 50). The retail transport update consumes the first field.
+  - Reborn: The supplied EP1 XSD declares both fields, but the source AI module switch does not recognize the retail ID. The deployed x86 writer rejects a normalized fixture with values 0.4 and 72 as `AI module 1AE125B4 is not implemented.`
+  - Reborn: Before implementation, verify the full authored EP1 GameObject path and linked asset readback, including omitted defaults and explicit values. The isolated dispatcher fixture, hashes, and retail evidence are in Reborn commit `642f54d3`, `Reconstruction/AssaultTransportAIUpdate`. No writer code or gameplay behavior was changed.
+
+- [ ] **SpendStolenTiberiumNugget compiles, but retail EP1 has no runtime factory entry.**
+  - Reborn: The retail reader and deployed x86 compiler agree on a 0x2c native record and AmountToSpend at +0x28, with default 1. Preserve the schema and writer layout.
+  - Reborn: The exact factory census at 007c7df0 finds 34 of the 35 compiler-supported keys. Only 0xff7b0869 is absent. The ordinary weapon constructor at 007c87c0 skips a key that has no factory. This is a Retail 1.1 runtime coverage difference, not a malformed compiler payload.
+  - Reborn: Consider an authoring compatibility note that distinguishes compile support from execution. Do not change the wire ID, block source compilation or claim gameplay support based on this finding. Evidence is in RA3 Uprising Reborn commit 4ef0a327, Reconstruction/SpendStolenTiberiumNugget. No game run was used.
 
 ## Resolved
 
