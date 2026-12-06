@@ -6,6 +6,15 @@ This file is a review queue, not an authorization to change compiler layouts. Ea
 
 ## Open
 
+- [ ] **AssistedPlacementBehavior - check mixed NONE token lists.**
+  - Reborn: The retail text parser at 0047ef50 calls 004681d0, which clears the mask and stops at the first NONE token. In a read-only retail replay, NONE FACING_TOWARDS and FACING_TOWARDS NONE ALLOW_SHROUDED both left 0x00000000.
+  - Reborn: An isolated x86 little-endian fixture compiled the current Marshaler.Ep1AssistedPlacement.cs hint codec body and returned 0x00000002 and 0x00000008 respectively. Standalone NONE (0) and stock FACING_TOWARDS ALLOW_SHROUDED (0x0a) still match. The retail binary reader 004925f0 copies an explicit serialized mask literally. This is a text-codec parity difference, not a reproduced stock gameplay bug.
+  - Reborn: Decide whether the compiler should stop at mixed NONE or reject it explicitly, and run both cases through full XML-to-native and metadata fixtures before changing the codec. Keep omitted, standalone NONE, and stock refinery inputs as controls.
+
+- [ ] **FXList.CullTracking units for nonzero EP1 windows.**
+  - Reborn: The deployed x86 FXList writer emits 1.5 for 1.5s and 2.0 for 2s at root +0x04, matching the base RA3 EA SDK. Retail Uprising 1.1 copies this word at 00488670. Its admission routine 005621b0 subtracts the value directly from the simulation frame number. A frame-100 entry with window 1.5 expired at 102. With window 2 it survived 102 and expired at 103.
+  - Reborn: Check a full EP1 mod build with a nonzero authored window and compare with an original nonzero EP1 source/compiled pair if one becomes available. The 655 previously audited stock roots all have zero windows. The observed writer/runtime unit difference warrants review of the authoring behavior. The original EP1 compiler policy remains unknown. Reproduction and byte-level evidence are in the Reborn repository at Reconstruction/FxListRootLifecycle/analysis.md.
+
 - [ ] **DeployStyleAIUpdate EP1 timing layout uses the legacy AI base.**
   - Reborn: Retail Uprising 1.1 reads `UnpackTime` from module data `+0x4c` at `0070e1a0` and `PackTime` from `+0x50` at `0070e220`. The verified consumers are the deploy and pack state deadlines at `0084200b` and `00842139`.
   - Reborn: The current `Marshaler.ModulesAIModuleData.cs` case for normalized type `0xee30dfd4` selects `DeployStyleAIUpdateModuleData` with the legacy `0x5c` base rather than the `0x4c` EP1 base. The installed x86 writer produced a `0x6c` record with explicit `1.25s` and `2.5s` at `+0x5c/+0x60`. The retail-reader offsets held `0x00000001/0x00000000`. The installed and EA EP1 XSDs agree, so this is not an XML declaration discrepancy.

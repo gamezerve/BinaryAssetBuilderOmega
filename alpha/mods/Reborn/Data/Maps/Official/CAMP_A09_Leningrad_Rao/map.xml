@@ -20,6 +20,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:TSNoiseUrb.xml"
 			type="instance"/>
 		<Include
@@ -400,7 +403,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -844,15 +846,15 @@
 		<Waypoint
 			id="Waypoint 83">
 			<Position
-				x="1226.3936"
-				y="1450.880582"
+				x="1094.744589"
+				y="1469.464589"
 				z="0"/>
 		</Waypoint>
 		<Waypoint
 			id="Waypoint 82">
 			<Position
-				x="1197.844323"
-				y="1387.650245"
+				x="825.475924"
+				y="1247.490266"
 				z="0"/>
 		</Waypoint>
 		<Waypoint
@@ -12726,7 +12728,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2664.981444"
 				y="4396.594446"
@@ -13116,7 +13118,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2853.463688"
 				y="188.157649"
@@ -13129,7 +13131,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="3886.85844"
 				y="486.581583"
@@ -13792,7 +13794,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="3768.964804"
 				y="3889.727262"
@@ -13948,7 +13950,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2361.244642"
 				y="3421.41686"
@@ -14442,7 +14444,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="5297.344"
 				y="424.732843"
@@ -19681,7 +19683,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="5206.895687"
 				y="1190.938587"
@@ -21800,7 +21802,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1676.08832"
 				y="2167.45482"
@@ -22177,7 +22179,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2246.433065"
 				y="1453.483788"
@@ -22996,7 +22998,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1347.499463"
 				y="3113.154244"
@@ -23152,7 +23154,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2719.685869"
 				y="4450.399684"
@@ -31121,7 +31123,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="4950.0544"
 				y="2237.059625"
@@ -31134,7 +31136,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="5200.357646"
 				y="1984.883626"
@@ -31706,7 +31708,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="5341.266463"
 				y="1812.477866"
@@ -32031,7 +32033,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="4652.987622"
 				y="1475.057122"
@@ -33084,7 +33086,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="5369.306443"
 				y="790.841442"
@@ -33097,7 +33099,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="5787.669223"
 				y="1206.001921"
@@ -40942,24 +40944,22 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="CM2_cloud"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
 			<AssetIdProperty
 				Key="musicZone"
 				Value="MusicPalette_NotSet"/>
-			<IntProperty
-				Key="weather"
-				Value="2"/>
-			<IntProperty
-				Key="compression"
-				Value="1"/>
 			<StringProperty
 				Key="mapName"
 				Value=""/>
 			<StringProperty
 				Key="mapDescription"
 				Value=""/>
+			<IntProperty
+				Key="compression"
+				Value="1"/>
 			<RealProperty
 				Key="cameraGroundMinHeight"
 				Value="210"/>
@@ -40969,6 +40969,12 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<IntProperty
+				Key="weather"
+				Value="2"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="Grass_Heidelberg02;Grass_Heidelberg02_nrm;TSand_Cannes03;TSand_Cannes03_NRM;TPave_Geneva01;TPave_Geneva01_NRM;Pavement_SaintPetersburg02;Pavement_SaintPetersburg02_NRM;TSand_Cannes06;TSand_Cannes06_NRM;TSand_Cannes09;TSand_Cannes09_NRM;TCliff_CapeCod01;TCliff_CapeCod01_nrm;Grass_Heidelberg09;Grass_Heidelberg09_nrm;Grass_Heidelberg06;Grass_Heidelberg06_nrm;TSand_Cannes07;TSand_Cannes07_NRM;Gravel_Heidelberg01;Gravel_Heidelberg01_NRM;Grass_Heidelberg08;Grass_Heidelberg08_nrm;Grass_Heidelberg07;Grass_Heidelberg07_nrm;TGrass_CapeCod17;TGrass_CapeCod17_nrm;TDirt_Yucatan04;TDirt_Yucatan04_nrm;Pavement_Heidelberg11;Pavement_Heidelberg11_nrm;TSand_Cannes02;TSand_Cannes02_NRM;Dirt_Heidelberg01;Dirt_Heidelberg01_NRM;TPave_Heidel09;TPave_Heidel09_nrm;TPave_Geneva05;TPave_Geneva05_NRM;Grass_Heidelberg03;Grass_Heidelberg03_nrm;Pavement_SaintPetersburg04;Pavement_SaintPetersburg04_NRM;Grass_Heidelberg05;Grass_Heidelberg05_nrm;TPave_Cannes02;TPave_Cannes02_NRM;Grass_SaintPetersburg01;Grass_SaintPetersburg01_NRM;Pavement_He"/>
 		</WorldDict>
 		<MapAnalysis
 			CellsExamined="371475"

@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUShiftBlue_Vol.xml"
 			type="instance"/>
 		<Include
@@ -490,7 +493,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -7035,7 +7037,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="TH_Banner03"
-			id="TH_Banner03">
+			id="TH_BANNER03">
 			<Position
 				x="4629.328002"
 				y="1939.469226"
@@ -7737,7 +7739,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="TH_Banner03"
-			id="TH_Banner03">
+			id="TH_BANNER03">
 			<Position
 				x="4629.753863"
 				y="1775.604648"
@@ -9154,7 +9156,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="TH_Banner03"
-			id="TH_Banner03">
+			id="TH_BANNER03">
 			<Position
 				x="4283.443884"
 				y="2161.752421"
@@ -55146,6 +55148,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -55176,6 +55179,9 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="Pavement_TokyoHarbor04;Pavement_TokyoHarbor04_NRM;TPave_Heidel09;TPave_Heidel09_nrm;TSand_Cannes01;TSand_Cannes01_NRM;TDirt_Yucatan04;TDirt_Yucatan04_nrm;TDirt_CapeCod07;TDirt_CapeCod07_nrm;TDirt_Yucatan06;TDirt_Yucatan06_nrm;TDirt_CapeCod01;TDirt_CapeCod01_nrm;TGrass_CapeCod05;TGrass_CapeCod05_nrm;TPave_CapeCod02;TPave_CapeCod02_nrm;TDirt_CapeCod08;TDirt_CapeCod08_nrm;TPave_Cannes03;TPave_Cannes03_NRM;TGrass_CapeCod15;TGrass_CapeCod15_nrm;TGrass_CapeCod09;TGrass_CapeCod09_nrm;Pavement_TokyoHarbor09;Pavement_TokyoHarbor09_NRM;TMisc_SteelDeck02;TMisc_SteelDeck02_nrm;TGrass_CapeCod11;TGrass_CapeCod11_nrm;TMisc_SteelDeck01;TMisc_SteelDeck01_nrm;TSand_Cannes04;TSand_Cannes04_NRM;TGrass_CapeCod21;TGrass_CapeCod21_nrm;TGrass_CapeCod20;TGrass_CapeCod20_nrm;TDirt_Gypsy03;TDirt_Gypsy03_NRM;TMisc_Asphalt01;TMisc_Asphalt01_nrm;TGrass_CapeCod16;TGrass_CapeCod16_nrm;TSand_SantaMonica02;TSand_SantaMonica02_NRM;TGrass_CapeCod12;TGrass_CapeCod12_nrm;TPave_Golf02;TPave_Golf02_NRM;TDirt_Yucatan03;TDirt_Yucatan03_nrm;Pavement_"/>
 		</WorldDict>
 		<PostEffect
 			Effect="LUShiftBlue_Vol"/>

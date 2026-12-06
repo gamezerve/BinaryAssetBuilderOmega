@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUSaturateColors_Vol.xml"
 			type="instance"/>
 		<Include
@@ -466,7 +469,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -6896,7 +6898,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4108.754884"
 				y="1086.881123"
@@ -6909,7 +6911,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="1946.306829"
 				y="234.892945"
@@ -6922,7 +6924,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3639.542408"
 				y="2075.623849"
@@ -6935,7 +6937,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3591.445661"
 				y="2106.852266"
@@ -6974,7 +6976,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3643.97322"
 				y="969.391041"
@@ -6987,7 +6989,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3668.046081"
 				y="931.509603"
@@ -7013,7 +7015,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4426.943247"
 				y="1918.799045"
@@ -7039,7 +7041,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4283.901808"
 				y="1864.158405"
@@ -7052,7 +7054,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="4335.952425"
 				y="1884.435468"
@@ -7065,7 +7067,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="4399.696002"
 				y="1476.87232"
@@ -7130,7 +7132,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4315.995628"
 				y="1340.68032"
@@ -7143,7 +7145,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4404.208009"
 				y="1351.151786"
@@ -7156,7 +7158,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="4359.666447"
 				y="1239.935528"
@@ -7169,7 +7171,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="4288.925224"
 				y="1308.83392"
@@ -7182,7 +7184,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4431.963206"
 				y="1373.574726"
@@ -7195,7 +7197,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4312.246402"
 				y="1441.857449"
@@ -7208,7 +7210,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3747.708802"
 				y="2174.148805"
@@ -7221,7 +7223,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3553.614822"
 				y="2553.214404"
@@ -7234,7 +7236,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4242.792006"
 				y="2268.016424"
@@ -7247,7 +7249,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4296.35604"
 				y="2178.490665"
@@ -7260,7 +7262,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4350.621666"
 				y="2198.038668"
@@ -7325,7 +7327,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3990.204803"
 				y="90.674344"
@@ -7351,7 +7353,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3575.725648"
 				y="1436.622181"
@@ -7988,7 +7990,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3298.063044"
 				y="2691.771622"
@@ -8001,7 +8003,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3644.794464"
 				y="2779.017609"
@@ -8287,7 +8289,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="1975.596487"
 				y="230.826048"
@@ -8573,7 +8575,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="4136.41206"
 				y="840.307925"
@@ -8599,7 +8601,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4203.306441"
 				y="908.381922"
@@ -8612,7 +8614,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3951.332489"
 				y="1332.89984"
@@ -8651,7 +8653,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3815.196802"
 				y="1337.428186"
@@ -9535,7 +9537,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3409.343268"
 				y="157.629467"
@@ -9548,7 +9550,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3563.01204"
 				y="221.832522"
@@ -9561,7 +9563,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3653.976421"
 				y="367.474123"
@@ -9574,7 +9576,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3646.566827"
 				y="143.25112"
@@ -9587,7 +9589,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3640.149644"
 				y="266.114048"
@@ -9600,7 +9602,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3796.277645"
 				y="969.023124"
@@ -9613,7 +9615,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="4154.245663"
 				y="2378.917221"
@@ -9626,7 +9628,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3565.390829"
 				y="428.85936"
@@ -9691,7 +9693,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3883.154446"
 				y="1055.453603"
@@ -10510,7 +10512,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="1668.156584"
 				y="1822.081066"
@@ -10588,7 +10590,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2357.111467"
 				y="1865.208802"
@@ -11303,7 +11305,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="4016.567683"
 				y="411.308085"
@@ -11316,7 +11318,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="4087.632002"
 				y="620.199242"
@@ -14358,7 +14360,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2855.674243"
 				y="2614.157282"
@@ -14371,7 +14373,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3061.696649"
 				y="2404.286404"
@@ -14540,7 +14542,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4059.501665"
 				y="2844.8192"
@@ -14553,7 +14555,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4274.039682"
 				y="3024.643202"
@@ -14566,7 +14568,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="1954.895686"
 				y="50.502144"
@@ -14579,7 +14581,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="1534.777924"
 				y="76.106681"
@@ -14592,7 +14594,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="1645.854663"
 				y="9.127831"
@@ -15411,7 +15413,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2964.781449"
 				y="1024.04426"
@@ -15424,7 +15426,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2807.65962"
 				y="884.543386"
@@ -16438,7 +16440,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3585.638827"
 				y="2230.171462"
@@ -16685,7 +16687,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2891.444264"
 				y="1183.624589"
@@ -17361,7 +17363,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3685.525661"
 				y="2442.544425"
@@ -17426,7 +17428,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4184.128864"
 				y="2351.803844"
@@ -17543,7 +17545,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3207.469864"
 				y="153.962027"
@@ -17881,7 +17883,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2695.650028"
 				y="233.928363"
@@ -17894,7 +17896,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2590.651462"
 				y="125.924105"
@@ -18323,7 +18325,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="1694.169061"
 				y="1623.824809"
@@ -19779,7 +19781,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="4297.984"
 				y="2105.165282"
@@ -20273,7 +20275,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3838.111262"
 				y="3240.346027"
@@ -20286,7 +20288,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3748.668803"
 				y="3203.702402"
@@ -20533,7 +20535,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3683.243205"
 				y="3115.599686"
@@ -21248,7 +21250,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3676.950408"
 				y="2658.669282"
@@ -21261,7 +21263,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3775.533226"
 				y="300.736768"
@@ -21274,7 +21276,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3984.856421"
 				y="267.86544"
@@ -21287,7 +21289,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3774.07882"
 				y="846.36458"
@@ -21378,7 +21380,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="3555.372063"
 				y="2404.111044"
@@ -21612,7 +21614,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="1497.437441"
 				y="582.597642"
@@ -21807,7 +21809,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3172.472005"
 				y="1034.928724"
@@ -21872,7 +21874,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="2064.507846"
 				y="1919.561286"
@@ -21885,7 +21887,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree13"
-			id="SV_Tree13">
+			id="SV_TREE13">
 			<Position
 				x="2097.14944"
 				y="1948.155688"
@@ -21989,7 +21991,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="2554.30026"
 				y="1472.233869"
@@ -22002,7 +22004,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2896.742084"
 				y="754.108962"
@@ -22015,7 +22017,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="1462.13952"
 				y="1022.150983"
@@ -22054,7 +22056,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="1389.928004"
 				y="1194.258807"
@@ -22158,7 +22160,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree13"
-			id="SV_Tree13">
+			id="SV_TREE13">
 			<Position
 				x="1449.64426"
 				y="1166.168184"
@@ -22262,7 +22264,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="3632.676041"
 				y="47.263956"
@@ -22301,7 +22303,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2952.95882"
 				y="1678.481863"
@@ -22327,7 +22329,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree13"
-			id="SV_Tree13">
+			id="SV_TREE13">
 			<Position
 				x="2995.176428"
 				y="1673.49824"
@@ -22743,7 +22745,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree16"
-			id="SV_Tree16">
+			id="SV_TREE16">
 			<Position
 				x="2809.621228"
 				y="1268.704986"
@@ -23536,7 +23538,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4374.207247"
 				y="2934.90048"
@@ -23549,7 +23551,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree17"
-			id="SV_Tree17">
+			id="SV_TREE17">
 			<Position
 				x="4412.534402"
 				y="2674.540484"
@@ -23562,7 +23564,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree13"
-			id="SV_Tree13">
+			id="SV_TREE13">
 			<Position
 				x="4367.123626"
 				y="2701.527688"
@@ -23575,7 +23577,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree13"
-			id="SV_Tree13">
+			id="SV_TREE13">
 			<Position
 				x="4458.57802"
 				y="2866.905285"
@@ -23588,7 +23590,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SV_Tree13"
-			id="SV_Tree13">
+			id="SV_TREE13">
 			<Position
 				x="4351.369609"
 				y="2946.715206"
@@ -27436,7 +27438,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="KR_StreetSegment19"
-			id="KR_StreetSegment19">
+			id="KR_STREETSEGMENT19">
 			<Position
 				x="2897.934406"
 				y="2892.709446"
@@ -27605,7 +27607,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3908.884043"
 				y="3677.970446"
@@ -27618,7 +27620,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3645.490446"
 				y="3110.627841"
@@ -27631,7 +27633,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3680.425608"
 				y="3155.619624"
@@ -27644,7 +27646,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3736.466446"
 				y="3219.564484"
@@ -27657,7 +27659,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3777.354883"
 				y="3289.389449"
@@ -27670,7 +27672,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3809.245224"
 				y="3344.75648"
@@ -27683,7 +27685,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3848.720841"
 				y="3412.805662"
@@ -27696,7 +27698,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3862.948488"
 				y="3468.370447"
@@ -27709,7 +27711,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3853.134407"
 				y="3532.128843"
@@ -27722,7 +27724,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3864.046406"
 				y="3606.681284"
@@ -27735,7 +27737,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3886.300802"
 				y="3661.912862"
@@ -27748,7 +27750,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="KR_StreetSegment19"
-			id="KR_StreetSegment19">
+			id="KR_STREETSEGMENT19">
 			<Position
 				x="3965.468486"
 				y="3947.056425"
@@ -29932,7 +29934,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="4237.456008"
 				y="1387.833384"
@@ -29945,7 +29947,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="4247.696424"
 				y="1335.722004"
@@ -29958,7 +29960,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="4501.266462"
 				y="1520.679849"
@@ -29971,7 +29973,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="4420.839242"
 				y="1497.357382"
@@ -29984,7 +29986,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="4343.528429"
 				y="1467.451844"
@@ -29997,7 +29999,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="4268.85988"
 				y="1431.577927"
@@ -30010,7 +30012,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="4015.836487"
 				y="1014.840184"
@@ -30023,7 +30025,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3953.30442"
 				y="1056.227924"
@@ -30036,7 +30038,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3879.65844"
 				y="1087.455842"
@@ -30049,7 +30051,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3834.817607"
 				y="1086.678646"
@@ -30062,7 +30064,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3797.168866"
 				y="1044.363462"
@@ -30075,7 +30077,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3760.065607"
 				y="969.290722"
@@ -30088,7 +30090,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3762.966402"
 				y="296.76032"
@@ -30101,7 +30103,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3766.642468"
 				y="213.099867"
@@ -30114,7 +30116,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3753.340802"
 				y="361.956043"
@@ -30127,7 +30129,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3630.346888"
 				y="691.273129"
@@ -30283,7 +30285,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3724.706029"
 				y="891.690324"
@@ -30296,7 +30298,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3687.602463"
 				y="816.617785"
@@ -30309,7 +30311,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3645.299201"
 				y="745.832321"
@@ -30322,7 +30324,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3638.087243"
 				y="634.671764"
@@ -30335,7 +30337,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3657.378445"
 				y="548.399563"
@@ -30348,7 +30350,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3359.828806"
 				y="-6.430326"
@@ -30361,7 +30363,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3297.0432"
 				y="31.669608"
@@ -30374,7 +30376,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3259.674664"
 				y="44.444496"
@@ -30387,7 +30389,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3172.795622"
 				y="37.096957"
@@ -30400,7 +30402,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3087.943043"
 				y="31.531106"
@@ -30413,7 +30415,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3757.422406"
 				y="139.324512"
@@ -30426,7 +30428,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3741.962467"
 				y="57.022733"
@@ -30439,7 +30441,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3726.936004"
 				y="-30.211133"
@@ -30452,7 +30454,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3684.100804"
 				y="487.909845"
@@ -30465,7 +30467,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3734.400001"
 				y="420.957601"
@@ -30478,7 +30480,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3000.048424"
 				y="30.382719"
@@ -30491,7 +30493,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2942.596804"
 				y="52.630996"
@@ -30504,7 +30506,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2899.148263"
 				y="112.003146"
@@ -30517,7 +30519,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2841.860266"
 				y="177.730362"
@@ -30530,7 +30532,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2787.207048"
 				y="242.87648"
@@ -30543,7 +30545,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2730.494089"
 				y="298.123882"
@@ -30556,7 +30558,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2700.42122"
 				y="305.981345"
@@ -30569,7 +30571,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2656.360645"
 				y="283.603627"
@@ -30582,7 +30584,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2610.00202"
 				y="220.197521"
@@ -30595,7 +30597,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2550.885446"
 				y="164.693585"
@@ -30608,7 +30610,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2493.979462"
 				y="118.061424"
@@ -30621,7 +30623,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2435.70048"
 				y="57.562013"
@@ -30634,7 +30636,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="2417.931846"
 				y="21.65271"
@@ -32415,7 +32417,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="VL_CliffWall02"
-			id="VL_CliffWall02">
+			id="VL_CLIFFWALL02">
 			<Position
 				x="3613.834888"
 				y="3054.616646"
@@ -34421,6 +34423,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -34448,6 +34451,9 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="TSnow_Solvang01;TSnow_Solvang01_nrm;TSand_Cannes10;TSand_Cannes10_NRM;TSand_Cannes08;TSand_Cannes08_NRM;TSand_Cannes03;TSand_Cannes03_NRM;RA3_DeepOcean;RA3_DeepOcean_NRM;TSnow_Iceland04;TSnow_Iceland04_NRM;Pavement_Vlad04;Pavement_Vlad04_NRM;Pavement_Vlad07;Pavement_Vlad07_NRM;TSnow_Iceland02;TSnow_Iceland02_NRM;Pavement_Kremlin05;Pavement_Kremlin05_NRM;TSand_Cannes05;TSand_Cannes05_NRM;TPave_Solvang01;TPave_Solvang01_nrm;Pavement_Kremlin01;Pavement_Kremlin01_NRM;TPave_TokyoHarbor06;TPave_TokyoHarbor06_NRM;TDirt_CapeCod05;TDirt_CapeCod05_nrm;TClif_Iceland02;TClif_Iceland02_NRM;RA3_Elevation0;RA3_Elevation0_NRM;TGrass_Yucatan03;TGrass_Yucatan03_nrm;Pavement_Kremlin04;Pavement_Kremlin04_NRM;Pavement_Heidelberg10;Pavement_Heidelberg10_nrm;TSnow_Solvang10;Temp_NRM;TPave_SantaMonica02;TPave_SantaMonica02_NRM;TPave_NewYork02;TPave_NewYork02_NRM;Grass_Heidelberg01;Grass_Heidelberg01_nrm;Pavement_Vlad05;Pavement_Vlad05_NRM;TPave_SantaMonica01;TPave_SantaMonica01_NRM;TClif_Solvang02;TClif_Solvang02_NRM;TPave_Geneva02"/>
 		</WorldDict>
 		<PostEffect
 			Effect="LUSaturateColors_Vol"/>
