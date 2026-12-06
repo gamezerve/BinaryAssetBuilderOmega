@@ -97,7 +97,6 @@
 		<Include type="all" source="DATA:GlobalData/CampaignTemplates.xml" />
 		
 	
-        <!-- Reborn: Import the LanMod5 static/global source content. -->
         <Include type="all" source="DATA:GlobalData/CampaignPortraits.xml" />
         <!-- Reborn: skirmish RA3 personalities load from Static_Mod after stock PlayerTemplate initialization. -->
         <Include type="all" source="DATA:GlobalData/TutorialData.xml" />

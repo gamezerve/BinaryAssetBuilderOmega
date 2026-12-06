@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUGrayscale_Vol.xml"
 			type="instance"/>
 		<Include
@@ -334,7 +337,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -38282,6 +38284,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -38309,6 +38312,9 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="TMisc_Asphalt05;TMisc_Asphalt05_nrm;TSand_Cannes02;TSand_Cannes02_NRM;Pavement_TokyoHarbor09;Pavement_TokyoHarbor09_NRM;Pavement_TokyoHarbor01;Pavement_TokyoHarbor01_NRM;TDirt_Yucatan02;TDirt_Yucatan02_nrm;TSand_Cannes06;TSand_Cannes06_NRM;Grass_Heidelberg06;Grass_Heidelberg06_nrm;Grass_Heidelberg07;Grass_Heidelberg07_nrm;TDirt_Yucatan04;TDirt_Yucatan04_nrm;Grass_Heidelberg02;Grass_Heidelberg02_nrm;TGrass_NewYork01;TGrass_NewYork01_NRM;Pavement_TokyoHarbor04;Pavement_TokyoHarbor04_NRM;TGravel_Yucatan01;TGravel_Yucatan01_nrm;TCliff_CapeCod05;TCliff_CapeCod05_nrm;TGrass_CapeCod20;TGrass_CapeCod20_nrm;TMisc_SteelDeck01;TMisc_SteelDeck01_nrm;TPave_Heidel09;TPave_Heidel09_nrm;TMisc_SteelDeck03;TMisc_SteelDeck03_nrm;Pavement_TokyoHarbor02;Pavement_TokyoHarbor02_NRM;TMisc_SteelDeck02;TMisc_SteelDeck02_nrm;Grass_Hawaii01;Grass_Hawaii01_NRM;Grass_Hawaii06;Grass_Hawaii06_NRM;TSand_Cannes01;TSand_Cannes01_NRM;TMisc_Asphalt01;TMisc_Asphalt01_nrm;TMisc_SteelDeck04;TMisc_SteelDeck04_nrm;TPave_Golf03;TPave_Golf03_NRM;Pavem"/>
 		</WorldDict>
 		<PostEffect
 			Effect="LUGrayscale_Vol"/>

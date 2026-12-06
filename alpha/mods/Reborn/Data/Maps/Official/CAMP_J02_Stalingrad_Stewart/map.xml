@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:TSCloudMed.xml"
 			type="instance"/>
 		<Include
@@ -472,7 +475,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -8878,7 +8880,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto03"
-			id="ST_Auto03">
+			id="ST_AUTO03">
 			<Position
 				x="3679.781662"
 				y="2655.400006"
@@ -8891,7 +8893,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="3615.834026"
 				y="2593.057606"
@@ -8917,7 +8919,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1772.278029"
 				y="1465.771846"
@@ -10867,7 +10869,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="3108.323208"
 				y="1092.128808"
@@ -10893,7 +10895,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1517.79338"
 				y="3479.478086"
@@ -10945,7 +10947,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1416.858722"
 				y="4050.094407"
@@ -10958,7 +10960,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1371.795841"
 				y="3993.960861"
@@ -10971,7 +10973,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1307.569122"
 				y="3930.88404"
@@ -10984,7 +10986,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1244.692008"
 				y="3862.415244"
@@ -12336,7 +12338,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto03"
-			id="ST_Auto03">
+			id="ST_AUTO03">
 			<Position
 				x="2829.180808"
 				y="3044.9664"
@@ -12349,7 +12351,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="2665.157602"
 				y="2823.23466"
@@ -12375,7 +12377,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2548.276806"
 				y="2781.565441"
@@ -12518,7 +12520,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="2742.351045"
 				y="1088.126989"
@@ -12544,7 +12546,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2776.314664"
 				y="1157.689207"
@@ -12999,7 +13001,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="3142.460808"
 				y="1092.4064"
@@ -13012,7 +13014,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="3423.998405"
 				y="1090.627042"
@@ -13142,7 +13144,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1358.557864"
 				y="4690.774409"
@@ -13168,7 +13170,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="74.284064"
 				y="3037.539208"
@@ -13493,7 +13495,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="576.106965"
 				y="3444.451625"
@@ -13532,7 +13534,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="564.800203"
 				y="3365.793606"
@@ -13545,7 +13547,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="272.852288"
 				y="3746.484048"
@@ -13558,7 +13560,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto03"
-			id="ST_Auto03">
+			id="ST_AUTO03">
 			<Position
 				x="904.580244"
 				y="3843.136001"
@@ -13584,7 +13586,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="860.865044"
 				y="3884.800865"
@@ -13597,7 +13599,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="772.974967"
 				y="3795.253222"
@@ -13675,7 +13677,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="1937.764481"
 				y="2742.510829"
@@ -13701,7 +13703,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="1176.006804"
 				y="2950.533863"
@@ -13714,7 +13716,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1193.997787"
 				y="2967.290243"
@@ -14039,7 +14041,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto03"
-			id="ST_Auto03">
+			id="ST_AUTO03">
 			<Position
 				x="1849.514664"
 				y="3177.679045"
@@ -14065,7 +14067,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="1653.303464"
 				y="3110.042881"
@@ -14078,7 +14080,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1693.210667"
 				y="3069.927048"
@@ -14091,7 +14093,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="2824.09866"
 				y="3584.274885"
@@ -14130,7 +14132,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2718.468804"
 				y="3513.050026"
@@ -14169,7 +14171,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="2007.40426"
 				y="3694.023264"
@@ -14182,7 +14184,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto03"
-			id="ST_Auto03">
+			id="ST_AUTO03">
 			<Position
 				x="1996.356267"
 				y="3592.860061"
@@ -14208,7 +14210,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1984.042026"
 				y="3668.357647"
@@ -14221,7 +14223,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="1931.553223"
 				y="3522.574406"
@@ -14260,7 +14262,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="2386.92224"
 				y="4052.142828"
@@ -14286,7 +14288,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2359.209868"
 				y="4116.271261"
@@ -21501,7 +21503,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="3853.451204"
 				y="3877.343685"
@@ -21514,7 +21516,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto03"
-			id="ST_Auto03">
+			id="ST_AUTO03">
 			<Position
 				x="3454.306444"
 				y="3848.262085"
@@ -21527,7 +21529,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="3785.8176"
 				y="3779.007685"
@@ -21540,7 +21542,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="3589.758083"
 				y="3780.970883"
@@ -21566,7 +21568,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="3653.759269"
 				y="3848.290444"
@@ -21579,7 +21581,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto03"
-			id="ST_Auto03">
+			id="ST_AUTO03">
 			<Position
 				x="3653.835205"
 				y="3828.501228"
@@ -21592,7 +21594,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="3392.937287"
 				y="3827.928005"
@@ -25960,7 +25962,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="734.659126"
 				y="936.811065"
@@ -43315,7 +43317,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto03"
-			id="ST_Auto03">
+			id="ST_AUTO03">
 			<Position
 				x="2784.836267"
 				y="4361.375262"
@@ -43341,7 +43343,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2777.037864"
 				y="4437.183247"
@@ -43354,7 +43356,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="2690.000002"
 				y="4350.000009"
@@ -43627,7 +43629,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="2310.856262"
 				y="3178.532267"
@@ -43640,7 +43642,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2295.348481"
 				y="3162.735045"
@@ -45005,7 +45007,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1313.85152"
 				y="1439.753601"
@@ -45265,7 +45267,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="2672.340008"
 				y="2963.042887"
@@ -45278,7 +45280,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto03"
-			id="ST_Auto03">
+			id="ST_AUTO03">
 			<Position
 				x="2645.419205"
 				y="2935.267202"
@@ -45291,7 +45293,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2727.757442"
 				y="2936.80906"
@@ -48596,6 +48598,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -48626,6 +48629,9 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="TSand_Cannes02;TSand_Cannes02_NRM;Grass_Heidelberg02;Grass_Heidelberg02_nrm;Grass_Heidelberg01;Grass_Heidelberg01_nrm;Dirt_Heidelberg01;Dirt_Heidelberg01_NRM;Grass_Heidelberg07;Grass_Heidelberg07_nrm;Gravel_Heidelberg01;Gravel_Heidelberg01_NRM;Grass_Heidelberg09;Grass_Heidelberg09_nrm;Grass_Heidelberg03;Grass_Heidelberg03_nrm;TCliff_CapeCod01;TCliff_CapeCod01_nrm;Grass_Heidelberg06;Grass_Heidelberg06_nrm;TGravel_Yucatan01;TGravel_Yucatan01_nrm;TGrass_CapeCod12;TGrass_CapeCod12_nrm;Grass_Heidelberg10;Grass_Heidelberg10_nrm;Grass_Heidelberg04;Grass_Heidelberg04_nrm;RA3Grid1;RA3Grid1_NRM;Cliff_Gibralter1;Cliff_Gibralter1_NRM;TDirt_CapeCod07;TDirt_CapeCod07_nrm;TMisc_Asphalt01;TMisc_Asphalt01_nrm;Pavement_SaintPetersburg02;Pavement_SaintPetersburg02_NRM;Pavement_SaintPetersburg05;Pavement_SaintPetersburg05_NRM;TGrass_Geneva04;TGrass_Geneva04_NRM;Pavement_SaintPetersburg07;Pavement_SaintPetersburg07_NRM;Pavement_Gibraltar01;Pavement_Gibraltar01_NRM;Pavement_Gibraltar03;Pavement_Gibraltar03_NRM;Grass_Heidelberg05;"/>
 		</WorldDict>
 		<MapAnalysis
 			CellsExamined="300000"
@@ -53114,6 +53120,20 @@
 						<ParameterList>
 							<ObjectType
 								Object="JapanTechStructureEgg"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="JapanCommandCenter"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="JapanNanoswarmHiveEX"/>
 						</ParameterList>
 					</Action>
 				</Script>

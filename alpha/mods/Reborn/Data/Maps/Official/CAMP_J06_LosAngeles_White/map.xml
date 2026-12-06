@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUSaturateColors_Vol.xml"
 			type="instance"/>
 		<Include
@@ -703,7 +706,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -2934,7 +2936,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SA_LAXControlTower"
-			id="SA_LAXCONTROLTOWER">
+			id="SA_LAXControlTower">
 			<Position
 				x="3609.367266"
 				y="490.157364"
@@ -4442,7 +4444,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="SA_GolfCourse"
-			id="SA_GOLFCOURSE">
+			id="SA_GolfCourse">
 			<Position
 				x="2235.908266"
 				y="2925.5936"
@@ -6704,7 +6706,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1641.643845"
 				y="4174.318829"
@@ -8368,7 +8370,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="3578.824007"
 				y="5084.742085"
@@ -8472,7 +8474,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="3642.91968"
 				y="5351.958086"
@@ -8485,7 +8487,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="3282.341862"
 				y="5108.235205"
@@ -8680,7 +8682,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2918.397225"
 				y="4035.28084"
@@ -11852,7 +11854,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2041.308487"
 				y="4072.756043"
@@ -11891,7 +11893,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2112.966087"
 				y="4101.7792"
@@ -13204,7 +13206,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="3521.957668"
 				y="3874.965228"
@@ -23396,7 +23398,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="3974.60244"
 				y="1339.413861"
@@ -23409,7 +23411,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="3891.380048"
 				y="1426.352268"
@@ -27140,7 +27142,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2356.261221"
 				y="1418.137868"
@@ -28375,7 +28377,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1467.535046"
 				y="2479.582405"
@@ -28401,7 +28403,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1832.127843"
 				y="2742.395207"
@@ -28648,7 +28650,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="3100"
 				y="1880"
@@ -28726,7 +28728,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1788.277446"
 				y="3145.011843"
@@ -28752,7 +28754,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1986.64768"
 				y="3698.481289"
@@ -28804,7 +28806,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2656.064426"
 				y="3624.360861"
@@ -28843,7 +28845,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2703.106028"
 				y="3699.122463"
@@ -28895,7 +28897,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2726.353289"
 				y="3704.11924"
@@ -28934,7 +28936,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2748.551048"
 				y="3880.276042"
@@ -28947,7 +28949,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2419.008482"
 				y="4098.980805"
@@ -28973,7 +28975,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2385.043683"
 				y="4158.470084"
@@ -29064,7 +29066,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2123.990086"
 				y="3169.588264"
@@ -29116,7 +29118,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1987.242409"
 				y="3273.838406"
@@ -29129,7 +29131,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1699.197225"
 				y="3214.31946"
@@ -29168,7 +29170,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1754.297869"
 				y="3153.993602"
@@ -29194,7 +29196,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1654.207843"
 				y="3288.045226"
@@ -29233,7 +29235,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1577.391461"
 				y="3345.031681"
@@ -29272,7 +29274,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1865.008427"
 				y="3302.636484"
@@ -29298,7 +29300,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2021.373608"
 				y="3782.893642"
@@ -29350,7 +29352,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2089.548484"
 				y="3776.204068"
@@ -29376,7 +29378,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2188.808645"
 				y="3713.212809"
@@ -29428,7 +29430,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2124.975044"
 				y="3738.06966"
@@ -29441,7 +29443,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2446.38602"
 				y="3964.671263"
@@ -29480,7 +29482,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2453.92384"
 				y="4022.754023"
@@ -29532,7 +29534,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2394.333867"
 				y="3816.68362"
@@ -29558,7 +29560,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2335.1232"
 				y="3750.757646"
@@ -29597,7 +29599,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2288.060643"
 				y="3687.577284"
@@ -29623,7 +29625,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1652.849921"
 				y="3543.935263"
@@ -29662,7 +29664,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1618.88512"
 				y="3603.424843"
@@ -29675,7 +29677,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1914.021444"
 				y="3318.879462"
@@ -29727,7 +29729,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1912.706886"
 				y="3488.424006"
@@ -29779,7 +29781,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1901.066026"
 				y="3544.991262"
@@ -29831,7 +29833,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1725.710889"
 				y="3537.101227"
@@ -29857,7 +29859,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2380.604643"
 				y="3501.351265"
@@ -29961,7 +29963,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2374.606662"
 				y="3319.855044"
@@ -30000,7 +30002,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2317.98144"
 				y="3191.833069"
@@ -30013,7 +30015,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2245.032006"
 				y="3645.042468"
@@ -30065,7 +30067,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2309.63968"
 				y="3651.519268"
@@ -30078,7 +30080,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2728.121068"
 				y="3560.176841"
@@ -30130,7 +30132,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2538.037445"
 				y="3418.737288"
@@ -30169,7 +30171,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2388.085444"
 				y="3522.822084"
@@ -30182,7 +30184,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2726.537603"
 				y="2588.655044"
@@ -30221,7 +30223,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2730.57664"
 				y="2549.18026"
@@ -30234,7 +30236,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2546.617284"
 				y="2756.302406"
@@ -30273,7 +30275,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2522.948267"
 				y="2776.247466"
@@ -30286,7 +30288,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2484.264263"
 				y="2807.43424"
@@ -30338,7 +30340,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2640.711208"
 				y="2644.266024"
@@ -30390,7 +30392,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2534.534882"
 				y="3150.953602"
@@ -30429,7 +30431,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2749.863042"
 				y="3122.789863"
@@ -30546,7 +30548,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2794.348268"
 				y="2960.135042"
@@ -30572,7 +30574,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2954.287044"
 				y="3202.006086"
@@ -30624,7 +30626,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2831.124264"
 				y="3033.116486"
@@ -30741,7 +30743,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2813.86368"
 				y="2902.992009"
@@ -30780,7 +30782,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="2663.189063"
 				y="2855.155842"
@@ -34134,7 +34136,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HB_Tree09"
-			id="HB_TREE09">
+			id="HB_Tree09">
 			<Position
 				x="1330"
 				y="3795.000004"
@@ -39190,6 +39192,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -39199,15 +39202,15 @@
 			<IntProperty
 				Key="weather"
 				Value="0"/>
+			<IntProperty
+				Key="compression"
+				Value="1"/>
 			<StringProperty
 				Key="mapName"
 				Value=""/>
 			<StringProperty
 				Key="mapDescription"
 				Value=""/>
-			<IntProperty
-				Key="compression"
-				Value="1"/>
 			<RealProperty
 				Key="cameraGroundMinHeight"
 				Value="210"/>
@@ -39217,6 +39220,9 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="true"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="TDirt_Yucatan03;TDirt_Yucatan03_nrm;TMisc_SteelDeck01;TMisc_SteelDeck01_nrm;TMisc_SteelDeck03;TMisc_SteelDeck03_nrm;TMisc_Asphalt01;TMisc_Asphalt01_nrm;TSand_Cannes02;TSand_Cannes02_NRM;TDirt_Yucatan04;TDirt_Yucatan04_nrm;TGravel_Yucatan01;TGravel_Yucatan01_nrm;TMisc_SteelDeck04;TMisc_SteelDeck04_nrm;TSand_Cannes03;TSand_Cannes03_NRM;TSand_Cannes01;TSand_Cannes01_NRM;TRock_Yucatan01;TRock_Yucatan01_nrm;TPave_Geneva01;TPave_Geneva01_NRM;TDirt_Yucatan02;TDirt_Yucatan02_nrm;TGrass_Yucatan02;TGrass_Yucatan02_nrm;TTransition_Yucatan17;TTransition_Yucatan17_nrm;TGrass_Yucatan07;TGrass_Yucatan07_nrm;TTransition_Yucatan01;TTransition_Yucatan01_nrm;TGrass_Yucatan09;TGrass_Yucatan09_nrm;TPave_SantaMonica04;TPave_SantaMonica04_NRM;TTransition_Yucatan02;TTransition_Yucatan02_nrm;TDirt_Yucatan05;TDirt_Yucatan05_nrm;TGrass_Yucatan06;TGrass_Yucatan06_nrm;TPave_Heidel09;TPave_Heidel09_nrm;TGrass_Yucatan03;TGrass_Yucatan03_nrm;Grass_Heidelberg10;Grass_Heidelberg10_nrm;TTransition_Yucatan06;TTransition_Yucatan06_nrm;Grass_Hei"/>
 		</WorldDict>
 		<PostEffect
 			Effect="LUSaturateColors_Vol"/>

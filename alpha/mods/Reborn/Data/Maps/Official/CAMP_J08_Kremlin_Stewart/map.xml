@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUSaturateColors_Vol.xml"
 			type="instance"/>
 		<Include
@@ -385,7 +388,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -9029,7 +9031,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2145.02144"
 				y="6113.568006"
@@ -9042,7 +9044,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2123.33248"
 				y="6135.561608"
@@ -9055,7 +9057,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2105.077446"
 				y="6153.957669"
@@ -9068,7 +9070,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2083.388486"
 				y="6175.951261"
@@ -9081,7 +9083,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2061.940806"
 				y="6197.66528"
@@ -9094,7 +9096,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2040.628264"
 				y="6219.314026"
@@ -9107,7 +9109,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2018.939205"
 				y="6241.307887"
@@ -9120,7 +9122,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1997.491627"
 				y="6263.021806"
@@ -9133,7 +9135,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2174.61248"
 				y="6336.31588"
@@ -9146,7 +9148,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2187.691205"
 				y="6349.021647"
@@ -9159,7 +9161,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2219.718029"
 				y="6290.2784"
@@ -9172,7 +9174,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2232.796487"
 				y="6302.985865"
@@ -9211,7 +9213,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2162.363462"
 				y="6323.357644"
@@ -9224,7 +9226,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2207.904808"
 				y="6277.413227"
@@ -9237,7 +9239,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2159.396648"
 				y="6100.593283"
@@ -9250,7 +9252,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="1984.602024"
 				y="6278.6058"
@@ -9263,7 +9265,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2173.699042"
 				y="6114.33206"
@@ -9276,7 +9278,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2195.702087"
 				y="6135.87722"
@@ -9289,7 +9291,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2217.638085"
 				y="6157.061662"
@@ -9302,7 +9304,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2238.933062"
 				y="6178.333645"
@@ -9315,7 +9317,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2260.936007"
 				y="6199.878405"
@@ -9328,7 +9330,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1998.414249"
 				y="6291.580064"
@@ -9341,7 +9343,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2020.066403"
 				y="6312.396068"
@@ -9354,7 +9356,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2042.002661"
 				y="6333.5818"
@@ -9367,7 +9369,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2063.297605"
 				y="6354.852483"
@@ -9380,7 +9382,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2085.300481"
 				y="6376.397643"
@@ -9393,7 +9395,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2153.012806"
 				y="6332.783265"
@@ -9406,7 +9408,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2131.74144"
 				y="6354.078089"
@@ -9419,7 +9421,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2110.196422"
 				y="6376.081846"
@@ -9432,7 +9434,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2274.01482"
 				y="6212.58586"
@@ -9445,7 +9447,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2260.615208"
 				y="6223.998083"
@@ -9458,7 +9460,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2238.926406"
 				y="6245.991684"
@@ -9471,7 +9473,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2217.478401"
 				y="6267.705862"
@@ -9484,7 +9486,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2098.216802"
 				y="6389.306448"
@@ -12058,7 +12060,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="3106.583682"
 				y="1888.617284"
@@ -12071,7 +12073,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="3093.86122"
 				y="1875.661608"
@@ -12084,7 +12086,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="3072.117223"
 				y="1853.650089"
@@ -12097,7 +12099,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="3050.231688"
 				y="1831.879041"
@@ -12110,7 +12112,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2857.383042"
 				y="1992.093608"
@@ -12123,7 +12125,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2843.98346"
 				y="2003.506828"
@@ -12136,7 +12138,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2822.294402"
 				y="2025.500486"
@@ -12149,7 +12151,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2800.846822"
 				y="2047.213867"
@@ -12162,7 +12164,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2779.575683"
 				y="2068.508801"
@@ -12175,7 +12177,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2745.69226"
 				y="2102.032426"
@@ -12188,7 +12190,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2758.030406"
 				y="2090.511685"
@@ -12201,7 +12203,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="3037.112647"
 				y="1819.04384"
@@ -12214,7 +12216,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="3023.713064"
 				y="1830.457228"
@@ -12227,7 +12229,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="3002.024006"
 				y="1852.450402"
@@ -12240,7 +12242,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2980.576643"
 				y="1874.164267"
@@ -12253,7 +12255,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2959.305287"
 				y="1895.458886"
@@ -12266,7 +12268,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2925.421865"
 				y="1928.982242"
@@ -12279,7 +12281,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2937.760001"
 				y="1917.462086"
@@ -13371,7 +13373,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="73.161136"
 				y="4314.839683"
@@ -13384,7 +13386,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="51.777584"
 				y="4336.398406"
@@ -13397,7 +13399,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="125.383507"
 				y="4265.76768"
@@ -13410,7 +13412,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="19.756782"
 				y="4157.712002"
@@ -13423,7 +13425,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="85.566418"
 				y="4302.117647"
@@ -13436,7 +13438,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="112.008498"
 				y="4278.005228"
@@ -13449,7 +13451,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="6.299752"
 				y="4170.719262"
@@ -13462,7 +13464,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="138.934778"
 				y="4252.468043"
@@ -13475,7 +13477,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="33.251168"
 				y="4143.576004"
@@ -13488,7 +13490,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="38.957028"
 				y="4349.2736"
@@ -13501,7 +13503,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="65.87226"
 				y="4175.685662"
@@ -13514,7 +13516,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="44.899604"
 				y="4154.348484"
@@ -13527,7 +13529,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="128.300499"
 				y="4239.67606"
@@ -13540,7 +13542,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="107.853227"
 				y="4218.697286"
@@ -13553,7 +13555,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="86.88056"
 				y="4197.360424"
@@ -13566,7 +13568,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="27.950192"
 				y="4337.739882"
@@ -13579,7 +13581,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="7.502926"
 				y="4316.760004"
@@ -13592,7 +13594,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="-13.469731"
 				y="4295.423246"
@@ -13657,7 +13659,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2321.778828"
 				y="722.1664"
@@ -13670,7 +13672,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2300.395204"
 				y="743.725382"
@@ -13683,7 +13685,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2370.822084"
 				y="671.728986"
@@ -13696,7 +13698,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2265.195204"
 				y="563.6736"
@@ -13709,7 +13711,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2208.541225"
 				y="624.213046"
@@ -13722,7 +13724,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2334.184262"
 				y="709.444406"
@@ -13735,7 +13737,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2357.446883"
 				y="683.966966"
@@ -13748,7 +13750,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2221.671464"
 				y="612.749003"
@@ -13761,7 +13763,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2251.738409"
 				y="576.680522"
@@ -13774,7 +13776,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2384.373288"
 				y="658.429323"
@@ -13787,7 +13789,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2278.689862"
 				y="549.537526"
@@ -13800,7 +13802,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2195.412806"
 				y="637.724363"
@@ -13813,7 +13815,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2287.574824"
 				y="756.600566"
@@ -13826,7 +13828,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2225.215202"
 				y="693.886248"
@@ -13839,7 +13841,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="2221.336004"
 				y="662.460187"
@@ -13852,7 +13854,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2311.310888"
 				y="581.647243"
@@ -13865,7 +13867,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2290.338089"
 				y="560.30976"
@@ -13878,7 +13880,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2373.739049"
 				y="645.637569"
@@ -13891,7 +13893,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2353.291847"
 				y="624.658964"
@@ -13904,7 +13906,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2332.319047"
 				y="603.321582"
@@ -13917,7 +13919,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2276.567848"
 				y="745.066188"
@@ -13930,7 +13932,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2256.120646"
 				y="724.087444"
@@ -13943,7 +13945,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2208.00906"
 				y="649.156362"
@@ -13956,7 +13958,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2222.858823"
 				y="675.138324"
@@ -13969,7 +13971,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="2235.148002"
 				y="702.749922"
@@ -28061,7 +28063,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="113.320393"
 				y="116.343018"
@@ -28074,7 +28076,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="-7.519662"
 				y="238.172369"
@@ -28087,7 +28089,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="14.393806"
 				y="216.477329"
@@ -28100,7 +28102,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="35.88356"
 				y="194.695889"
@@ -28113,7 +28115,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="57.654353"
 				y="172.836241"
@@ -28126,7 +28128,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="79.289472"
 				y="151.125984"
@@ -28139,7 +28141,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="101.013393"
 				y="129.660827"
@@ -28152,7 +28154,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="-8.191514"
 				y="-5.028496"
@@ -28165,7 +28167,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="13.94449"
 				y="16.816452"
@@ -28178,7 +28180,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="35.540528"
 				y="38.785984"
@@ -28191,7 +28193,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="57.413805"
 				y="60.633578"
@@ -28204,7 +28206,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="79.351257"
 				y="82.231139"
@@ -28217,7 +28219,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="101.368466"
 				y="103.907218"
@@ -28711,7 +28713,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="1236.2752"
 				y="973.306723"
@@ -28724,7 +28726,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="1347.530722"
 				y="1085.335849"
@@ -28737,7 +28739,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="1514.189382"
 				y="1252.035065"
@@ -28750,7 +28752,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="1804.726028"
 				y="1183.822662"
@@ -28763,7 +28765,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence04"
-			id="KR_Fence04">
+			id="KR_FENCE04">
 			<Position
 				x="1627.511522"
 				y="1361.826986"
@@ -28776,7 +28778,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1792.248488"
 				y="1195.649122"
@@ -28789,7 +28791,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1748.778026"
 				y="1239.939782"
@@ -28802,7 +28804,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1770.534882"
 				y="1217.860244"
@@ -28815,7 +28817,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1639.849868"
 				y="1350.30666"
@@ -28828,7 +28830,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1661.606725"
 				y="1328.227042"
@@ -28841,7 +28843,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1683.391202"
 				y="1306.157204"
@@ -28854,7 +28856,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1705.243688"
 				y="1284.016583"
@@ -28867,7 +28869,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1726.90506"
 				y="1262.067446"
@@ -28880,7 +28882,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1613.743842"
 				y="1350.01984"
@@ -28893,7 +28895,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1591.816644"
 				y="1328.109608"
@@ -28906,7 +28908,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1569.899048"
 				y="1306.171924"
@@ -28919,7 +28921,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1547.911041"
 				y="1284.16586"
@@ -28932,7 +28934,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1526.113607"
 				y="1262.352268"
@@ -28945,7 +28947,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1334.951522"
 				y="1071.781602"
@@ -28958,7 +28960,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1313.024247"
 				y="1049.87146"
@@ -28971,7 +28973,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1291.106729"
 				y="1027.933609"
@@ -28984,7 +28986,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1269.118662"
 				y="1005.927528"
@@ -28997,7 +28999,7 @@
 			Health="100"
 			Team="Civilian01"
 			ThingTemplate="KR_Fence03"
-			id="KR_Fence03">
+			id="KR_FENCE03">
 			<Position
 				x="1247.321206"
 				y="984.114004"
@@ -59842,6 +59844,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -59869,12 +59872,15 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="Pavement_Kremlin01;Pavement_Kremlin01_NRM;Pavement_Kremlin03;Pavement_Kremlin03_NRM;Pavement_Kremlin02;Pavement_Kremlin02_NRM;TDirt_Yucatan04;TDirt_Yucatan04_nrm;TSnow_Solvang09;TSnow_Solvang09_NRM;Pavement_Vlad04;Pavement_Vlad04_NRM;Pavement_Kremlin04;Pavement_Kremlin04_NRM;TSnow_Iceland03;TSnow_Iceland03_NRM;Pavement_Vlad05;Pavement_Vlad05_NRM;Pavement_Vlad07;Pavement_Vlad07_NRM;TSnow_Iceland02;TSnow_Iceland02_NRM;Pavement_Vlad11;Pavement_Vlad11_NRM;TPave_Solvang01;TPave_Solvang01_nrm;TSnow_Solvang01;TSnow_Solvang01_nrm;Gravel_Heidelberg01;Gravel_Heidelberg01_NRM;Transition_Kremlin01;Transition_Kremlin01_NRM;Transition_Kremlin03;Transition_Kremlin03_NRM;Transition_Kremlin02;Transition_Kremlin02_NRM;Transition_Kremlin07;Transition_Kremlin07_NRM;Transition_Kremlin06;Transition_Kremlin06_NRM;Transition_Kremlin05;Transition_Kremlin05_NRM;Transition_Kremlin04;Transition_Kremlin04_NRM;TPave_Geneva02;TPave_Geneva02_NRM;Pavement_Kremlin05;Pavement_Kremlin05_NRM;TSnow_Solvang08;TSnow_Solvang08_NRM;Transition_Kremli"/>
 		</WorldDict>
 		<PostEffect
 			Effect="LUSaturateColors_Vol"/>
 		<MapAnalysis
 			CellsExamined="280000"
-			GarrisonableStructures="86"
+			GarrisonableStructures="89"
 			TechStructures="4"
 			WaterAreas="1"
 			WaterCells="76792">

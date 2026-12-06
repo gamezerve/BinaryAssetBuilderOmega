@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUShiftBlue_Vol.xml"
 			type="instance"/>
 		<Include
@@ -286,7 +289,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -30801,6 +30803,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -30828,6 +30831,9 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="TDirt_Yucatan03;TDirt_Yucatan03_nrm;TDirt_Yucatan05;TDirt_Yucatan05_nrm;TMisc_SteelDeck02;TMisc_SteelDeck02_nrm;TMisc_SteelDeck01;TMisc_SteelDeck01_nrm;TMisc_Asphalt01;TMisc_Asphalt01_nrm;TMisc_Asphalt04;TMisc_Asphalt04_nrm;TMisc_SteelDeck04;TMisc_SteelDeck04_nrm;TMisc_SteelDeck03;TMisc_SteelDeck03_nrm;TSand_Cannes03;TSand_Cannes03_NRM;TPave_Heidel09;TPave_Heidel09_nrm;TMisc_Asphalt05;TMisc_Asphalt05_nrm;TSand_SantaMonica01;TSand_SantaMonica01_NRM;"/>
 		</WorldDict>
 		<PostEffect
 			Effect="LUShiftBlue_Vol"/>

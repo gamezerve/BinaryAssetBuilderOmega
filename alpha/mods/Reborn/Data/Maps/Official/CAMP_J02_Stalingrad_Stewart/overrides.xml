@@ -34,4 +34,11 @@
 		EnterEvent="S_J02Threat1">
   </PathMusicGameDynamicState>
 
+  <!-- Reborn: replace the stock tactical Shinzo portrait only in the Stalingrad map stream. -->
+  <PackedTextureImage id="Kenji" Texture="RebornCoopKenjiAtlas" Rotated="false">
+    <Dimensions x="106" y="106" />
+    <Coords x="0" y="0" />
+    <TextureDimensions x="128" y="128" />
+  </PackedTextureImage>
+
 </AssetDeclaration>

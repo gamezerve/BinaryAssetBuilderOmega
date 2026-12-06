@@ -1001,9 +1001,10 @@
 	<Objective>MISSIONOBJ:J02_KILL_STATUE</Objective>
 	<Objective>MISSIONOBJ:J02_TRANSPORTS</Objective>
 
+	<!-- Reborn: match Player_2 in Stalingrad so Kenji can be selected as the co-commander. -->
 	<AICommander
 		Portrait="RebornCampaignKenjiPortrait" 
-		Personality="AIP_J02_Coop_JapanMechaWarfare"
+		Personality="AIP_J02_Coop"
 		Description="CommanderDescription:Coop_JapanMechaWarfare"
 		Faction="Japan">
 	</AICommander>

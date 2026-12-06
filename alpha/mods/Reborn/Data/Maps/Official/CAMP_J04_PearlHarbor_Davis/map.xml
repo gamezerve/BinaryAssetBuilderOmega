@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUSaturateColors_Vol.xml"
 			type="instance"/>
 		<Include
@@ -706,7 +709,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -14023,7 +14025,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2709.788809"
 				y="1112.21066"
@@ -14036,7 +14038,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2710.050022"
 				y="1141.551529"
@@ -14049,7 +14051,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2709.97002"
 				y="1115.139782"
@@ -14062,7 +14064,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2722.894081"
 				y="1155.200808"
@@ -14075,7 +14077,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2749.504642"
 				y="1155.387789"
@@ -14088,7 +14090,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2776.255685"
 				y="1155.281448"
@@ -14101,7 +14103,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2802.866663"
 				y="1155.468328"
@@ -14114,7 +14116,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2829.422406"
 				y="1155.566989"
@@ -14127,7 +14129,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2856.033064"
 				y="1155.7536"
@@ -14140,7 +14142,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2707.554022"
 				y="980.968808"
@@ -14153,7 +14155,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2707.423685"
 				y="972.811468"
@@ -14166,7 +14168,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2707.344003"
 				y="946.399522"
@@ -14179,7 +14181,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2720.082247"
 				y="932.786403"
@@ -14192,7 +14194,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2746.692805"
 				y="932.973382"
@@ -14205,7 +14207,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2773.444266"
 				y="932.867049"
@@ -14218,7 +14220,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2800.054825"
 				y="933.053929"
@@ -14231,7 +14233,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2826.610668"
 				y="933.152589"
@@ -14244,7 +14246,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="HA_BambooFence01"
-			id="HA_BambooFence01">
+			id="HA_BAMBOOFENCE01">
 			<Position
 				x="2853.22122"
 				y="933.339469"
@@ -16415,7 +16417,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="TH_Banner03"
-			id="TH_Banner03">
+			id="TH_BANNER03">
 			<Position
 				x="1523.148003"
 				y="1258.833526"
@@ -19912,7 +19914,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="TH_Banner03"
-			id="TH_Banner03">
+			id="TH_BANNER03">
 			<Position
 				x="1447.712808"
 				y="1181.023066"
@@ -20029,7 +20031,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="TH_Banner03"
-			id="TH_Banner03">
+			id="TH_BANNER03">
 			<Position
 				x="1174.304641"
 				y="1500.507463"
@@ -43935,6 +43937,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -43962,6 +43965,9 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="Grass_Hawaii01;Grass_Hawaii01_NRM;TMisc_Asphalt02;TMisc_Asphalt02_nrm;TSand_Cannes05;TSand_Cannes05_NRM;TSand_Cannes06;TSand_Cannes06_NRM;TSand_Cannes09;TSand_Cannes09_NRM;Grass_Hawaii03;Grass_Hawaii03_NRM;TSand_Cannes07;TSand_Cannes07_NRM;TGrass_Easter01;TGrass_Easter01_NRM;Grass_Hawaii02;Grass_Hawaii02_NRM;TSand_Cannes01;TSand_Cannes01_NRM;Grass_Hawaii04;Grass_Hawaii04_NRM;Grass_Hawaii05;Grass_Hawaii05_NRM;TSand_Cannes08;TSand_Cannes08_NRM;TDirt_Easter09;TDirt_Easter09_NRM;Pavement_Gibraltar01;Pavement_Gibraltar01_NRM;TDirt_Easter05;TDirt_Easter05_NRM;TDirt_Easter08;TDirt_Easter08_NRM;Grass_Hawaii06;Grass_Hawaii06_NRM;TDirt_Yucatan02;TDirt_Yucatan02_nrm;Grass_Hawaii08;Grass_Hawaii08_NRM;TSand_Cannes03;TSand_Cannes03_NRM;TPave_Geneva02;TPave_Geneva02_NRM;TGrass_CapeCod05;TGrass_CapeCod05_nrm;TPave_CapeCod01;TPave_CapeCod01_nrm;TPave_Amsterdam03;TPave_Amsterdam03_NRM;TCliff_Easter01;TCliff_Easter01_NRM;TSand_Cannes10;TSand_Cannes10_NRM;Grass_Hawaii09;Grass_Hawaii09_NRM;TPave_CapeCod02;TPave_CapeCod02_nrm;Ree"/>
 		</WorldDict>
 		<PostEffect
 			Effect="LUSaturateColors_Vol"/>

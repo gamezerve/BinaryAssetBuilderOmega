@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUShiftBlue_Vol.xml"
 			type="instance"/>
 		<Include
@@ -400,7 +403,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -5061,7 +5063,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="AM_AdultShop"
-			id="AM_ADULTSHOP">
+			id="AM_AdultShop">
 			<Position
 				x="3222.682027"
 				y="4122.938449"
@@ -8831,7 +8833,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2832.43402"
 				y="2256.686662"
@@ -8883,7 +8885,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2715.29866"
 				y="2269.975041"
@@ -8935,7 +8937,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2569.688004"
 				y="2522.922024"
@@ -8987,7 +8989,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2452.552644"
 				y="2536.210402"
@@ -9169,7 +9171,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1559.208644"
 				y="3547.047242"
@@ -9260,7 +9262,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2516.3456"
 				y="3551.88726"
@@ -9351,7 +9353,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3607.757648"
 				y="2343.24864"
@@ -10560,7 +10562,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1923.842884"
 				y="4913.409865"
@@ -10573,7 +10575,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2094.13184"
 				y="5106.68564"
@@ -10612,7 +10614,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2401.652264"
 				y="4800.77844"
@@ -10625,7 +10627,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2217.53088"
 				y="4617.67444"
@@ -12133,7 +12135,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1815.206087"
 				y="5222.703687"
@@ -12198,7 +12200,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2485.553222"
 				y="4539.283626"
@@ -12536,7 +12538,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2657.614407"
 				y="1499.767209"
@@ -19608,7 +19610,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3271.199684"
 				y="1719.020003"
@@ -24132,7 +24134,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3465.100485"
 				y="4384.651882"
@@ -24145,7 +24147,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3410.985603"
 				y="4436.721282"
@@ -24158,7 +24160,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3352.402668"
 				y="4497.28246"
@@ -24171,7 +24173,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3275.354242"
 				y="4565.093805"
@@ -24184,7 +24186,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3518.953286"
 				y="4335.937606"
@@ -24197,7 +24199,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3218.656426"
 				y="4627.895825"
@@ -24639,7 +24641,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1823.930665"
 				y="4582.555628"
@@ -24678,7 +24680,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1572.412329"
 				y="4834.566084"
@@ -24717,7 +24719,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1367.327842"
 				y="4795.340046"
@@ -24769,7 +24771,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1468.592808"
 				y="4385.893647"
@@ -28136,7 +28138,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3134.537602"
 				y="4163.374081"
@@ -28162,7 +28164,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3270.513604"
 				y="4026.62164"
@@ -28929,7 +28931,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3215.079681"
 				y="4243.775268"
@@ -28955,7 +28957,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3342.878088"
 				y="4107.951245"
@@ -28981,7 +28983,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="3106.772265"
 				y="3861.079688"
@@ -29007,7 +29009,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="2965.019622"
 				y="4000.119682"
@@ -34610,7 +34612,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="CC_Tree02"
-			id="CC_TREE02">
+			id="CC_Tree02">
 			<Position
 				x="1886.209281"
 				y="4317.777288"
@@ -37691,6 +37693,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -37718,6 +37721,9 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="TPave_Heidel04;TPave_Heidel04_nrm;TSand_Cannes01;TSand_Cannes01_NRM;TPave_Heidel01;TPave_Heidel01_nrm;TPave_Geneva04;TPave_Geneva04_NRM;Pavement_Gibraltar04;Pavement_Gibraltar04_NRM;TPave_Amsterdam05;TPave_Amsterdam05_NRM;TPave_Amsterdam02;TPave_Amsterdam02_NRM;TPave_Heidel03;TPave_Heidel03_nrm;TPave_Amsterdam03;TPave_Amsterdam03_NRM;Pavement_Heidelberg10;Pavement_Heidelberg10_nrm;TPave_Heidel05;TPave_Heidel05_nrm;TPave_Geneva05;TPave_Geneva05_NRM;TPave_Amsterdam04;TPave_Amsterdam04_NRM;TPave_Amsterdam01;TPave_Amsterdam01_NRM;TPave_Heidel06;TPave_Heidel06_nrm;TGravel_Yucatan01;TGravel_Yucatan01_nrm;Grass_Heidelberg06;Grass_Heidelberg06_nrm;Pavement_Gibraltar03;Pavement_Gibraltar03_NRM;TGrass_Geneva01;TGrass_Geneva01_NRM;TSand_Cannes04;TSand_Cannes04_NRM;TGrass_Geneva05;TGrass_Geneva05_NRM;TGrass_Geneva03;TGrass_Geneva03_NRM;Grass_Heidelberg07;Grass_Heidelberg07_nrm;Pavement_Gibraltar01;Pavement_Gibraltar01_NRM;TGrass_Geneva04;TGrass_Geneva04_NRM;TMisc_BlackEdge;TMisc_BlackEdge_nrm;TDirt_Yucatan06;TDirt_Yucat"/>
 		</WorldDict>
 		<PostEffect
 			Effect="LUShiftBlue_Vol"/>

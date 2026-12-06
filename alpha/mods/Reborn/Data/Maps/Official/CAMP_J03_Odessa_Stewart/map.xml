@@ -17,6 +17,9 @@
 			source="ART:EVDefault.xml"
 			type="instance"/>
 		<Include
+			source="ART:FXDepthLut.xml"
+			type="instance"/>
+		<Include
 			source="ART:LUSaturateColors_Vol.xml"
 			type="instance"/>
 		<Include
@@ -427,7 +430,6 @@
 		<Include
 			source="DATA:sounds/musicscript_unknownzone.xml"
 			type="instance"/>
-		<!-- Reborn: restore RA3 building armor before mission-specific overrides. -->
 		<Include
 			source="overrides.xml"
 			type="all"/>
@@ -1085,58 +1087,6 @@
 		<Structure
 			Angle="-0.785398"
 			EventList=""
-			Faction="Soviet02/Entrance_Walls"
-			Health="100"
-			Team="Soviet02"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="4152.982409"
-				y="4849.647686"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet02/Entrance_Walls"
-			Health="100"
-			Team="Soviet02"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="3998.885646"
-				y="4696.311824"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet02/Entrance_Walls"
-			Health="100"
-			Team="Soviet02"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="4064.664868"
-				y="5338.914444"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet02/Entrance_Walls"
-			Health="100"
-			Team="Soviet02"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="3928.111261"
-				y="5478.048004"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
 			Faction="PlyrNeutral/teamPlyrNeutral"
 			Health="100"
 			Team="PlyrNeutral"
@@ -1275,175 +1225,6 @@
 			<Position
 				x="3565.48608"
 				y="1313.550584"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet02/Entrance_Walls"
-			Health="100"
-			Team="Soviet02"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="3536.176002"
-				y="4952.24842"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet02/Entrance_Walls"
-			Health="100"
-			Team="Soviet02"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="3399.02484"
-				y="5094.011623"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet02/Entrance_Walls"
-			Health="100"
-			Team="Soviet02"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="4510.197806"
-				y="3779.110085"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet02/Entrance_Walls"
-			Health="100"
-			Team="Soviet02"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="4351.435882"
-				y="5054.251621"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet02/Entrance_Walls"
-			Health="100"
-			Team="Soviet02"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="3610.304849"
-				y="5779.394028"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet01/teamSoviet01"
-			Health="100"
-			Team="Soviet01"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="2597.949068"
-				y="4008.984863"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet01/teamSoviet01"
-			Health="100"
-			Team="Soviet01"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="2441.995846"
-				y="4166.938448"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet01/teamSoviet01"
-			Health="100"
-			Team="Soviet01"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="860.388649"
-				y="4822.62804"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet01/teamSoviet01"
-			Health="100"
-			Team="Soviet01"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="625.093845"
-				y="4582.103683"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet01/teamSoviet01"
-			Health="100"
-			Team="Soviet01"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="1472.519465"
-				y="2669.956266"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet01/teamSoviet01"
-			Health="100"
-			Team="Soviet01"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="1720.638023"
-				y="2913.729065"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet01/teamSoviet01"
-			Health="100"
-			Team="Soviet01"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="3960.749664"
-				y="2913.751683"
-				z="0"/>
-		</Structure>
-		<Structure
-			Angle="-0.785398"
-			EventList=""
-			Faction="Soviet01/teamSoviet01"
-			Health="100"
-			Team="Soviet01"
-			ThingTemplate="OD_Tower01"
-			id="OD_Tower01">
-			<Position
-				x="4204.447262"
-				y="2673.184808"
 				z="0"/>
 		</Structure>
 		<Structure
@@ -5074,6 +4855,58 @@
 				z="0"/>
 		</Prop>
 		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet02/Entrance_Walls"
+			Health="100"
+			Team="Soviet02"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="4152.982409"
+				y="4849.647686"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet02/Entrance_Walls"
+			Health="100"
+			Team="Soviet02"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="3998.885646"
+				y="4696.311824"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet02/Entrance_Walls"
+			Health="100"
+			Team="Soviet02"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="4064.664868"
+				y="5338.914444"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet02/Entrance_Walls"
+			Health="100"
+			Team="Soviet02"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="3928.111261"
+				y="5478.048004"
+				z="0"/>
+		</Prop>
+		<Prop
 			Angle="1.884956"
 			EventList=""
 			Faction="PlyrCivilian/teamPlyrCivilian"
@@ -6562,7 +6395,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2955.45866"
 				y="5666.197667"
@@ -7407,7 +7240,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="629.973963"
 				y="5450.817843"
@@ -7420,7 +7253,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="562.293248"
 				y="5476.130466"
@@ -7589,7 +7422,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1772.271686"
 				y="5925.349224"
@@ -8161,7 +7994,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="3854.03924"
 				y="3262.789446"
@@ -9591,7 +9424,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="123.898713"
 				y="5402.989804"
@@ -10144,6 +9977,175 @@
 				z="0"/>
 		</Prop>
 		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet02/Entrance_Walls"
+			Health="100"
+			Team="Soviet02"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="3536.176002"
+				y="4952.24842"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet02/Entrance_Walls"
+			Health="100"
+			Team="Soviet02"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="3399.02484"
+				y="5094.011623"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet02/Entrance_Walls"
+			Health="100"
+			Team="Soviet02"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="4510.197806"
+				y="3779.110085"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet02/Entrance_Walls"
+			Health="100"
+			Team="Soviet02"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="4351.435882"
+				y="5054.251621"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet02/Entrance_Walls"
+			Health="100"
+			Team="Soviet02"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="3610.304849"
+				y="5779.394028"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet01/teamSoviet01"
+			Health="100"
+			Team="Soviet01"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="2597.949068"
+				y="4008.984863"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet01/teamSoviet01"
+			Health="100"
+			Team="Soviet01"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="2441.995846"
+				y="4166.938448"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet01/teamSoviet01"
+			Health="100"
+			Team="Soviet01"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="860.388649"
+				y="4822.62804"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet01/teamSoviet01"
+			Health="100"
+			Team="Soviet01"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="625.093845"
+				y="4582.103683"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet01/teamSoviet01"
+			Health="100"
+			Team="Soviet01"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="1472.519465"
+				y="2669.956266"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet01/teamSoviet01"
+			Health="100"
+			Team="Soviet01"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="1720.638023"
+				y="2913.729065"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet01/teamSoviet01"
+			Health="100"
+			Team="Soviet01"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="3960.749664"
+				y="2913.751683"
+				z="0"/>
+		</Prop>
+		<Prop
+			Angle="-0.785398"
+			EventList=""
+			Faction="Soviet01/teamSoviet01"
+			Health="100"
+			Team="Soviet01"
+			ThingTemplate="OD_Tower01"
+			id="OD_Tower01">
+			<Position
+				x="4204.447262"
+				y="2673.184808"
+				z="0"/>
+		</Prop>
+		<Prop
 			Angle="3.141593"
 			EventList=""
 			Faction="PlyrCivilian/teamPlyrCivilian"
@@ -10345,7 +10347,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1645.906402"
 				y="5139.066448"
@@ -10358,7 +10360,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="1241.491064"
 				y="5502.818467"
@@ -10865,7 +10867,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="3220.639047"
 				y="3557.737609"
@@ -12308,7 +12310,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2854.879462"
 				y="2102.326084"
@@ -12321,7 +12323,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="2761.834889"
 				y="2004.745601"
@@ -13478,7 +13480,7 @@
 			Health="100"
 			Team="Soviet02"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="3613.133643"
 				y="5776.398084"
@@ -17404,7 +17406,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="848.681862"
 				y="4896.976424"
@@ -17417,7 +17419,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="870.847209"
 				y="4749.161602"
@@ -17430,7 +17432,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="701.462164"
 				y="4590.531624"
@@ -17443,7 +17445,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="546.312768"
 				y="4574.213662"
@@ -17456,7 +17458,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="630.723385"
 				y="4504.713844"
@@ -17469,7 +17471,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="933.412984"
 				y="4826.717225"
@@ -17482,7 +17484,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="2672.346664"
 				y="4017.721284"
@@ -17495,7 +17497,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="2522.73024"
 				y="4000.749665"
@@ -17508,7 +17510,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="2451.2896"
 				y="4090.616869"
@@ -17521,7 +17523,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="2435.470406"
 				y="4245.417861"
@@ -17534,7 +17536,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="2365.251042"
 				y="4161.603624"
@@ -17547,7 +17549,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="2601.366242"
 				y="3933.594027"
@@ -17560,7 +17562,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="4278.714026"
 				y="2683.310663"
@@ -17573,7 +17575,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="4131.188049"
 				y="2663.148801"
@@ -17586,7 +17588,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="3967.828806"
 				y="2836.908262"
@@ -17599,7 +17601,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="3953.16086"
 				y="2991.236804"
@@ -17612,7 +17614,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="3882.941641"
 				y="2907.423463"
@@ -17625,7 +17627,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="4207.733644"
 				y="2599.182889"
@@ -17638,7 +17640,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="1708.668486"
 				y="2986.982084"
@@ -17651,7 +17653,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="1731.949608"
 				y="2839.383467"
@@ -17664,7 +17666,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="1551.214405"
 				y="2675.642665"
@@ -17677,7 +17679,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="1395.526983"
 				y="2659.665223"
@@ -22266,7 +22268,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="1479.937449"
 				y="2590.164008"
@@ -22279,7 +22281,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="1793.399622"
 				y="2916.722885"
@@ -22292,7 +22294,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="1529.581608"
 				y="3109.019206"
@@ -22305,7 +22307,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="1275.613922"
 				y="2838.934408"
@@ -22851,7 +22853,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="2799.003845"
 				y="4194.182826"
@@ -22864,7 +22866,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="2612.158821"
 				y="4367.113845"
@@ -23033,7 +23035,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="674.031764"
 				y="5019.909221"
@@ -23046,7 +23048,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="420.064244"
 				y="4749.825843"
@@ -23215,7 +23217,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="4401.58208"
 				y="2858.916267"
@@ -23228,7 +23230,7 @@
 			Health="100"
 			Team="Soviet01"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="4127.417601"
 				y="3117.86506"
@@ -23605,7 +23607,7 @@
 			Health="100"
 			Team="Soviet02"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="3606.232421"
 				y="4905.635208"
@@ -23618,7 +23620,7 @@
 			Health="100"
 			Team="Soviet02"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="3333.180803"
 				y="5161.067889"
@@ -24346,7 +24348,7 @@
 			Health="100"
 			Team="Soviet02"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="3257.39904"
 				y="5048.511269"
@@ -24359,7 +24361,7 @@
 			Health="100"
 			Team="Soviet02"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="3492.970883"
 				y="4799.245643"
@@ -26959,7 +26961,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="826.591781"
 				y="5083.987626"
@@ -27505,7 +27507,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1110.982983"
 				y="4736.316045"
@@ -27531,7 +27533,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1283.078982"
 				y="4463.504003"
@@ -27544,7 +27546,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="1191.34218"
 				y="4652.629644"
@@ -27557,7 +27559,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="812.604323"
 				y="4489.468487"
@@ -27570,7 +27572,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="1085.877928"
 				y="4071.27444"
@@ -27583,7 +27585,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="700.457449"
 				y="3256.579202"
@@ -27609,7 +27611,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="682.371042"
 				y="3237.940264"
@@ -27622,7 +27624,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="1180.107789"
 				y="3475.853226"
@@ -27882,7 +27884,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="187.831648"
 				y="3693.210881"
@@ -27973,7 +27975,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="815.47264"
 				y="4406.870086"
@@ -28090,7 +28092,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="209.397066"
 				y="4128.126404"
@@ -28415,7 +28417,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1696.840802"
 				y="4199.280424"
@@ -28428,7 +28430,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="1779.885283"
 				y="4113.444804"
@@ -28441,7 +28443,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="1955.335465"
 				y="3774.158822"
@@ -28454,7 +28456,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="3152.958088"
 				y="3583.052484"
@@ -30105,7 +30107,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="2155.80426"
 				y="4626.822084"
@@ -31769,7 +31771,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="201.380507"
 				y="2837.584009"
@@ -31782,7 +31784,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto04"
-			id="ST_Auto04">
+			id="ST_AUTO04">
 			<Position
 				x="47.381298"
 				y="2937.75242"
@@ -31795,7 +31797,7 @@
 			Health="100"
 			Team="PlyrCivilian"
 			ThingTemplate="ST_Auto02"
-			id="ST_Auto02">
+			id="ST_AUTO02">
 			<Position
 				x="38.020813"
 				y="2977.83808"
@@ -40648,7 +40650,7 @@
 			Health="100"
 			Team="Soviet02"
 			ThingTemplate="OD_Wall02"
-			id="OD_WALL02">
+			id="OD_Wall02">
 			<Position
 				x="4511.183261"
 				y="3801.55924"
@@ -44680,6 +44682,7 @@
 		</MapMetaData>
 		<EnvironmentData
 			Cloud="TSCloudMed"
+			DepthLut="FXDepthLut"
 			Environment="EVDefault"
 			Macro="TSNoiseUrb"/>
 		<WorldDict>
@@ -44707,12 +44710,15 @@
 			<BoolProperty
 				Key="isScenarioMultiplayer"
 				Value="false"/>
+			<StringProperty
+				Key="terrainTextureStrings"
+				Value="TSand_Cannes01;TSand_Cannes01_NRM;Grass_Heidelberg10;Grass_Heidelberg10_nrm;TGrass_CapeCod11;TGrass_CapeCod11_nrm;TPave_Geneva02;TPave_Geneva02_NRM;Grass_Heidelberg11;Grass_Heidelberg11_nrm;TGrass_Yucatan02;TGrass_Yucatan02_nrm;Grass_Heidelberg06;Grass_Heidelberg06_nrm;TPave_Geneva01;TPave_Geneva01_NRM;Pavement_Gibraltar01;Pavement_Gibraltar01_NRM;Pavement_Gibraltar03;Pavement_Gibraltar03_NRM;TCliff_CapeCod01;TCliff_CapeCod01_nrm;TGrass_Yucatan06;TGrass_Yucatan06_nrm;TGrass_CapeCod17;TGrass_CapeCod17_nrm;TGrass_Yucatan05;TGrass_Yucatan05_nrm;TDirt_Yucatan04;TDirt_Yucatan04_nrm;TPave_Geneva04;TPave_Geneva04_NRM;TPave_Heidel09;TPave_Heidel09_nrm;TSand_Cannes02;TSand_Cannes02_NRM;Grass_Hawaii08;Grass_Hawaii08_NRM;TSand_Cannes04;TSand_Cannes04_NRM;Gravel_Heidelberg01;Gravel_Heidelberg01_NRM;Pavement_SaintPetersburg02;Pavement_SaintPetersburg02_NRM;Grass_Heidelberg02;Grass_Heidelberg02_nrm;BB_Dirt01;BB_Dirt01_NRM;TDirt_Gypsy01;TDirt_Gypsy01_NRM;TGrass_Yucatan03;TGrass_Yucatan03_nrm;TMisc_Asphalt02;TMisc_Asphalt02"/>
 		</WorldDict>
 		<PostEffect
 			Effect="LUSaturateColors_Vol"/>
 		<MapAnalysis
 			CellsExamined="420000"
-			GarrisonableStructures="89"
+			GarrisonableStructures="72"
 			TechStructures="5"
 			WaterAreas="1"
 			WaterCells="152386">
