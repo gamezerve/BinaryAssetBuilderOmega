@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reborn: RA3 Reborn Odessa transport art with campaign-local asset names. -->
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<W3DCollisionBox id="JURBNODESSA.OBBOX01" JoypadPickingOnly="false">
+		<Center X="0.344959" Y="0.001307" Z="21.994890"/>
+		<Extent X="33.874569" Y="20.932493" Z="17.965803"/>
+	</W3DCollisionBox>
+</AssetDeclaration>

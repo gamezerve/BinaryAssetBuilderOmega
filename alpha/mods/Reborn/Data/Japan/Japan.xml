@@ -209,6 +209,7 @@
 
 	<!-- Japan FX Build Mask -->
 	<!-- <Include type="all" source="ART:FXJapanBuildMask.xml" /> -->
+	<Include type="all" source="DATA:Japan/Units_SinglePlayerCampaign/JapanOdessaSpecialTransportVehicle.xml" />
 
 
   </Includes>

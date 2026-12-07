@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reborn: RA3 Reborn Odessa transport art with campaign-local asset names. -->
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<W3DContainer id="JURBNODESSA" Hierarchy="JURBNODESSA">
+		<SubObject SubObjectID="PLANE01" BoneIndex="6">
+			<RenderObject>
+				<Mesh>JURBNODESSA.PLANE01</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="BACKDOOR2" BoneIndex="5">
+			<RenderObject>
+				<Mesh>JURBNODESSA.BACKDOOR2</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="BACKDOOR1" BoneIndex="4">
+			<RenderObject>
+				<Mesh>JURBNODESSA.BACKDOOR1</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="FRONTDOOR2" BoneIndex="3">
+			<RenderObject>
+				<Mesh>JURBNODESSA.FRONTDOOR2</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="FRONTDOOR1" BoneIndex="2">
+			<RenderObject>
+				<Mesh>JURBNODESSA.FRONTDOOR1</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="JUTRANSPORTVEHICLE2" BoneIndex="1">
+			<RenderObject>
+				<Mesh>JURBNODESSA.JUTRANSPORTVEHICLE2</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="OBBOX01" BoneIndex="0">
+			<RenderObject>
+				<CollisionBox>JURBNODESSA.OBBOX01</CollisionBox>
+			</RenderObject>
+		</SubObject>
+	</W3DContainer>
+</AssetDeclaration>

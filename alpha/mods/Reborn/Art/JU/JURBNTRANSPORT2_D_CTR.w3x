@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reborn: use the shared heavy-damage hull with the stock transport rig and other subobjects. -->
+<AssetDeclaration xmlns="uri:ea.com:eala:asset" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<W3DContainer id="JURBNTRANSPORT2_D" Hierarchy="JUTransportVehicle2">
+		<SubObject SubObjectID="PLANE01" BoneIndex="6">
+			<RenderObject>
+				<Mesh>JUTRANSPORTVEHICLE2.PLANE01</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="BACKDOOR2" BoneIndex="5">
+			<RenderObject>
+				<Mesh>JUTRANSPORTVEHICLE2.BACKDOOR2</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="BACKDOOR1" BoneIndex="4">
+			<RenderObject>
+				<Mesh>JUTRANSPORTVEHICLE2.BACKDOOR1</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="FRONTDOOR2" BoneIndex="3">
+			<RenderObject>
+				<Mesh>JUTRANSPORTVEHICLE2.FRONTDOOR2</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="FRONTDOOR1" BoneIndex="2">
+			<RenderObject>
+				<Mesh>JUTRANSPORTVEHICLE2.FRONTDOOR1</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="JUTRANSPORTVEHICLE2" BoneIndex="1">
+			<RenderObject>
+				<Mesh>JURBNODESSA_D.JUTRANSPORTVEHICLE2</Mesh>
+			</RenderObject>
+		</SubObject>
+		<SubObject SubObjectID="OBBOX01" BoneIndex="0">
+			<RenderObject>
+				<CollisionBox>JUTRANSPORTVEHICLE2.OBBOX01</CollisionBox>
+			</RenderObject>
+		</SubObject>
+	</W3DContainer>
+</AssetDeclaration>

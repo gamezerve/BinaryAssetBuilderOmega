@@ -39,6 +39,9 @@
 
 		<!-- <Include type="all" source="DATA:Terrain/Terrain.xml" /> -->
 		
+		<!-- Reborn: provide unique RA3 Reborn Cargo Transport art to campaign map streams. -->
+		<Include type="all" source="ART:JU/JURBNODESSAAssets.xml" />
+
 		<Include type="all" source="DATA:StaticGameObjects.xml" />
 
 		<!-- <Include type="all" source="DATA:GlobalData/ShaderOverrides.xml" /> -->

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssetDeclaration xmlns="uri:ea.com:eala:asset">
+  <!-- Reborn: compile the campaign transport once for both Stalingrad and Odessa. -->
+  <Includes>
+    <Include type="all" source="ART:JU/JURBNODESSA_HRC.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA_CTR.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA_ANIM.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA.BACKDOOR1.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA.BACKDOOR2.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA.FRONTDOOR1.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA.FRONTDOOR2.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA.JUTRANSPORTVEHICLE2.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA.OBBOX01.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA.PLANE01.w3x" />
+    <!-- Reborn: include the heavy-damage hull and its shared-rig model. -->
+    <Include type="all" source="ART:JU/JURBNODESSA_D.JUTRANSPORTVEHICLE2.w3x" />
+    <Include type="all" source="ART:JU/JURBNODESSA_D_CTR.w3x" />
+    <!-- Reborn: use the same damaged hull on the regular Japan transport. -->
+    <Include type="all" source="ART:JU/JURBNTRANSPORT2_D_CTR.w3x" />
+  </Includes>
+  <Texture id="JURbnOdessaSkin" File="ART:JU/JURbnOdessaSkin.dds" OutputFormat="DXT1" GenerateMipMaps="true" AllowAutomaticResize="false" />
+  <Texture id="JURbnOdessaSkin_SPM" File="ART:JU/JURbnOdessaSkin_SPM.dds" OutputFormat="DXT1" GenerateMipMaps="true" AllowAutomaticResize="false" />
+  <!-- Reborn: heavy-damage diffuse authored for the cargo hull UV atlas. -->
+  <Texture id="JURbnOdessaSkin_D" File="ART:JU/JURbnOdessaSkin_D.dds" OutputFormat="DXT1" GenerateMipMaps="true" AllowAutomaticResize="false" />
+</AssetDeclaration>

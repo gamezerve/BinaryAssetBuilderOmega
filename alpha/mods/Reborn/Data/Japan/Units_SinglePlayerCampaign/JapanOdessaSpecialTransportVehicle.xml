@@ -4,12 +4,7 @@
 	<Includes>
 		<Include type="all" source="DATA:GlobalData/GlobalDefines.xml" />
 
-		<Include
-			type="all"
-			source="ART:JULightTransportVehicle.w3x" />
-		<Include
-			type="all"
-			source="ART:JULightTransportVehicle_02_D.xml" />
+		<!-- Reborn: JURBNODESSA art is provided by the shared Static stream. -->
 
 		<!-- Base Object -->
 		<Include
@@ -77,7 +72,7 @@
 				<ModelConditionState
 					ParseCondStateType="PARSE_DEFAULT">
 					<Model
-						Name="JULightTransportVehicle" />
+						Name="JURBNODESSA" />
 					<WeaponFireFXBone
 						WeaponSlotID="1"
 						WeaponSlotType="PRIMARY_WEAPON"
@@ -100,39 +95,46 @@
 					ParseCondStateType="PARSE_NORMAL"
 					ConditionsYes="FORMATION_PREVIEW">
 					<Model
-						Name="JULightTransportVehicle" />
+						Name="JURBNODESSA" />
 				</ModelConditionState>
 				<ModelConditionState
 					ParseCondStateType="PARSE_NORMAL"
 					ConditionsYes="DAMAGED">
 					<Model
-						Name="JULightTransportVehicle" />
+						Name="JURBNODESSA" />
 					<ParticleSysBone
-						BoneName="JAPANLIGHTTRANSPORTVEHICLE02"
+						BoneName="FX_Smoke01"
 						FXParticleSystemTemplate="JapanVehicleDamagedSmoke"
 						FollowBone="true" />
 				</ModelConditionState>
 				<ModelConditionState
 					ParseCondStateType="PARSE_NORMAL"
 					ConditionsYes="REALLYDAMAGED">
-					<Model
-						Name="JULightTransportVehicle" />
-					<Texture
-						Original="JULightTransportVehicle_02"
-						New="JULightTransportVehicle_02_D" />
+					<!-- Reborn: select the heavy-damage hull with the diffuse already bound. -->
+					<Model Name="JURBNODESSA_D" />
 					<ParticleSysBone
-						BoneName="JAPANLIGHTTRANSPORTVEHICLE02"
+						BoneName="FX_Smoke01"
 						FXParticleSystemTemplate="JapanVehicleDamagedSmoke"
 						FollowBone="true" />
 					<ParticleSysBone
-						BoneName="JAPANLIGHTTRANSPORTVEHICLE02"
+						BoneName="FX_Smoke01"
 						FXParticleSystemTemplate="JapanVehicleDamagedSparks"
 						FollowBone="true" />
 					<ParticleSysBone
-						BoneName="JAPANLIGHTTRANSPORTVEHICLE02"
+						BoneName="FX_Smoke01"
 						FXParticleSystemTemplate="JapanVehicleDamagedFire"
 						FollowBone="true" />
 				</ModelConditionState>
+
+				<!-- Reborn: play the imported hull animation on land and water, with wake and mist only over water. -->
+				<AnimationState ParseCondStateType="PARSE_DEFAULT">
+					<Animation AnimationName="JURBNODESSA" AnimationMode="LOOP" />
+				</AnimationState>
+				<AnimationState ParseCondStateType="PARSE_NORMAL" ConditionsYes="OVER_WATER">
+					<Animation AnimationName="JURBNODESSA" AnimationMode="LOOP" />
+					<ParticleSysBone BoneName="None" FXParticleSystemTemplate="HelicopterMovingWaterWake" FollowBone="false" />
+					<ParticleSysBone BoneName="None" FXParticleSystemTemplate="HoverTransportWaterMist" FollowBone="false" />
+				</AnimationState>
 			</TruckDraw>
 		</Draws>
 		<Behaviors>
@@ -177,6 +179,13 @@
 				MaxHealth="2000" />
 		</Body>
 		<ClientBehaviors>
+			<ModelConditionAudioLoopClientBehavior id="ModuleTag_MoveLoop">
+				<ModelConditionSound Sound="Tank_Land_MoveLoop" RequiredFlags="MOVING" ExcludedFlags="OVER_WATER DYING" />
+				<ModelConditionSound Sound="Ship_Small_MoveLoopWater" RequiredFlags="MOVING OVER_WATER" ExcludedFlags="DYING" />
+			</ModelConditionAudioLoopClientBehavior>
+			<ModelConditionAudioLoopClientBehavior id="ModuleTag_ShrunkenVoice">
+				<ModelConditionSound Sound="JAP_Sudden_VoiceShrunken" RequiredFlags="SHRINK_EFFECT" />
+			</ModelConditionAudioLoopClientBehavior>
 			<ModelConditionSoundSelectorClientBehavior id="ModuleTag_WaterSounds">
 				<Override RequiredFlags="OVER_WATER">
 					<AudioArrayVoice>
@@ -187,6 +196,9 @@
 					</AudioArraySound>
 				</Override>
 			</ModelConditionSoundSelectorClientBehavior>
+			<ModelConditionAudioLoopClientBehavior id="ModuleTag_WaterEntrySplash">
+				<ModelConditionSound Sound="JAP_OreCollector_WaterSplashMS" RequiredFlags="OVER_WATER" ExcludedFlags="DYING" />
+			</ModelConditionAudioLoopClientBehavior>
 		</ClientBehaviors>
 		<Geometry>
 			<Shape

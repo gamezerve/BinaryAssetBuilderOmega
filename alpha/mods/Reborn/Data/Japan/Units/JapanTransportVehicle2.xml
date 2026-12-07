@@ -131,11 +131,8 @@
 				<ModelConditionState
 					ParseCondStateType="PARSE_NORMAL"
 					ConditionsYes="REALLYDAMAGED">
-					<Model
-						Name="JUTransportVehicle2" />
-<!-- 					<Texture
-						Original="JUTransportVehicle2_02"
-						New="JUTransportVehicle2_02_D" />        No Such Texture Exists in Original Game Files-->
+					<!-- Reborn: keep the stock rig and use the shared heavy-damage diffuse. -->
+					<Model Name="JURBNTRANSPORT2_D" />
           <ParticleSysBone
 						BoneName="JapanTransportVehicle202"
 						FXParticleSystemTemplate="JapanVehicleDamagedSmoke"
