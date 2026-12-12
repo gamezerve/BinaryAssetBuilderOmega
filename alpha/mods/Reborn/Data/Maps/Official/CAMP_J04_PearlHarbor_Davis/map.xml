@@ -46973,6 +46973,20 @@
 								Object="JapanWarFactoryEgg"/>
 						</ParameterList>
 					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="JapanImperialLongRangeRadar"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="JapanNanoswarmHiveEX"/>
+						</ParameterList>
+					</Action>
 				</Script>
 				<Script
 					id="Japan Unit Restrictions">
@@ -47128,6 +47142,27 @@
 						<ParameterList>
 							<ObjectType
 								Object="JapanAntiVehicleVehicleTech1_Naval"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="JapanKenjiMechaReborn"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="JapanEmperorKingOni"/>
+						</ParameterList>
+					</Action>
+					<Action
+						Type="ALLOW_DISALLOW_ONE_BUILDING">
+						<ParameterList>
+							<ObjectType
+								Object="JapanMechaKing"/>
 						</ParameterList>
 					</Action>
 				</Script>

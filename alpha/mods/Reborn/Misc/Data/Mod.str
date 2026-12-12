@@ -6468,3 +6468,7 @@ End
 Personality:NaomiRA3
 	"Naomi"
 End
+
+DESC:JAPANLONGRANGERADAR_J04
+	"Sending an Engineer to capture this structure should reveal the Allies' armada."
+End

@@ -75,6 +75,9 @@
     <Include type="instance" source="ART:NPParachute_OPEN.w3x" />
 
     <Include type="instance" source="DATA:PathMusic/StandardPathMusicGameDynamicState.xml" />
+	
+	<!-- Reborn Specific -->
+    <Include type="instance" source="DATA:Civilian\Tokyo_Harbor_TH\Buildings\TH_ImperialLongRangeRadar.xml" />
 
   </Includes>
 
@@ -1588,6 +1591,18 @@
     id="ThreatLevel1" 
     inheritFrom="ThreatLevel1"
     EnterEvent="S_J04Threat1"/>
+
+  <!-- Reborn: replace the stock tactical Naomi portrait only in the Pearl Harbor map stream. -->
+  <PackedTextureImage id="Takara" Texture="RebornCoopNaomiAtlas" Rotated="false">
+    <Dimensions x="106" y="106" />
+    <Coords x="0" y="0" />
+    <TextureDimensions x="128" y="128" />
+  </PackedTextureImage>
+  
+  	<GameObject
+		id="TH_ImperialLongRangeRadar"
+		inheritFrom="TH_ImperialLongRangeRadar"
+		Description="DESC:JapanLongRangeRadar_J04"/>
 
 </AssetDeclaration>
 

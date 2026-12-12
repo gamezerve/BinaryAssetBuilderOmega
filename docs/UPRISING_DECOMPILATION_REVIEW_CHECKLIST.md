@@ -6,6 +6,11 @@ This file is a review queue, not an authorization to change compiler layouts. Ea
 
 ## Open
 
+- [ ] **AIStateTactic RoamingDefense — check authoring support for the unhandled retail selector.**
+  - Reborn: The official and Mod Builder EP1 XSDs both list RoamingDefense. The Ep1Tactics model assigns it 11, and Marshaler.Ep1AIStrategicState.cs forwards that enum to the generic serializer, which writes the parsed numeric value.
+  - Reborn: In Uprising 1.1, the native factory at 0093c470 returned null without allocation for selector 11. All other selectors 0 through 14 reached their constructor boundary. Initializer 0093f290 omitted the unsupported row while preserving neighboring valid rows. Evidence is in Reborn commit ea21d29f, Reconstruction/AITacticFactoryArchive.
+  - Reborn: Build and load an authored EP1 asset to confirm end-to-end behavior. Consider a compatibility note if confirmed, and preserve enum numbering and wire layout. No compiler or gameplay change is suggested by the isolated replay alone.
+
 - [ ] **RepairUpdate SelfAudio — refresh the historical support guide.**
   - Reborn: docs/RA3EP1_REPAIR_UPDATE.md still describes non-empty SelfAudio as rejected in its Supported scope section. The current RepairUpdateContract delegates populated reference validation to SchemaNativeContract, and the repair-audio regression fixture authors both sound references. The resolved compiler item below already records package readback.
   - Reborn: Update the current-support wording to match the covered optional strong imports. Preserve the initial 2026-10-23 rejection as historical, and keep the absence of an in-game playback test explicit. No compiler or runtime layout change is indicated by this documentation mismatch.

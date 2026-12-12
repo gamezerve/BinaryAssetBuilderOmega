@@ -6,7 +6,15 @@
 	<Tags/>
 	<Includes>
 		<!-- Reborn: restore original RA3 building armor for this mission. -->
-		<Include type="all" source="DATA:Includes/CampaignOverrides/RA3BuildingArmorOverrides.xml" />
+		<Include type="all" source="DATA:Includes/CampaignOverrides/RA3BuildingArmorOverridesCore.xml" />
+		<!-- Reborn: restore Odessa's targetable wall structures and their original collapse models in this map only. -->
+		<Include type="all" source="DATA:Civilian/Odessa_OD/Structures/OD_Wall01.xml" />
+		<Include type="all" source="DATA:Civilian/Odessa_OD/Props/OD_Wall01_Collapse.xml" />
+		<Include type="all" source="DATA:Civilian/Odessa_OD/Structures/OD_Wall02.xml" />
+		<Include type="all" source="DATA:Civilian/Odessa_OD/Props/OD_Wall02_Collapse.xml" />
+		<!-- Reborn: only this mission promotes the stock corner-tower model to a damageable structure. -->
+		<Include type="instance" source="DATA:BaseObjects/BaseCivilianStructureNoGarrisonDestructible.xml" />
+		<Include type="all" source="ART:OD_Tower01.W3X" />
     <!-- Campaign Specific Overrides START -->
     <Include type="all" source="DATA:Includes/CampaignOverrides/PlayerTechs_CAMP.xml" />
     <Include type="instance" source="DATA:Allied\Units_Campaign\CAMP_AlliedBomberAircraft_Infantry_2.xml" />
@@ -77,6 +85,68 @@
 		<Include type="instance"	source="DATA:Soviet/Structures/SovietRefinery.xml" />
 		<Include type="instance"	source="DATA:Soviet/Structures/SovietWarFactory.xml" />
   </Includes>
+
+  <!-- Reborn: use the stock tower geometry, a real health pool and ordinary building death instead of PropBody. -->
+  <GameObject
+    id="OD_Tower01"
+    inheritFrom="BaseCivilianStructureNoGarrisonDestructible"
+    EditorName="OD_Tower01"
+    EditorSorting="OPTIMIZED_PROPS"
+    Browser="REGION Odessa_OD STRUCTURE"
+    KindOf="SELECTABLE STRUCTURE IMMOBILE CAN_CAST_REFLECTIONS NO_COLLIDE CAN_SEE_THROUGH_STRUCTURE COVER KEEP_CLASSIFIED_WHEN_DEAD CIVILIAN_BUILDING IGNORE_FOR_VICTORY NOT_SELLABLE"
+    RadarPriority="NOT_ON_RADAR">
+    <ArmorSet id="DefaultArmor" Armor="StructureArmor" DamageFX="GenericStructureDamageFX" />
+    <Draws>
+      <ScriptedModelDraw
+				id="ModuleTag_Draw"
+				OkToChangeModelColor="true">
+        <ModelConditionState
+					ParseCondStateType="PARSE_DEFAULT">
+          <Model
+						Name="OD_Tower01" />
+        </ModelConditionState>
+      </ScriptedModelDraw>
+    </Draws>
+    <Behaviors>
+      <DestroyDie id="ModuleTag_DestroyDie">
+        <DieMuxData DeathTypes="ALL" />
+      </DestroyDie>
+    </Behaviors>
+    <Body>
+      <ActiveBody id="DefaultBody" MaxHealth="5000" />
+    </Body>
+    <VisionInfo VisionRange="1" ShroudClearingRange="1" />
+    <Geometry>
+      <Shape
+           Type= "BOX"
+           MajorRadius = "16.0"
+           MinorRadius = "16.0"
+           Height = "75.3062"
+           ContactPointGeneration = "STRUCTURE" >
+        <Offset
+            x = "0.00652695"
+            y = "-0.0699506"
+            z = "73.7859" />
+      </Shape>
+      <Shape
+           Type= "BOX"
+           MajorRadius = "28.7499"
+           MinorRadius = "27.7356"
+           Height = "75.3062"
+           ContactPointGeneration = "STRUCTURE" >
+        <Offset
+            x = "0.00652695"
+            y = "-0.0699501"
+            z = "0.0" />
+      </Shape>
+    </Geometry>
+  </GameObject>
+
+  <!-- Reborn: Odessa uses the campaign Executioner with no power drain. -->
+  <GameObject
+    id="JapanMechaKing"
+    inheritFrom="JapanMechaKing"
+    EnergyProduction="0" />
 
   <!-- Campaign Specific Overrides START -->
   <ObjectCreationList
