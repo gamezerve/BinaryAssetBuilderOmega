@@ -466,7 +466,74 @@
 				ForbiddenStatus="WEAPON_UPGRADED_01" />
 		</LaserDraw>
 
+			<!-- Reborn: use the Heroic King Oni visuals on the existing left and right eye states. -->
+			<LaserDraw
+				id="ModuleTag_LaserDraw1_Veterancy"
+				Texture1_UTile="1"
+				Texture1_VTile=".2"
+				Texture1_UScrollRate="0"
+				Texture1_VScrollRate="1"
+				Texture1_NumFrames="1"
+				Texture1_FrameRate="30"
+				Texture2_UTile="1"
+				Texture2_VTile="0.9"
+				Texture2_UScrollRate="0"
+				Texture2_VScrollRate="1"
+				Texture2_NumFrames="1"
+				Texture2_FrameRate="30"
+				LaserWidth="15"
+				LaserStateID="1">
+				<FXShader ShaderName="Laser.fx" TechniqueIndex="0">
+					<Constants>
+						<Texture Name="Texture1">
+							<Value>FXJapanLaser_Vet</Value>
+						</Texture>
+						<Texture Name="Texture2">
+							<Value>FXJapanOverlay_Vet</Value>
+						</Texture>
+						<Float Name="ColorEmissive">
+							<Value>5.000000</Value>
+							<Value>5.000000</Value>
+							<Value>5.000000</Value>
+						</Float>
+					</Constants>
+				</FXShader>
+				<ObjectStatusValidation RequiredStatus="WEAPON_UPGRADED_01" />
+			</LaserDraw>
 
+			<LaserDraw
+				id="ModuleTag_LaserDraw2_Veterancy"
+				Texture1_UTile="1"
+				Texture1_VTile=".2"
+				Texture1_UScrollRate="0"
+				Texture1_VScrollRate="1"
+				Texture1_NumFrames="1"
+				Texture1_FrameRate="30"
+				Texture2_UTile="1"
+				Texture2_VTile="0.8"
+				Texture2_UScrollRate="0"
+				Texture2_VScrollRate="1"
+				Texture2_NumFrames="1"
+				Texture2_FrameRate="30"
+				LaserWidth="15"
+				LaserStateID="2">
+				<FXShader ShaderName="Laser.fx" TechniqueIndex="0">
+					<Constants>
+						<Texture Name="Texture1">
+							<Value>FXJapanLaser_Vet</Value>
+						</Texture>
+						<Texture Name="Texture2">
+							<Value>FXJapanOverlay_Vet</Value>
+						</Texture>
+						<Float Name="ColorEmissive">
+							<Value>5.000000</Value>
+							<Value>5.000000</Value>
+							<Value>5.000000</Value>
+						</Float>
+					</Constants>
+				</FXShader>
+				<ObjectStatusValidation RequiredStatus="WEAPON_UPGRADED_01" />
+			</LaserDraw>
 
 		</Draws>
 		<Behaviors>

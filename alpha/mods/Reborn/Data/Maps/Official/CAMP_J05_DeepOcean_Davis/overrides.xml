@@ -1739,4 +1739,11 @@
 		EnterEvent="S_J05Threat1_1">
 	</PathMusicGameDynamicState>
 
+  <!-- Reborn: replace the stock tactical Naomi portrait only in the Pearl Harbor map stream. -->
+  <PackedTextureImage id="Takara" Texture="RebornCoopNaomiAtlas" Rotated="false">
+    <Dimensions x="106" y="106" />
+    <Coords x="0" y="0" />
+    <TextureDimensions x="128" y="128" />
+  </PackedTextureImage>
+
 </AssetDeclaration>
